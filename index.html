@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoticeMate</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f4ff;color:#25213b;padding:20px}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:38px}
+h1{color:#7044c5;margin:8px}
+.subtitle{color:#777}
+.card{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 4px 18px #ddd6f5}
+textarea{width:100%;height:180px;padding:14px;border:1px solid #d7c9f3;border-radius:12px;font-size:15px;resize:vertical}
+button{background:#784bd1;color:white;border:0;padding:14px 20px;border-radius:12px;font-size:16px;width:100%;margin-top:12px}
+h2{font-size:19px;color:#7044c5}
+.result{line-height:1.7;white-space:pre-wrap}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">📄</div>
+<h1>NoticeMate</h1>
+<p class="subtitle">Understand every notice, easily.</p>
+</header>
+
+<div class="card">
+<h2>Upload or Paste Your Notice</h2>
+<p>Paste the text of your school or college notice below.</p>
+<textarea id="notice" placeholder="Paste your notice text here..."></textarea>
+<button onclick="analyzeNotice()">Analyze Notice</button>
+</div>
+
+<div id="output"></div>
+
+<footer>NoticeMate · Always verify information with the original notice.</footer>
+
+<script>
+function analyzeNotice(){
+ const text=document.getElementById("notice").value.trim();
+ const output=document.getElementById("output");
+
+ if(!text){
+  alert("Please paste a notice first.");
+  return;
+ }
+
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+
+ const dates=text.match(/\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4})\b/gi)||[];
+
+ const keywords=["Aadhaar","ID card","photograph","marksheet","certificate","fee receipt","admit card","registration number","enrollment number"];
+ const docs=keywords.filter(word=>text.toLowerCase().includes(word.toLowerCase()));
+
+ const actionWords=["submit","bring","carry","report","attend","register","apply","pay","complete"];
+ const actions=lines.filter(line=>actionWords.some(word=>line.toLowerCase().includes(word)));
+
+ output.innerHTML=`
+ <div class="card">
+ <h2>📌 Notice Summary</h2>
+ <div class="result">${escapeHTML(lines.slice(0,3).join("\n") || text)}</div>
+ </div>
+ <div class="card">
+ <h2>📅 Important Dates</h2>
+ <div class="result">${dates.length?[...new Set(dates)].map(escapeHTML).join("\n"):"No dates detected. Check the original notice."}</div>
+ </div>
+ <div class="card">
+ <h2>📎 Possible Documents</h2>
+ <div class="result">${docs.length?docs.map(escapeHTML).join("\n"):"No common document keywords detected."}</div>
+ </div>
+ <div class="card">
+ <h2>✅ Important Instructions</h2>
+ <div class="result">${actions.length?actions.map(escapeHTML).join("\n"):"Please read the full original notice carefully."}</div>
+ </div>
+ <div class="card">
+ <p><b>Reminder:</b> This is a basic keyword-based analysis, not AI verification. Always check the original notice.</p>
+ </div>`;
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g, c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+</script>
+</body>
+</html>
