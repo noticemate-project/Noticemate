@@ -154,9 +154,18 @@ const keywords=["Aadhaar","ID card","photograph","marksheet","certificate","fee 
 
 const docs=keywords.filter(x=>text.toLowerCase().includes(x.toLowerCase()));
 
-const actions=["submit","bring","carry","report","attend","register","apply","pay","complete"];
+const actionWords = [
+"submit","bring","carry","report","attend",
+"register","apply","pay","complete","visit",
+"contact","upload","download","collect",
+" जमा करें","लाएं","जमा करना","संपर्क करें"
+];
 
-const tasks=lines.filter(x=>actions.some(w=>x.toLowerCase().includes(w)));
+const tasks = lines.filter(line =>
+  actionWords.some(word =>
+    line.toLowerCase().includes(word.toLowerCase())
+  )
+);
 
 let output=(hindi?"📌 नोटिस का सारांश\n":"📌 NOTICE SUMMARY\n")+lines.slice(0,3).join("\n");
 
