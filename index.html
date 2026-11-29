@@ -1,90 +1,176 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoticeMate</title>
+<title>NoticeMate | Smart Student Assistant</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f4ff;color:#25213b;padding:20px}
-header{text-align:center;padding:25px 10px}
-.logo{font-size:38px}
-h1{color:#7044c5;margin:8px}
-.subtitle{color:#777}
-.card{background:white;padding:20px;border-radius:18px;margin:15px 0;box-shadow:0 4px 18px #ddd6f5}
-textarea{width:100%;height:180px;padding:14px;border:1px solid #d7c9f3;border-radius:12px;font-size:15px;resize:vertical}
-button{background:#784bd1;color:white;border:0;padding:14px 20px;border-radius:12px;font-size:16px;width:100%;margin-top:12px}
-h2{font-size:19px;color:#7044c5}
-.result{line-height:1.7;white-space:pre-wrap}
-footer{text-align:center;color:#888;font-size:12px;padding:20px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6ff;color:#252544}
+header{background:#24234e;color:white;text-align:center;padding:30px 15px}
+.logo{font-size:30px;font-weight:bold;color:#bcb8ff}
+header h1{font-size:27px;margin:14px 0 8px}
+header p{color:#dedcff}
+nav{background:white;padding:14px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+nav a{color:#373575;text-decoration:none;font-weight:bold;font-size:14px}
+.lang{border:0;background:#e9e7ff;color:#373575;padding:9px 15px;border-radius:20px;font-weight:bold}
+main{max-width:760px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 18px #24234e12}
+h2{color:#393775;font-size:20px;margin-top:0}
+p{line-height:1.5}
+textarea{width:100%;height:155px;padding:14px;border:1px solid #d4d5e8;border-radius:10px;font-size:15px;resize:vertical}
+button{background:#514bd8;color:white;border:0;padding:13px 18px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{width:100%;margin-top:13px}
+input[type=file]{width:100%;margin:12px 0}
+.small{font-size:13px;color:#777}
+.result{white-space:pre-wrap;line-height:1.8;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:#f0efff;padding:17px;border-radius:12px}
+.tool b{color:#393775}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">📄</div>
-<h1>NoticeMate</h1>
-<p class="subtitle">Understand every notice, easily.</p>
+<div class="logo">✦ NoticeMate</div>
+<h1 id="heading">Your Smart Student Assistant</h1>
+<p id="tagline">Understand every notice. Organise your studies. Stay prepared.</p>
 </header>
 
-<div class="card">
-<h2>Upload or Paste Your Notice</h2>
-<p>Paste the text of your school or college notice below.</p>
-<textarea id="notice" placeholder="Paste your notice text here..."></textarea>
-<button onclick="analyzeNotice()">Analyze Notice</button>
+<nav>
+<a href="#notice" id="nav1">Notice Analyzer</a>
+<a href="#tools" id="nav2">Student Tools</a>
+<button class="lang" onclick="changeLanguage()" id="langbtn">हिन्दी</button>
+</nav>
+
+<main>
+
+<section class="card" id="notice">
+<h2 id="noticeTitle">📢 Understand Your Notice</h2>
+<p id="noticeDesc">Paste your school or college notice below.</p>
+
+<textarea id="noticeText" placeholder="Paste your notice here..."></textarea>
+
+<input type="file" id="fileInput" accept=".txt,.pdf,.jpg,.jpeg,.png">
+
+<p class="small" id="fileStatus">TXT files can be read. PDF and image reading will be added in a future update.</p>
+
+<button class="primary" onclick="analyzeNotice()" id="analyzeBtn">Analyze My Notice</button>
+</section>
+
+<section class="card" id="output" hidden>
+<h2 id="resultTitle">📋 Notice Analysis</h2>
+<div class="result" id="result"></div>
+</section>
+
+<section class="card" id="tools">
+<h2 id="toolsTitle">🎓 Student Tools</h2>
+<div class="grid">
+<div class="tool">📚<br><b id="tool1">Study Assistant</b><p class="small" id="desc1">Organise your study topics.</p></div>
+<div class="tool">📝<br><b id="tool2">Syllabus Manager</b><p class="small" id="desc2">Manage your syllabus.</p></div>
+<div class="tool">📅<br><b id="tool3">Exam Planner</b><p class="small" id="desc3">Plan your exam preparation.</p></div>
+<div class="tool">📌<br><b id="tool4">Task Organiser</b><p class="small" id="desc4">Manage academic tasks.</p></div>
 </div>
+<p class="small" id="coming">More student tools coming soon!</p>
+</section>
 
-<div id="output"></div>
+</main>
 
-<footer>NoticeMate · Always verify information with the original notice.</footer>
+<footer>
+NoticeMate © 2026
+<br>Built by Ashlesha Pandey
+<br>Always verify information with the original notice.
+</footer>
 
 <script>
-function analyzeNotice(){
- const text=document.getElementById("notice").value.trim();
- const output=document.getElementById("output");
+let hindi=false;
 
- if(!text){
-  alert("Please paste a notice first.");
-  return;
- }
-
- const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
-
- const dates=text.match(/\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4})\b/gi)||[];
-
- const keywords=["Aadhaar","ID card","photograph","marksheet","certificate","fee receipt","admit card","registration number","enrollment number"];
- const docs=keywords.filter(word=>text.toLowerCase().includes(word.toLowerCase()));
-
- const actionWords=["submit","bring","carry","report","attend","register","apply","pay","complete"];
- const actions=lines.filter(line=>actionWords.some(word=>line.toLowerCase().includes(word)));
-
- output.innerHTML=`
- <div class="card">
- <h2>📌 Notice Summary</h2>
- <div class="result">${escapeHTML(lines.slice(0,3).join("\n") || text)}</div>
- </div>
- <div class="card">
- <h2>📅 Important Dates</h2>
- <div class="result">${dates.length?[...new Set(dates)].map(escapeHTML).join("\n"):"No dates detected. Check the original notice."}</div>
- </div>
- <div class="card">
- <h2>📎 Possible Documents</h2>
- <div class="result">${docs.length?docs.map(escapeHTML).join("\n"):"No common document keywords detected."}</div>
- </div>
- <div class="card">
- <h2>✅ Important Instructions</h2>
- <div class="result">${actions.length?actions.map(escapeHTML).join("\n"):"Please read the full original notice carefully."}</div>
- </div>
- <div class="card">
- <p><b>Reminder:</b> This is a basic keyword-based analysis, not AI verification. Always check the original notice.</p>
- </div>`;
+function changeLanguage(){
+hindi=!hindi;
+const words={
+heading:["Your Smart Student Assistant","आपका स्मार्ट स्टूडेंट असिस्टेंट"],
+tagline:["Understand every notice. Organise your studies. Stay prepared.","हर नोटिस समझें। पढ़ाई व्यवस्थित करें। तैयार रहें।"],
+nav1:["Notice Analyzer","नोटिस विश्लेषक"],
+nav2:["Student Tools","स्टूडेंट टूल्स"],
+noticeTitle:["📢 Understand Your Notice","📢 अपना नोटिस समझें"],
+noticeDesc:["Paste your school or college notice below.","अपना स्कूल या कॉलेज नोटिस नीचे पेस्ट करें।"],
+fileStatus:["TXT files can be read. PDF and image reading will be added in a future update.","TXT फाइल पढ़ी जा सकती है। PDF और इमेज पढ़ने की सुविधा आगे जोड़ी जाएगी।"],
+analyzeBtn:["Analyze My Notice","मेरा नोटिस समझें"],
+resultTitle:["📋 Notice Analysis","📋 नोटिस का विश्लेषण"],
+toolsTitle:["🎓 Student Tools","🎓 स्टूडेंट टूल्स"],
+tool1:["Study Assistant","स्टडी असिस्टेंट"],
+desc1:["Organise your study topics.","पढ़ाई के विषय व्यवस्थित करें।"],
+tool2:["Syllabus Manager","सिलेबस मैनेजर"],
+desc2:["Manage your syllabus.","अपना सिलेबस व्यवस्थित करें।"],
+tool3:["Exam Planner","एग्जाम प्लानर"],
+desc3:["Plan your exam preparation.","परीक्षा की तैयारी की योजना बनाएं।"],
+tool4:["Task Organiser","टास्क ऑर्गेनाइज़र"],
+desc4:["Manage academic tasks.","पढ़ाई के काम व्यवस्थित करें।"],
+coming:["More student tools coming soon!","और स्टूडेंट टूल्स जल्द आ रहे हैं!"]
+};
+for(const id in words){
+document.getElementById(id).textContent=words[id][hindi?1:0];
+}
+document.getElementById("langbtn").textContent=hindi?"English":"हिन्दी";
+document.getElementById("noticeText").placeholder=hindi?"अपना नोटिस यहाँ पेस्ट करें...":"Paste your notice here...";
 }
 
-function escapeHTML(value){
- return value.replace(/[&<>"']/g, c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- }[c]));
+document.getElementById("fileInput").addEventListener("change",async function(){
+const file=this.files[0];
+if(!file)return;
+const status=document.getElementById("fileStatus");
+
+if(file.size>5*1024*1024){
+status.textContent=hindi?"फाइल 5 MB से छोटी होनी चाहिए।":"Please select a file smaller than 5 MB.";
+this.value="";
+return;
+}
+
+if(file.type==="text/plain"){
+document.getElementById("noticeText").value=await file.text();
+status.textContent=hindi?"TXT फाइल लोड हो गई।":"TXT file loaded successfully.";
+}else{
+status.textContent=hindi?"यह फाइल चुनी गई है, लेकिन PDF और इमेज पढ़ने की सुविधा अभी तैयार नहीं है।":"File selected. PDF and image text reading is not available yet.";
+}
+});
+
+function analyzeNotice(){
+const text=document.getElementById("noticeText").value.trim();
+
+if(!text){
+alert(hindi?"कृपया पहले नोटिस पेस्ट करें।":"Please paste a notice first.");
+return;
+}
+
+const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+
+const dates=text.match(/\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4})\b/gi)||[];
+
+const keywords=["Aadhaar","ID card","photograph","marksheet","certificate","fee receipt","admit card","registration number"];
+
+const docs=keywords.filter(x=>text.toLowerCase().includes(x.toLowerCase()));
+
+const actions=["submit","bring","carry","report","attend","register","apply","pay","complete"];
+
+const tasks=lines.filter(x=>actions.some(w=>x.toLowerCase().includes(w)));
+
+let output=(hindi?"📌 नोटिस का सारांश\n":"📌 NOTICE SUMMARY\n")+lines.slice(0,3).join("\n");
+
+output+="\n\n"+(hindi?"📅 तारीखें\n":"📅 DATES\n")+(dates.length?[...new Set(dates)].join("\n"):(hindi?"कोई तारीख नहीं मिली।":"No dates detected."));
+
+output+="\n\n"+(hindi?"📄 संभावित जरूरी दस्तावेज़\n":"📄 POSSIBLE DOCUMENTS\n")+(docs.length?docs.join("\n"):(hindi?"कोई सामान्य दस्तावेज़ नहीं मिला।":"No common document keywords detected."));
+
+output+="\n\n"+(hindi?"✅ संभावित निर्देश\n":"✅ POSSIBLE ACTIONS\n")+(tasks.length?tasks.join("\n"):(hindi?"मूल नोटिस ध्यान से पढ़ें।":"Please read the original notice carefully."));
+
+output+="\n\n"+(hindi?"⚠️ यह शुरुआती टेक्स्ट-आधारित विश्लेषण है। अंतिम जानकारी के लिए मूल नोटिस देखें।":"⚠️ This is a basic text-based analysis. Always check the original notice for accurate information.");
+
+document.getElementById("result").textContent=output;
+document.getElementById("output").hidden=false;
+document.getElementById("output").scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
