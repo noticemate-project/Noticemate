@@ -203,7 +203,36 @@ document.getElementById("output").scrollIntoView({behavior:"smooth"});
 
 <!-- PDF Reading JavaScript -->
 <script>
-...
+const pdfInput = document.getElementById("pdf-upload");
+const pdfResult = document.getElementById("pdf-result");
+
+if (pdfInput && pdfResult) {
+  pdfInput.addEventListener("change", async function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    pdfResult.textContent = "Reading your PDF...";
+
+    try {
+      const pdfData = await pdfjsLib.getDocument({
+        data: await file.arrayBuffer()
+      }).promise;
+
+      let fullText = "";
+
+      for (let pageNum = 1; pageNum <= pdfData.numPages; pageNum++) {
+        const page = await pdfData.getPage(pageNum);
+        const content = await page.getTextContent();
+        fullText += content.items.map(item => item.str).join(" ") + "\n";
+      }
+
+      pdfResult.textContent = fullText || "No readable text found.";
+    } catch (error) {
+      pdfResult.textContent = "Unable to read this PDF. Please try another file.";
+      console.error(error);
+    }
+  });
+}
 </script>
 
 </body>
