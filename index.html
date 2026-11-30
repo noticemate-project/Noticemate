@@ -1,240 +1,1517 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8eee4">
+<meta name="description" content="NoticeMate helps students read and understand college notices, academic updates and important announcements.">
+
 <title>NoticeMate | Smart Student Assistant</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6ff;color:#252544}
-header{background:#24234e;color:white;text-align:center;padding:30px 15px}
-.logo{font-size:30px;font-weight:bold;color:#bcb8ff}
-header h1{font-size:27px;margin:14px 0 8px}
-header p{color:#dedcff}
-nav{background:white;padding:14px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
-nav a{color:#373575;text-decoration:none;font-weight:bold;font-size:14px}
-.lang{border:0;background:#e9e7ff;color:#373575;padding:9px 15px;border-radius:20px;font-weight:bold}
-main{max-width:760px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 18px #24234e12}
-h2{color:#393775;font-size:20px;margin-top:0}
-p{line-height:1.5}
-textarea{width:100%;height:155px;padding:14px;border:1px solid #d4d5e8;border-radius:10px;font-size:15px;resize:vertical}
-button{background:#514bd8;color:white;border:0;padding:13px 18px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{width:100%;margin-top:13px}
-input[type=file]{width:100%;margin:12px 0}
-.small{font-size:13px;color:#777}
-.result{white-space:pre-wrap;line-height:1.8;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tool{background:#f0efff;padding:17px;border-radius:12px}
-.tool b{color:#393775}
-footer{text-align:center;padding:25px;color:#777;font-size:12px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
+:root {
+  --sage:#81947c;
+  --dark:#344b3c;
+  --cream:#f7f5ed;
+  --light:#e8eee4;
+  --white:#fff;
+  --text:#354238;
+  --muted:#68766a;
+  --border:#dce4d8;
+  --shadow:0 5px 22px rgba(52,75,60,.08);
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+
+button,input,textarea { font:inherit; }
+
+button { cursor:pointer; }
+
+button:focus-visible,a:focus-visible,
+input:focus-visible,textarea:focus-visible {
+  outline:3px solid var(--sage);
+  outline-offset:3px;
+}
+
+header {
+  background:var(--light);
+  padding:48px 18px 38px;
+  text-align:center;
+}
+
+.logo {
+  font-size:34px;
+  font-weight:bold;
+  color:var(--dark);
+}
+
+.logo span { color:var(--sage); }
+
+header h1 {
+  font-size:28px;
+  margin:22px 0 10px;
+  color:var(--dark);
+}
+
+header p {
+  color:var(--muted);
+  line-height:1.6;
+  max-width:500px;
+  margin:auto;
+}
+
+.tag {
+  display:inline-block;
+  background:white;
+  color:var(--dark);
+  padding:8px 14px;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+nav {
+  background:white;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 10px #344b3c0b;
+}
+
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+  padding:10px 8px;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+}
+
+.lang {
+  border:1px solid var(--border);
+  background:var(--light);
+  color:var(--dark);
+  padding:10px 16px;
+  min-height:44px;
+  border-radius:22px;
+  font-weight:bold;
+}
+
+main {
+  max-width:850px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.card {
+  background:white;
+  padding:24px;
+  border-radius:18px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+  scroll-margin-top:100px;
+}
+
+h2 {
+  font-size:21px;
+  color:var(--dark);
+  margin-top:0;
+}
+
+p { line-height:1.6; }
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+textarea {
+  width:100%;
+  min-height:160px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#fcfcf8;
+  color:var(--text);
+  font-size:15px;
+  resize:vertical;
+  outline-color:var(--sage);
+}
+
+input[type=file] {
+  width:100%;
+  margin:12px 0;
+  padding:13px;
+  background:var(--light);
+  border-radius:10px;
+  border:1px dashed var(--sage);
+}
+
+.primary {
+  width:100%;
+  background:var(--dark);
+  color:white;
+  border:0;
+  padding:15px;
+  min-height:48px;
+  border-radius:11px;
+  font-weight:bold;
+  margin-top:13px;
+}
+
+.primary:hover:not(:disabled) {
+  background:#506b55;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.secondary {
+  background:var(--light);
+  color:var(--dark);
+  border:1px solid var(--border);
+  padding:12px 16px;
+  min-height:44px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.status {
+  padding:13px;
+  background:var(--light);
+  color:var(--dark);
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+
+/* Warm cream-yellow box for reading warnings (new) */
+.warning {
+  background:#fbf3df;
+  border:1px solid #e6d7a8;
+  color:#5b4a14;
+  white-space:pre-line;
+}
+
+.result {
+  white-space:pre-wrap;
+  line-height:1.8;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.tool {
+  background:var(--light);
+  padding:18px;
+  border-radius:13px;
+}
+
+.tool b { color:var(--dark); }
+
+.about {
+  text-align:center;
+  background:var(--light);
+}
+
+.founder {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--dark);
+}
+
+.hidden { display:none; }
+
+footer {
+  text-align:center;
+  padding:28px 15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+@media(max-width:500px) {
+  .grid { grid-template-columns:1fr; }
+  header h1 { font-size:23px; }
+  .card { padding:19px; }
+  nav { gap:5px; }
+}
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="logo">✦ NoticeMate</div>
-<h1 id="heading">Your Smart Student Assistant</h1>
-<p id="tagline">Understand every notice. Organise your studies. Stay prepared.</p>
+<header id="home">
+  <div class="logo">✦ Notice<span>Mate</span></div>
+
+  <h1 id="heading"
+      data-en="Your Smart Student Assistant"
+      data-hi="आपका स्मार्ट स्टूडेंट असिस्टेंट">
+    Your Smart Student Assistant
+  </h1>
+
+  <p id="tagline"
+     data-en="Understand every notice. Organise your studies. Stay prepared."
+     data-hi="हर नोटिस समझें। पढ़ाई व्यवस्थित करें। तैयार रहें।">
+    Understand every notice. Organise your studies. Stay prepared.
+  </p>
+
+  <div class="tag"
+       data-en="Made for Students"
+       data-hi="विद्यार्थियों के लिए बनाया गया">
+    Made for Students
+  </div>
+
+  <p class="muted" style="margin-top:12px">
+    <strong>Ashlesha Pandey</strong> · Founder &amp; Developer
+  </p>
 </header>
 
 <nav>
-<a href="#notice" id="nav1">Notice Analyzer</a>
-<a href="#tools" id="nav2">Student Tools</a>
-<button class="lang" onclick="changeLanguage()" id="langbtn">हिन्दी</button>
+  <a href="#home" data-en="Home" data-hi="होम">Home</a>
+  <a href="#notice" data-en="Notice Analyzer" data-hi="नोटिस विश्लेषक">Notice Analyzer</a>
+  <a href="#tools" data-en="Student Tools" data-hi="स्टूडेंट टूल्स">Student Tools</a>
+  <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+
+  <button class="lang" onclick="changeLanguage()" id="langbtn">
+    हिन्दी
+  </button>
 </nav>
 
 <main>
 
+<!-- NOTICE READER -->
+
 <section class="card" id="notice">
-<h2 id="noticeTitle">📢 Understand Your Notice</h2>
-<p id="noticeDesc">Paste your school or college notice below.</p>
 
-<textarea id="noticeText" placeholder="Paste your notice here..."></textarea>
+  <h2 data-en="📢 Understand Your Notice"
+      data-hi="📢 अपना नोटिस समझें">
+    📢 Understand Your Notice
+  </h2>
 
-<input type="file" id="fileInput" accept=".txt,.pdf,.jpg,.jpeg,.png">
+  <p class="muted"
+     data-en="Upload a PDF, TXT or image, or paste your college notice."
+     data-hi="PDF, TXT या इमेज अपलोड करें या कॉलेज का नोटिस पेस्ट करें।">
+    Upload a PDF, TXT or image, or paste your college notice.
+  </p>
 
-<p class="small" id="fileStatus">TXT files can be read. PDF and image reading will be added in a future update.</p>
+  <label for="fileInput"
+         data-en="Upload your file"
+         data-hi="अपनी फाइल अपलोड करें">
+    Upload your file
+  </label>
 
-<button class="primary" onclick="analyzeNotice()" id="analyzeBtn">Analyze My Notice</button>
+  <input
+    type="file"
+    id="fileInput"
+    accept=".pdf,.txt,.jpg,.jpeg,.png"
+  >
+
+  <div class="status"
+       id="fileStatus"
+       role="status"
+       aria-live="polite">
+    Supported: PDF, TXT, JPG and PNG. Maximum 10 MB.
+  </div>
+
+  <!-- Reading warnings (stays visible until another file is chosen) -->
+  <div class="status warning hidden"
+       id="fileWarning"
+       role="status"
+       aria-live="polite"></div>
+
+  <label for="noticeText"
+         data-en="Paste notice text"
+         data-hi="नोटिस का टेक्स्ट पेस्ट करें">
+    Paste notice text
+  </label>
+
+  <textarea
+    id="noticeText"
+    placeholder="Paste your notice here..."
+  ></textarea>
+
+  <button class="primary" id="analyzeBtn"
+          onclick="analyzeNotice()"
+          data-en="Analyze My Notice"
+          data-hi="मेरा नोटिस समझें">
+    Analyze My Notice
+  </button>
+
+  <p class="muted"
+     data-en="Basic analysis runs in your browser. Uploaded file content is not sent to an AI server."
+     data-hi="बेसिक विश्लेषण आपके ब्राउज़र में होता है। अपलोड की गई फाइल का टेक्स्ट किसी AI सर्वर पर नहीं भेजा जाता।">
+    Basic analysis runs in your browser. Uploaded file content is not sent to an AI server.
+  </p>
+
+  <p class="muted"
+     data-en="External libraries and OCR language data may load from third-party CDNs."
+     data-hi="बाहरी लाइब्रेरी और OCR भाषा डेटा थर्ड-पार्टी CDN से लोड हो सकते हैं।">
+    External libraries and OCR language data may load from third-party CDNs.
+  </p>
+
 </section>
 
-<section class="card" id="output" hidden>
-<h2 id="resultTitle">📋 Notice Analysis</h2>
-<div class="result" id="result"></div>
+<!-- RESULTS -->
+
+<section class="card hidden" id="output">
+
+  <h2 data-en="📋 Notice Analysis"
+      data-hi="📋 नोटिस का विश्लेषण">
+    📋 Notice Analysis
+  </h2>
+
+  <div class="result" id="result"></div>
+
+  <div class="actions">
+
+    <button class="secondary" id="copyBtn" onclick="copyResult()" disabled
+            data-en="Copy Results" data-hi="कॉपी करें">
+      Copy Results
+    </button>
+
+    <button class="secondary" id="downloadBtn" onclick="downloadResult()" disabled
+            data-en="Download Results" data-hi="डाउनलोड करें">
+      Download Results
+    </button>
+
+  </div>
+
 </section>
+
+<!-- STUDENT TOOLS -->
 
 <section class="card" id="tools">
-<h2 id="toolsTitle">🎓 Student Tools</h2>
-<div class="grid">
-<div class="tool">📚<br><b id="tool1">Study Assistant</b><p class="small" id="desc1">Organise your study topics.</p></div>
-<div class="tool">📝<br><b id="tool2">Syllabus Manager</b><p class="small" id="desc2">Manage your syllabus.</p></div>
-<div class="tool">📅<br><b id="tool3">Exam Planner</b><p class="small" id="desc3">Plan your exam preparation.</p></div>
-<div class="tool">📌<br><b id="tool4">Task Organiser</b><p class="small" id="desc4">Manage academic tasks.</p></div>
-</div>
-<p class="small" id="coming">More student tools coming soon!</p>
+
+  <h2 data-en="🎓 Student Tools"
+      data-hi="🎓 स्टूडेंट टूल्स">
+    🎓 Student Tools
+  </h2>
+
+  <div class="grid">
+
+    <div class="tool">
+      📚<br>
+      <b data-en="Study Assistant" data-hi="स्टडी असिस्टेंट">
+        Study Assistant
+      </b>
+      <p class="muted"
+         data-en="Organise your study topics."
+         data-hi="पढ़ाई के विषय व्यवस्थित करें।">
+        Organise your study topics.
+      </p>
+      <small>Coming soon</small>
+    </div>
+
+    <div class="tool">
+      📝<br>
+      <b data-en="Syllabus Manager" data-hi="सिलेबस मैनेजर">
+        Syllabus Manager
+      </b>
+      <p class="muted"
+         data-en="Manage your syllabus."
+         data-hi="अपना सिलेबस व्यवस्थित करें।">
+        Manage your syllabus.
+      </p>
+      <small>Coming soon</small>
+    </div>
+
+    <div class="tool">
+      📅<br>
+      <b data-en="Exam Planner" data-hi="एग्जाम प्लानर">
+        Exam Planner
+      </b>
+      <p class="muted"
+         data-en="Plan your exam preparation."
+         data-hi="परीक्षा की तैयारी की योजना बनाएं।">
+        Plan your exam preparation.
+      </p>
+      <small>Coming soon</small>
+    </div>
+
+    <div class="tool">
+      📌<br>
+      <b data-en="Task Organiser" data-hi="टास्क ऑर्गनाइज़र">
+        Task Organiser
+      </b>
+      <p class="muted"
+         data-en="Manage academic tasks."
+         data-hi="पढ़ाई के काम व्यवस्थित करें।">
+        Manage academic tasks.
+      </p>
+      <small>Coming soon</small>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="card about" id="about">
+
+  <h2 data-en="Meet the Founder"
+      data-hi="फाउंडर से मिलें">
+    Meet the Founder
+  </h2>
+
+  <div class="founder">Ashlesha Pandey</div>
+
+  <div class="tag">Founder &amp; Developer</div>
+
+  <p data-en="NoticeMate is a student-focused platform created to make understanding college notices, academic updates and important announcements easier and more accessible."
+     data-hi="NoticeMate एक स्टूडेंट-केंद्रित प्लेटफॉर्म है, जिसे कॉलेज नोटिस, शैक्षणिक अपडेट और महत्वपूर्ण घोषणाओं को समझना आसान बनाने के लिए बनाया गया है।">
+    NoticeMate is a student-focused platform created to make understanding college notices, academic updates and important announcements easier and more accessible.
+  </p>
+
+  <p class="muted"
+     data-en="Built with the vision of simplifying information for every student."
+     data-hi="हर विद्यार्थी के लिए जानकारी को सरल बनाने के उद्देश्य से बनाया गया।">
+    Built with the vision of simplifying information for every student.
+  </p>
+
 </section>
 
 </main>
 
 <footer>
-NoticeMate © 2026
-<br>Founded by <strong>Ashlesha Pandey</strong>
-<br>
-<span>Founder & Creator of NoticeMate</span>
-<br>Always verify information with the original notice.
+  <strong>✦ NoticeMate</strong> © 2026
+  <br>
+  Founded by <strong>Ashlesha Pandey</strong>
+  <br>
+  Founder &amp; Developer
+  <br>
+  Always verify important information with the original notice.
+  <br>
+  <a href="#about" style="color:inherit">About NoticeMate</a>
 </footer>
 
 <script>
-let hindi=false;
 
-function changeLanguage(){
-hindi=!hindi;
-const words={
-heading:["Your Smart Student Assistant","आपका स्मार्ट स्टूडेंट असिस्टेंट"],
-tagline:["Understand every notice. Organise your studies. Stay prepared.","हर नोटिस समझें। पढ़ाई व्यवस्थित करें। तैयार रहें।"],
-nav1:["Notice Analyzer","नोटिस विश्लेषक"],
-nav2:["Student Tools","स्टूडेंट टूल्स"],
-noticeTitle:["📢 Understand Your Notice","📢 अपना नोटिस समझें"],
-noticeDesc:["Paste your school or college notice below.","अपना स्कूल या कॉलेज नोटिस नीचे पेस्ट करें।"],
-fileStatus:["TXT files can be read. PDF and image reading will be added in a future update.","TXT फाइल पढ़ी जा सकती है। PDF और इमेज पढ़ने की सुविधा आगे जोड़ी जाएगी।"],
-analyzeBtn:["Analyze My Notice","मेरा नोटिस समझें"],
-resultTitle:["📋 Notice Analysis","📋 नोटिस का विश्लेषण"],
-toolsTitle:["🎓 Student Tools","🎓 स्टूडेंट टूल्स"],
-tool1:["Study Assistant","स्टडी असिस्टेंट"],
-desc1:["Organise your study topics.","पढ़ाई के विषय व्यवस्थित करें।"],
-tool2:["Syllabus Manager","सिलेबस मैनेजर"],
-desc2:["Manage your syllabus.","अपना सिलेबस व्यवस्थित करें।"],
-tool3:["Exam Planner","एग्जाम प्लानर"],
-desc3:["Plan your exam preparation.","परीक्षा की तैयारी की योजना बनाएं।"],
-tool4:["Task Organiser","टास्क ऑर्गेनाइज़र"],
-desc4:["Manage academic tasks.","पढ़ाई के काम व्यवस्थित करें।"],
-coming:["More student tools coming soon!","और स्टूडेंट टूल्स जल्द आ रहे हैं!"]
-};
-for(const id in words){
-document.getElementById(id).textContent=words[id][hindi?1:0];
-}
-document.getElementById("langbtn").textContent=hindi?"English":"हिन्दी";
-document.getElementById("noticeText").placeholder=hindi?"अपना नोटिस यहाँ पेस्ट करें...":"Paste your notice here...";
-}
+// ------------------------------
+// LANGUAGE SYSTEM
+// ------------------------------
 
-document.getElementById("fileInput").addEventListener("change",async function(){
-const file=this.files[0];
-if(!file)return;
-const status=document.getElementById("fileStatus");
+let hindi = false;
+let analysisText = "";
+let busy = false;
 
-if(file.size>5*1024*1024){
-status.textContent=hindi?"फाइल 5 MB से छोटी होनी चाहिए।":"Please select a file smaller than 5 MB.";
-this.value="";
-return;
-}
+function changeLanguage() {
 
-if(file.type==="text/plain"){
-document.getElementById("noticeText").value=await file.text();
-status.textContent=hindi?"TXT फाइल लोड हो गई।":"TXT file loaded successfully.";
-}else{
-status.textContent=hindi?"यह फाइल चुनी गई है, लेकिन PDF और इमेज पढ़ने की सुविधा अभी तैयार नहीं है।":"File selected. PDF and image text reading is not available yet.";
-}
-});
+  hindi = !hindi;
 
-function analyzeNotice(){
-const text=document.getElementById("noticeText").value.trim();
+  document.documentElement.lang = hindi ? "hi" : "en";
 
-if(!text){
-alert(hindi?"कृपया पहले नोटिस पेस्ट करें।":"Please paste a notice first.");
-return;
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = hindi
+      ? element.dataset.hi
+      : element.dataset.en;
+  });
+
+  document.getElementById("langbtn").textContent =
+    hindi ? "English" : "हिन्दी";
+
+  document.getElementById("noticeText").placeholder =
+    hindi
+      ? "अपना नोटिस यहाँ पेस्ट करें..."
+      : "Paste your notice here...";
+
+  if (analysisText && !document.getElementById("output").classList.contains("hidden")) {
+    analyzeNotice(false);
+  }
+
+  // Re-draw any reading warning in the newly selected language.
+  renderWarnings();
+
+  if (!busy) {
+    setStatus(hindi
+      ? "PDF, TXT, JPG और PNG समर्थित हैं। अधिकतम 10 MB।"
+      : "Supported: PDF, TXT, JPG and PNG. Maximum 10 MB.");
+  }
 }
 
-const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+// ------------------------------
+// STATUS, WARNINGS AND SCRIPT LOADER
+// ------------------------------
 
-const dates=text.match(/\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4})\b/gi)||[];
-
-const keywords=["Aadhaar","ID card","photograph","marksheet","certificate","fee receipt","admit card","registration number"];
-
-const docs=keywords.filter(x=>text.toLowerCase().includes(x.toLowerCase()));
-
-const actionWords = [
-"submit","bring","carry","report","attend",
-"register","apply","pay","complete","visit",
-"contact","upload","download","collect",
-" जमा करें","लाएं","जमा करना","संपर्क करें"
-];
-
-const tasks = lines.filter(line =>
-  actionWords.some(word =>
-    line.toLowerCase().includes(word.toLowerCase())
-  )
-);
-
-let output=(hindi?"📌 नोटिस का सारांश\n":"📌 NOTICE SUMMARY\n")+lines.slice(0,3).join("\n");
-
-output+="\n\n"+(hindi?"📅 तारीखें\n":"📅 DATES\n")+(dates.length?[...new Set(dates)].join("\n"):(hindi?"कोई तारीख नहीं मिली।":"No dates detected."));
-
-output+="\n\n"+(hindi?"📄 संभावित जरूरी दस्तावेज़\n":"📄 POSSIBLE DOCUMENTS\n")+(docs.length?docs.join("\n"):(hindi?"कोई सामान्य दस्तावेज़ नहीं मिला।":"No common document keywords detected."));
-
-output+="\n\n"+(hindi?"✅ संभावित निर्देश\n":"✅ POSSIBLE ACTIONS\n")+(tasks.length?tasks.join("\n"):(hindi?"मूल नोटिस ध्यान से पढ़ें।":"Please read the original notice carefully."));
-
-output+="\n\n"+(hindi?"⚠️ यह शुरुआती टेक्स्ट-आधारित विश्लेषण है। अंतिम जानकारी के लिए मूल नोटिस देखें।":"⚠️ This is a basic text-based analysis. Always check the original notice for accurate information.");
-
-document.getElementById("result").textContent=output;
-document.getElementById("output").hidden=false;
-document.getElementById("output").scrollIntoView({behavior:"smooth"});
+function setStatus(message) {
+  document.getElementById("fileStatus").textContent = message;
 }
-</script>
-<!-- NoticeMate PDF Reader -->
-<section id="pdf-reader">
-  <h2>📄 NoticeMate PDF Reader</h2>
-  <p>Upload your college notice or syllabus PDF.</p>
 
-  <input type="file" id="pdf-upload" accept="application/pdf">
+// Warnings about pages that could not be fully read.
+// Each item looks like {type:"ocr-limit", pages:[6,7]}.
+let readWarnings = [];
 
-  <div id="pdf-result"></div>
-</section>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>  <!-- PDF Reader HTML -->
-<section id="pdf-reader">
-...
-</section>
+function warningText(warning) {
 
-<!-- PDF.js Library -->
-<script src="...pdf.min.js"></script>
+  const list = warning.pages.join(", ");
 
-<!-- PDF Reading JavaScript -->
-<script>
-const pdfInput = document.getElementById("pdf-upload");
-const pdfResult = document.getElementById("pdf-result");
+  switch (warning.type) {
 
-if (pdfInput && pdfResult) {
-  pdfInput.addEventListener("change", async function () {
-    const file = this.files[0];
-    if (!file) return;
+    case "ocr-limit":
+      return hindi
+        ? `केवल पहले 5 स्कैन किए गए पेज का OCR हुआ। ये पेज नहीं पढ़े गए: ${list}। कृपया इन्हें मूल PDF में देखें।`
+        : `Only the first 5 scanned pages were read with OCR. Pages not read: ${list}. Please check them in the original PDF.`;
 
-    pdfResult.textContent = "Reading your PDF...";
+    case "ocr-failed":
+      return hindi
+        ? `OCR ये पेज नहीं पढ़ सका: ${list}। बाकी पेजों का टेक्स्ट सुरक्षित रखा गया है।`
+        : `OCR could not read these pages: ${list}. Text from the other pages was kept.`;
+
+    case "ocr-unavailable":
+      return hindi
+        ? `OCR लोड नहीं हो सका (इंटरनेट जांचें)। स्कैन किए गए ये पेज नहीं पढ़े गए: ${list}। बाकी पेजों का टेक्स्ट सुरक्षित रखा गया है।`
+        : `OCR could not load (check your internet). Scanned pages not read: ${list}. Text from the other pages was kept.`;
+
+    case "ocr-size":
+      return hindi
+        ? `ये पेज OCR के लिए बहुत बड़े हैं: ${list}।`
+        : `These pages are too large for OCR: ${list}.`;
+
+    default:
+      return "";
+  }
+}
+
+function renderWarnings() {
+
+  const box = document.getElementById("fileWarning");
+
+  if (!readWarnings.length) {
+    box.textContent = "";
+    box.classList.add("hidden");
+    return;
+  }
+
+  box.textContent = "⚠️ " + readWarnings
+    .map(warningText)
+    .filter(Boolean)
+    .join("\n⚠️ ");
+
+  box.classList.remove("hidden");
+}
+
+const loadedScripts = {};
+
+function loadScript(url, name) {
+
+  if (loadedScripts[name]) return loadedScripts[name];
+
+  loadedScripts[name] = new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    script.src = url;
+    script.async = true;
+
+    script.onload = resolve;
+
+    script.onerror = () => {
+      delete loadedScripts[name];
+      reject(new Error("library-load"));
+    };
+
+    document.head.appendChild(script);
+
+  });
+
+  return loadedScripts[name];
+}
+
+// ------------------------------
+// PDF.JS LAZY LOADING
+// ------------------------------
+
+async function getPDFLibrary() {
+
+  if (!window.pdfjsLib) {
+
+    await loadScript(
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+      "pdfjs"
+    );
+
+  }
+
+  if (!window.pdfjsLib) {
+    throw new Error("pdf-library");
+  }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  return pdfjsLib;
+}
+
+// ------------------------------
+// OCR LAZY LOADING
+// ------------------------------
+
+async function getOCRLibrary() {
+
+  if (!window.Tesseract) {
+
+    await loadScript(
+      "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+      "tesseract"
+    );
+
+  }
+
+  if (!window.Tesseract) {
+    throw new Error("ocr-library");
+  }
+
+  return window.Tesseract;
+}
+
+// ------------------------------
+// PDF TEXT LINE EXTRACTION
+// ------------------------------
+
+function formatPDFText(items) {
+
+  // Sort once, then group adjacent items by their vertical position.
+  // This avoids repeatedly searching every previously-created line.
+  const sorted = items
+    .filter(item => item.str && item.str.trim())
+    .map(item => ({
+      x: item.transform ? item.transform[4] : 0,
+      y: item.transform ? item.transform[5] : 0,
+      text: item.str
+    }))
+    .sort((a, b) => b.y - a.y || a.x - b.x);
+
+  const lines = [];
+
+  for (const item of sorted) {
+    let line = lines[lines.length - 1];
+
+    if (!line || Math.abs(line.y - item.y) >= 3) {
+      line = { y: item.y, items: [] };
+      lines.push(line);
+    }
+
+    line.items.push(item);
+  }
+
+  return lines.map(line =>
+    line.items
+      .sort((a, b) => a.x - b.x)
+      .map(item => item.text)
+      .join(" ")
+  ).join("\n");
+}
+
+// ------------------------------
+// SCANNED-PAGE DETECTION HELPERS
+// ------------------------------
+
+const MIN_PAGE_TEXT = 25;   // fewer visible characters than this = "very little text"
+const MAX_OCR_PAGES = 5;    // OCR is limited to this many pages per PDF
+
+// Counts visible characters, ignoring spaces and line breaks.
+function textLength(text) {
+  return (text || "").replace(/\s/g, "").length;
+}
+
+// PDF.js uses "operators" to describe what a page draws.
+// These are the ones that draw pictures.
+function getImageOperators(library) {
+
+  const names = [
+    "paintImageXObject",
+    "paintInlineImageXObject",
+    "paintImageMaskXObject",
+    "paintImageXObjectRepeat",
+    "paintImageMaskXObjectGroup",
+    "paintImageMaskXObjectRepeat",
+    "paintInlineImageXObjectGroup",
+    "paintJpegXObject"
+  ];
+
+  return names
+    .map(name => library.OPS && library.OPS[name])
+    .filter(value => typeof value === "number");
+
+}
+
+// True if the page draws at least one picture (a scanned page does).
+// If PDF.js cannot tell us, we answer true and let the blank-page check decide.
+async function pageHasImages(page, imageOps) {
+
+  try {
+
+    const operatorList = await page.getOperatorList();
+
+    return operatorList.fnArray.some(fn => imageOps.includes(fn));
+
+  } catch (error) {
+
+    console.error(error);
+    return true;
+
+  }
+
+}
+
+// True if almost every pixel of the drawn page is white.
+// A wrong "not blank" only costs extra OCR time, so this check is cautious.
+function isCanvasBlank(canvas) {
+
+  try {
+
+    const context = canvas.getContext("2d");
+
+    const data = context.getImageData(
+      0, 0, canvas.width, canvas.height
+    ).data;
+
+    let samples = 0;
+    let ink = 0;
+
+    // Look at every second pixel (each pixel = 4 numbers).
+    for (let i = 0; i < data.length; i += 8) {
+
+      samples++;
+
+      const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+
+      if (brightness < 200) ink++;
+
+    }
+
+    return samples > 0 && (ink / samples) < 0.00005;
+
+  } catch (error) {
+
+    console.error(error);
+    return false;
+
+  }
+
+}
+
+// ------------------------------
+// DRAW A PDF PAGE FOR OCR
+// ------------------------------
+
+async function renderPageForOCR(page) {
+
+  const originalViewport = page.getViewport({scale:1});
+
+  const maxDimension = 1800;
+
+  const scale = Math.min(
+    1.5,
+    maxDimension / Math.max(
+      originalViewport.width,
+      originalViewport.height
+    )
+  );
+
+  const viewport = page.getViewport({scale});
+
+  const width = Math.ceil(viewport.width);
+  const height = Math.ceil(viewport.height);
+
+  if (width * height > 3240000) {
+    throw new Error("ocr-size");
+  }
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = width;
+  canvas.height = height;
+
+  const context = canvas.getContext("2d");
+
+  // White background, so unpainted areas are not transparent.
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, width, height);
+
+  await page.render({
+    canvasContext:context,
+    viewport:viewport
+  }).promise;
+
+  return canvas;
+
+}
+
+// ------------------------------
+// PDF READER
+// ------------------------------
+
+async function readPDF(file) {
+
+  setStatus(hindi
+    ? "PDF लाइब्रेरी लोड हो रही है..."
+    : "Loading PDF reader...");
+
+  const library = await getPDFLibrary();
+
+  const buffer = await file.arrayBuffer();
+
+  const pdf = await library.getDocument({
+    data:new Uint8Array(buffer),
+    isEvalSupported:false,
+    stopAtErrors:true
+  }).promise;
+
+  if (pdf.numPages > 30) {
+    await pdf.destroy();
+    throw new Error("too-many-pages");
+  }
+
+  const imageOps = getImageOperators(library);
+
+  let fullText = "";
+  let ocrWorker = null;
+  let ocrAttempts = 0;
+  let ocrUnavailable = false;
+
+  const skippedPages = [];      // scanned pages beyond the OCR limit
+  const failedPages = [];       // OCR started but failed on this page
+  const unavailablePages = [];  // OCR library could not load
+  const sizePages = [];         // page too large for OCR
+
+  // Loads OCR once, and only when a page really needs it.
+  async function getWorker() {
+
+    if (ocrWorker) return ocrWorker;
+
+    setStatus(hindi
+      ? "स्कैन किए गए पेज के लिए OCR लोड हो रहा है..."
+      : "Loading OCR for scanned pages...");
 
     try {
-      const pdfData = await pdfjsLib.getDocument({
-        data: await file.arrayBuffer()
-      }).promise;
 
-      let fullText = "";
+      const OCR = await getOCRLibrary();
 
-      for (let pageNum = 1; pageNum <= pdfData.numPages; pageNum++) {
-        const page = await pdfData.getPage(pageNum);
-        const content = await page.getTextContent();
-        fullText += content.items.map(item => item.str).join(" ") + "\n";
+      ocrWorker = await OCR.createWorker("eng+hin");
+
+    } catch (error) {
+
+      console.error(error);
+      throw new Error("ocr-unavailable");
+
+    }
+
+    return ocrWorker;
+
+  }
+
+  try {
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+
+      setStatus(hindi
+        ? `पेज ${i}/${pdf.numPages} पढ़ा जा रहा है...`
+        : `Reading page ${i} of ${pdf.numPages}...`);
+
+      const page = await pdf.getPage(i);
+
+      const content = await page.getTextContent();
+
+      const nativeText = formatPDFText(content.items);
+
+      let finalPageText = nativeText;
+
+      // A page is treated as "scanned" only if it has very little text
+      // AND it contains a picture. Blank pages and short real-text
+      // pages (no picture) are left alone.
+      const looksScanned =
+        textLength(nativeText) < MIN_PAGE_TEXT &&
+        await pageHasImages(page, imageOps);
+
+      if (looksScanned) {
+
+        if (ocrUnavailable) {
+
+          unavailablePages.push(i);
+
+        } else if (ocrAttempts >= MAX_OCR_PAGES) {
+
+          skippedPages.push(i);
+
+        } else {
+
+          try {
+
+            const canvas = await renderPageForOCR(page);
+
+            try {
+
+              // A scan of an empty sheet needs no OCR.
+              if (!isCanvasBlank(canvas)) {
+
+                const worker = await getWorker();
+
+                ocrAttempts++;
+
+                setStatus(hindi
+                  ? `स्कैन किए गए पेज ${i} पर OCR चल रहा है...`
+                  : `Running OCR on scanned page ${i}...`);
+
+                const result = await worker.recognize(canvas);
+
+                const ocrText = result.data.text || "";
+
+                // Use OCR only if it found more text than the PDF already had.
+                if (textLength(ocrText) > textLength(nativeText)) {
+                  finalPageText = ocrText;
+                }
+
+              }
+
+            } finally {
+
+              canvas.width = 0;
+              canvas.height = 0;
+
+            }
+
+          } catch (ocrError) {
+
+            // One bad page must not throw away the other pages.
+            console.error(ocrError);
+
+            if (ocrError.message === "ocr-size") {
+              sizePages.push(i);
+            } else if (ocrError.message === "ocr-unavailable") {
+              ocrUnavailable = true;
+              unavailablePages.push(i);
+            } else {
+              failedPages.push(i);
+            }
+
+          }
+
+        }
+
       }
 
-      pdfResult.textContent = fullText || "No readable text found.";
-    } catch (error) {
-      pdfResult.textContent = "Unable to read this PDF. Please try another file.";
-      console.error(error);
+      fullText += "\n\nPAGE " + i + "\n" + finalPageText;
+
+      if (fullText.length > 2000000) {
+        throw new Error("text-too-large");
+      }
+
+      if (typeof page.cleanup === "function") page.cleanup();
+
     }
-  });
+
+  } finally {
+
+    if (ocrWorker) {
+
+      try {
+        await ocrWorker.terminate();
+      } catch (error) {
+        console.error("OCR worker cleanup failed:", error);
+      }
+
+    }
+
+    // Release PDF.js page/document resources after extraction.
+    try {
+      await pdf.destroy();
+    } catch (error) {
+      console.error("PDF cleanup failed:", error);
+    }
+
+    // Save warnings even if something fails later.
+    if (skippedPages.length)
+      readWarnings.push({type:"ocr-limit", pages:skippedPages});
+
+    if (failedPages.length)
+      readWarnings.push({type:"ocr-failed", pages:failedPages});
+
+    if (unavailablePages.length)
+      readWarnings.push({type:"ocr-unavailable", pages:unavailablePages});
+
+    if (sizePages.length)
+      readWarnings.push({type:"ocr-size", pages:sizePages});
+
+  }
+
+  if (!fullText.replace(/PAGE \d+/g,"").trim()) {
+
+    throw new Error(
+      unavailablePages.length ? "ocr-library" : "empty-pdf"
+    );
+
+  }
+
+  return fullText;
+
 }
+
+// ------------------------------
+// IMAGE OCR
+// ------------------------------
+
+async function readImage(file) {
+
+  // Compressed images can decode to very large bitmaps. Check decoded
+  // dimensions before passing the file to OCR.
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+    const maxPixels = 20000000;
+
+    if (bitmap.width * bitmap.height > maxPixels) {
+      throw new Error("image-too-large");
+    }
+  } finally {
+    if (bitmap) bitmap.close();
+  }
+
+  const OCR = await getOCRLibrary();
+
+  setStatus(hindi
+    ? "इमेज पढ़ने के लिए OCR शुरू हो रहा है..."
+    : "Starting image OCR...");
+
+  const worker = await OCR.createWorker("eng+hin");
+
+  try {
+    const result = await worker.recognize(file);
+    return result.data.text || "";
+  } finally {
+    await worker.terminate();
+  }
+}
+
+// ------------------------------
+// FILE UPLOAD
+// ------------------------------
+
+const fileInput = document.getElementById("fileInput");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const copyBtn = document.getElementById("copyBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const noticeText = document.getElementById("noticeText");
+
+function invalidateAnalysis() {
+  analysisText = "";
+  document.getElementById("output").classList.add("hidden");
+  document.getElementById("result").textContent = "";
+  copyBtn.disabled = true;
+  downloadBtn.disabled = true;
+}
+
+noticeText.addEventListener("input", invalidateAnalysis);
+
+fileInput.addEventListener("change", async function() {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (busy) return;
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  const isPDF = extension === "pdf";
+  const isTXT = extension === "txt";
+
+  const isImage = ["jpg","jpeg","png"].includes(extension);
+
+  if (!isPDF && !isTXT && !isImage) {
+
+    setStatus(hindi
+      ? "यह फाइल फॉर्मेट समर्थित नहीं है। PDF, TXT, JPG या PNG चुनें।"
+      : "Unsupported file format. Choose PDF, TXT, JPG or PNG.");
+
+    this.value = "";
+    return;
+
+  }
+
+  if (file.size === 0) {
+
+    setStatus(hindi
+      ? "यह फाइल खाली है।"
+      : "This file is empty.");
+
+    this.value = "";
+    return;
+
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+
+    setStatus(hindi
+      ? "फाइल 10 MB से छोटी होनी चाहिए।"
+      : "File must be smaller than 10 MB.");
+
+    this.value = "";
+    return;
+
+  }
+
+  invalidateAnalysis();
+  busy = true;
+  fileInput.disabled = true;
+  analyzeBtn.disabled = true;
+
+  // Start fresh: clear warnings from any earlier file.
+  readWarnings = [];
+  renderWarnings();
+
+  try {
+
+    let newText = "";
+
+    if (isTXT) {
+
+      newText = await file.text();
+      if (newText.length > 2000000) throw new Error("text-too-large");
+
+    }
+
+    else if (isPDF) {
+
+      newText = await readPDF(file);
+
+    }
+
+    else if (isImage) {
+
+      newText = await readImage(file);
+
+    }
+
+    if (!newText.trim()) {
+      throw new Error("empty");
+    }
+
+    // Replace pasted text only after successful extraction.
+    document.getElementById("noticeText").value = newText;
+
+    analysisText = "";
+
+    document.getElementById("output").classList.add("hidden");
+
+    // If some pages were not fully read, say so instead of a plain success.
+    if (readWarnings.length) {
+
+      setStatus(hindi
+        ? "फाइल पढ़ी गई, लेकिन कुछ पेज पूरी तरह नहीं पढ़े जा सके। नीचे दी गई चेतावनी देखें, फिर Analyze पर क्लिक करें।"
+        : "File read, but some pages were not fully read. See the warning below, then click Analyze.");
+
+    } else {
+
+      setStatus(hindi
+        ? "फाइल सफलतापूर्वक पढ़ ली गई। अब Analyze पर क्लिक करें।"
+        : "File successfully read. Click Analyze to continue.");
+
+    }
+
+  }
+
+  catch(error) {
+
+    console.error(error);
+
+    let message;
+
+    if (error.message === "too-many-pages") {
+      message = hindi
+        ? "PDF में 30 से अधिक पेज हैं। छोटी PDF चुनें।"
+        : "PDF has more than 30 pages. Please choose a smaller PDF.";
+    }
+
+    else if (error.message === "library-load" ||
+             error.message === "pdf-library") {
+      message = hindi
+        ? "PDF रीडर लोड नहीं हुआ। इंटरनेट कनेक्शन जांचें।"
+        : "PDF reader could not load. Check your internet connection.";
+    }
+
+    else if (error.message === "ocr-library") {
+      message = hindi
+        ? "OCR लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जांचें।"
+        : "OCR library could not load. Check your internet connection.";
+    }
+
+    else if (error.message === "text-too-large") {
+      message = hindi
+        ? "फाइल से निकला टेक्स्ट बहुत बड़ा है। छोटी फाइल या कम पेज वाली PDF चुनें।"
+        : "The extracted text is too large. Please choose a smaller file or a PDF with fewer pages.";
+    }
+
+    else if (error.message === "empty-pdf" ||
+             error.message === "empty") {
+      message = hindi
+        ? "फाइल में पढ़ने योग्य टेक्स्ट नहीं मिला।"
+        : "No readable text was found in the file.";
+    }
+
+    else if (error.message === "ocr-size" || error.message === "image-too-large") {
+      message = hindi
+        ? "इमेज का आकार OCR के लिए बहुत बड़ा है। छोटी इमेज चुनें।"
+        : "Image dimensions are too large for OCR. Please choose a smaller image.";
+    }
+
+    else {
+      message = hindi
+        ? "फाइल पढ़ने में समस्या आई। दूसरी फाइल आजमाएं।"
+        : "Unable to read this file. Please try another file.";
+    }
+
+    setStatus(message);
+
+  }
+
+  finally {
+
+    renderWarnings();
+
+    busy = false;
+
+    fileInput.disabled = false;
+    analyzeBtn.disabled = false;
+
+    // Allows selecting the same file again.
+    this.value = "";
+
+  }
+
+});
+
+// ------------------------------
+// NOTICE ANALYZER
+// ------------------------------
+
+function analyzeNotice(shouldScroll = true) {
+
+  const text = document.getElementById("noticeText")
+    .value.trim();
+
+  if (!text) {
+
+    if (shouldScroll) {
+      alert(hindi
+        ? "कृपया पहले नोटिस पेस्ट या अपलोड करें।"
+        : "Please paste or upload a notice first.");
+    }
+
+    return;
+
+  }
+
+  const lines = text.split(/\r?\n+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  const dates = text.match(
+    /(?:\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b|[०-९]{1,2}\s*(?:जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)\s*[०-९]{2,4}|(?:दिनांक|तारीख)\s*[:：-]?\s*[०-९]{1,2}[./-][०-९]{1,2}[./-][०-९]{2,4})/gi
+  ) || [];
+
+  const keywords = [
+    "Aadhaar",
+    "ID card",
+    "photograph",
+    "marksheet",
+    "certificate",
+    "fee receipt",
+    "admit card",
+    "registration number",
+    "आधार कार्ड",
+    "प्रवेश पत्र",
+    "फीस रसीद",
+    "प्रमाण पत्र",
+    "अंकपत्र"
+  ];
+
+  const foundDocs = keywords.filter(item =>
+    text.toLowerCase().includes(item.toLowerCase())
+  );
+
+  const actionPattern =
+    /\b(submit|bring|carry|report|attend|register|apply|pay|complete|visit|contact|upload|download|collect|produce|required|must|shall|inform|verify|renew|deposit)\b|जमा करें|जमा करना|संपर्क करें|उपस्थित हों|भुगतान करें|आवेदन करें|लेकर आएं|प्रस्तुत करें|रिपोर्ट करें|अनिवार्य|सूचित किया जाता है|जांच कराएं|करना होगा|पहुँचें|पहुंचें/i;
+
+  const tasks = lines.filter(line =>
+    actionPattern.test(line)
+  );
+
+  const uniqueDates = [...new Set(dates)];
+  const uniqueDocs = [...new Set(foundDocs)];
+  const uniqueTasks = [...new Set(tasks)];
+
+  let output = "";
+
+  output += hindi
+    ? "📌 नोटिस का मुख्य विवरण\n"
+    : "📌 NOTICE OVERVIEW\n";
+
+  output += lines.slice(0,5).join("\n");
+
+  output += "\n\n" + (hindi
+    ? "📅 पहचानी गई तारीखें\n"
+    : "📅 DETECTED DATES\n");
+
+  output += uniqueDates.length
+    ? uniqueDates.join("\n")
+    : (hindi ? "कोई तारीख नहीं मिली।" : "No dates detected.");
+
+  output += "\n\n" + (hindi
+    ? "📄 संभावित जरूरी दस्तावेज़\n"
+    : "📄 POSSIBLE DOCUMENTS\n");
+
+  output += uniqueDocs.length
+    ? uniqueDocs.join("\n")
+    : (hindi
+      ? "कोई सामान्य दस्तावेज़ नहीं मिला।"
+      : "No common document keywords detected.");
+
+  output += "\n\n" + (hindi
+    ? "✅ संभावित निर्देश\n"
+    : "✅ POSSIBLE ACTIONS\n");
+
+  output += uniqueTasks.length
+    ? uniqueTasks.join("\n")
+    : (hindi
+      ? "कोई स्पष्ट निर्देश नहीं मिला।"
+      : "No clear action keywords detected.");
+
+  output += "\n\n" + (hindi
+    ? "⚠️ यह बेसिक कीवर्ड-आधारित विश्लेषण है। यह AI सारांश या अनुवाद नहीं है। सभी तारीखों, दस्तावेज़ों और निर्देशों को मूल नोटिस से सत्यापित करें।"
+    : "⚠️ This is basic keyword-based analysis, not an AI summary or translation. Verify all dates, documents and instructions against the original notice.");
+
+  analysisText = output;
+
+  document.getElementById("result").textContent = output;
+
+  document.getElementById("output").classList.remove("hidden");
+  copyBtn.disabled = false;
+  downloadBtn.disabled = false;
+
+  if (shouldScroll) {
+    document.getElementById("output")
+      .scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+}
+
+// ------------------------------
+// COPY RESULTS
+// ------------------------------
+
+async function copyResult() {
+
+  if (!analysisText) return;
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+      await navigator.clipboard.writeText(analysisText);
+
+    } else {
+
+      const area = document.createElement("textarea");
+
+      area.value = analysisText;
+
+      document.body.appendChild(area);
+
+      area.select();
+
+      const copied = document.execCommand("copy");
+
+      area.remove();
+
+      if (!copied) throw new Error("copy-failed");
+
+    }
+
+    alert(hindi ? "कॉपी हो गया!" : "Results copied!");
+
+  }
+
+  catch(error) {
+
+    alert(hindi
+      ? "कॉपी नहीं हो पाया।"
+      : "Unable to copy results.");
+
+  }
+
+}
+
+// ------------------------------
+// DOWNLOAD RESULTS
+// ------------------------------
+
+function downloadResult() {
+
+  if (!analysisText) return;
+
+  const blob = new Blob(
+    [analysisText],
+    {type:"text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "NoticeMate-Analysis.txt";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+}
+
 </script>
 
 </body>
-</html> </body>
 </html>
