@@ -1,1517 +1,870 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#e8eee4">
-<meta name="description" content="NoticeMate helps students read and understand college notices, academic updates and important announcements.">
-
-<title>NoticeMate | Smart Student Assistant</title>
+<meta name="description" content="NoticeMate - a smart study and academic management platform for school, college and competitive exam students.">
+<title>NoticeMate | Student Assistant</title>
 
 <style>
-:root {
+:root{
   --sage:#81947c;
-  --dark:#344b3c;
-  --cream:#f7f5ed;
-  --light:#e8eee4;
+  --dark:#26352b;
+  --cream:#f5f5ed;
   --white:#fff;
-  --text:#354238;
-  --muted:#68766a;
+  --soft:#e8eee4;
+  --muted:#6e796e;
   --border:#dce4d8;
-  --shadow:0 5px 22px rgba(52,75,60,.08);
+  --danger:#b94c4c;
+  --shadow:0 8px 25px rgba(38,53,43,.07);
 }
-
-* { box-sizing:border-box; }
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:100px;
-}
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
   background:var(--cream);
-  color:var(--text);
-}
-
-button,input,textarea { font:inherit; }
-
-button { cursor:pointer; }
-
-button:focus-visible,a:focus-visible,
-input:focus-visible,textarea:focus-visible {
-  outline:3px solid var(--sage);
-  outline-offset:3px;
-}
-
-header {
-  background:var(--light);
-  padding:48px 18px 38px;
-  text-align:center;
-}
-
-.logo {
-  font-size:34px;
-  font-weight:bold;
   color:var(--dark);
-}
-
-.logo span { color:var(--sage); }
-
-header h1 {
-  font-size:28px;
-  margin:22px 0 10px;
-  color:var(--dark);
-}
-
-header p {
-  color:var(--muted);
   line-height:1.6;
-  max-width:500px;
-  margin:auto;
 }
-
-.tag {
-  display:inline-block;
-  background:white;
-  color:var(--dark);
-  padding:8px 14px;
-  border-radius:25px;
-  font-size:12px;
-  font-weight:bold;
-  margin-top:12px;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{
+  background:rgba(245,245,237,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(12px);
 }
-
-nav {
-  background:white;
-  padding:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:0 2px 10px #344b3c0b;
+.nav-wrap{
+  max-width:1150px;margin:auto;padding:13px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
 }
-
-nav a {
-  color:var(--dark);
-  text-decoration:none;
-  font-weight:bold;
-  font-size:13px;
-  padding:10px 8px;
-  min-height:44px;
-  display:flex;
-  align-items:center;
+.logo{font-size:25px;font-weight:800;color:var(--dark)}
+.logo span{color:var(--sage)}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:13px;font-weight:700;color:var(--muted)}
+.nav-links a:hover{color:var(--sage)}
+.lang-btn,.btn{
+  border:0;border-radius:10px;padding:10px 15px;
+  background:var(--sage);color:white;font-weight:700;
 }
-
-.lang {
-  border:1px solid var(--border);
-  background:var(--light);
-  color:var(--dark);
-  padding:10px 16px;
-  min-height:44px;
-  border-radius:22px;
-  font-weight:bold;
+.lang-btn{padding:8px 12px}
+.btn.secondary{background:var(--soft);color:var(--dark)}
+.btn.danger{background:#f8e5e5;color:var(--danger)}
+.btn.small{padding:7px 10px;font-size:12px}
+button:focus,input:focus,select:focus,textarea:focus{
+  outline:2px solid #9caf96;outline-offset:2px
 }
-
-main {
-  max-width:850px;
-  margin:30px auto;
-  padding:0 16px;
+main{max-width:1150px;margin:auto;padding:25px 20px 60px}
+.hero{
+  background:linear-gradient(125deg,#dce8d8,#f1f2e9);
+  padding:55px 35px;border-radius:24px;margin:15px 0 28px;
 }
-
-.card {
-  background:white;
-  padding:24px;
-  border-radius:18px;
-  margin-bottom:22px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--border);
-  scroll-margin-top:100px;
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:13px}
+.hero p{max-width:650px;color:#536153;font-size:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section{margin:35px 0;scroll-margin-top:90px}
+.section-head{margin-bottom:18px}
+.section-head h2{font-size:25px}
+.section-head p{color:var(--muted);font-size:14px}
+.role-grid,.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
 }
-
-h2 {
-  font-size:21px;
-  color:var(--dark);
-  margin-top:0;
+.card,.panel,.tool{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:17px;padding:20px;box-shadow:var(--shadow);
 }
-
-p { line-height:1.6; }
-
-.muted {
-  color:var(--muted);
-  font-size:13px;
+.role-card{cursor:pointer;transition:.2s}
+.role-card:hover{transform:translateY(-3px);border-color:var(--sage)}
+.role-card .emoji{font-size:32px;margin-bottom:10px}
+.role-card h3{margin-bottom:5px}
+.role-card p{font-size:13px;color:var(--muted)}
+.role-card .btn{margin-top:15px}
+.dashboard{display:none}
+.dashboard.active{display:block}
+.dashboard-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:18px
 }
-
-textarea {
-  width:100%;
-  min-height:160px;
-  padding:15px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#fcfcf8;
-  color:var(--text);
-  font-size:15px;
-  resize:vertical;
-  outline-color:var(--sage);
+.dashboard-top p{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
+.tab-btn{
+  background:var(--white);border:1px solid var(--border);
+  color:var(--dark);border-radius:10px;padding:9px 13px;font-weight:700;
 }
-
-input[type=file] {
-  width:100%;
-  margin:12px 0;
-  padding:13px;
-  background:var(--light);
-  border-radius:10px;
-  border:1px dashed var(--sage);
+.tab-btn.active{background:var(--sage);color:white;border-color:var(--sage)}
+.module{display:none}
+.module.active{display:block}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool h3{font-size:17px;margin-bottom:12px}
+.tool p.hint{font-size:12px;color:var(--muted);margin:-5px 0 12px}
+.field{margin:10px 0}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea,
+.inline-form input,.inline-form select{
+  width:100%;padding:11px;border:1px solid var(--border);
+  border-radius:9px;background:#fbfcf9;color:var(--dark);
 }
-
-.primary {
-  width:100%;
-  background:var(--dark);
-  color:white;
-  border:0;
-  padding:15px;
-  min-height:48px;
-  border-radius:11px;
-  font-weight:bold;
-  margin-top:13px;
+.field textarea{min-height:85px;resize:vertical}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inline-form input,.inline-form select{flex:1;min-width:130px}
+.entry-list{margin-top:13px}
+.entry{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:10px;padding:11px 0;border-bottom:1px solid var(--border);
 }
-
-.primary:hover:not(:disabled) {
-  background:#506b55;
+.entry:last-child{border-bottom:0}
+.entry-main{min-width:0;flex:1}
+.entry-main strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.entry-main small{display:block;color:var(--muted);font-size:12px}
+.entry-actions{display:flex;gap:5px;flex-wrap:wrap}
+.done{text-decoration:line-through;color:#899489}
+.progress-track{height:9px;background:#e8eee4;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:var(--sage);width:0;transition:.3s}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.stat{background:var(--soft);padding:15px;border-radius:13px}
+.stat strong{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+.empty{font-size:13px;color:var(--muted);padding:10px 0}
+.notice-output{
+  white-space:pre-wrap;background:#f5f7f2;padding:14px;
+  border-radius:10px;font-size:13px;margin-top:12px;overflow-wrap:anywhere
 }
-
-button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
+.badge{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  background:var(--soft);font-size:11px;font-weight:700
 }
-
-.secondary {
-  background:var(--light);
-  color:var(--dark);
-  border:1px solid var(--border);
-  padding:12px 16px;
-  min-height:44px;
-  border-radius:10px;
-  font-weight:bold;
+footer{
+  background:#26352b;color:#edf2e9;text-align:center;
+  padding:25px 15px;font-size:13px
 }
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:16px;
+footer p{opacity:.8}
+.hidden{display:none!important}
+@media(max-width:750px){
+  .role-grid,.grid{grid-template-columns:1fr}
+  .module-grid{grid-template-columns:1fr}
+  .hero{padding:35px 22px}
+  .nav-wrap{justify-content:center}
+  .nav-links{justify-content:center;gap:12px}
+  .nav-links a{font-size:12px}
+  main{padding:15px 13px 45px}
 }
-
-.status {
-  padding:13px;
-  background:var(--light);
-  color:var(--dark);
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.6;
-  margin:12px 0;
-  overflow-wrap:anywhere;
-}
-
-/* Warm cream-yellow box for reading warnings (new) */
-.warning {
-  background:#fbf3df;
-  border:1px solid #e6d7a8;
-  color:#5b4a14;
-  white-space:pre-line;
-}
-
-.result {
-  white-space:pre-wrap;
-  line-height:1.8;
-  font-size:14px;
-  overflow-wrap:anywhere;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-}
-
-.tool {
-  background:var(--light);
-  padding:18px;
-  border-radius:13px;
-}
-
-.tool b { color:var(--dark); }
-
-.about {
-  text-align:center;
-  background:var(--light);
-}
-
-.founder {
-  font-size:25px;
-  font-weight:bold;
-  color:var(--dark);
-}
-
-.hidden { display:none; }
-
-footer {
-  text-align:center;
-  padding:28px 15px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-}
-
-@media(max-width:500px) {
-  .grid { grid-template-columns:1fr; }
-  header h1 { font-size:23px; }
-  .card { padding:19px; }
-  nav { gap:5px; }
+@media(max-width:400px){
+  .stat-grid{grid-template-columns:1fr}
+  .entry{flex-direction:column}
 }
 </style>
 </head>
 
 <body>
-
-<header id="home">
-  <div class="logo">✦ Notice<span>Mate</span></div>
-
-  <h1 id="heading"
-      data-en="Your Smart Student Assistant"
-      data-hi="आपका स्मार्ट स्टूडेंट असिस्टेंट">
-    Your Smart Student Assistant
-  </h1>
-
-  <p id="tagline"
-     data-en="Understand every notice. Organise your studies. Stay prepared."
-     data-hi="हर नोटिस समझें। पढ़ाई व्यवस्थित करें। तैयार रहें।">
-    Understand every notice. Organise your studies. Stay prepared.
-  </p>
-
-  <div class="tag"
-       data-en="Made for Students"
-       data-hi="विद्यार्थियों के लिए बनाया गया">
-    Made for Students
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#home">Notice<span>Mate</span></a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#portals">Student Portals</a>
+      <a href="#notice">Notice Analyzer</a>
+      <a href="#about">About</a>
+      <button class="lang-btn" id="langToggle" type="button">हिंदी</button>
+    </nav>
   </div>
-
-  <p class="muted" style="margin-top:12px">
-    <strong>Ashlesha Pandey</strong> · Founder &amp; Developer
-  </p>
 </header>
 
-<nav>
-  <a href="#home" data-en="Home" data-hi="होम">Home</a>
-  <a href="#notice" data-en="Notice Analyzer" data-hi="नोटिस विश्लेषक">Notice Analyzer</a>
-  <a href="#tools" data-en="Student Tools" data-hi="स्टूडेंट टूल्स">Student Tools</a>
-  <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
-
-  <button class="lang" onclick="changeLanguage()" id="langbtn">
-    हिन्दी
-  </button>
-</nav>
-
 <main>
-
-<!-- NOTICE READER -->
-
-<section class="card" id="notice">
-
-  <h2 data-en="📢 Understand Your Notice"
-      data-hi="📢 अपना नोटिस समझें">
-    📢 Understand Your Notice
-  </h2>
-
-  <p class="muted"
-     data-en="Upload a PDF, TXT or image, or paste your college notice."
-     data-hi="PDF, TXT या इमेज अपलोड करें या कॉलेज का नोटिस पेस्ट करें।">
-    Upload a PDF, TXT or image, or paste your college notice.
+<section class="hero" id="home">
+  <h1 data-en="Your studies. Your plans. One place."
+      data-hi="आपकी पढ़ाई, आपकी योजना — सब एक जगह।">
+    Your studies. Your plans. One place.
+  </h1>
+  <p data-en="A smart academic companion for school students, college students and competitive exam aspirants."
+     data-hi="स्कूल, कॉलेज और प्रतियोगी परीक्षाओं के विद्यार्थियों के लिए एक स्मार्ट स्टडी प्लेटफॉर्म।">
+    A smart academic companion for school students, college students and competitive exam aspirants.
   </p>
+  <div class="hero-actions">
+    <a class="btn" href="#portals">Explore Student Portals</a>
+    <a class="btn secondary" href="#notice">Analyze a Notice</a>
+  </div>
+</section>
 
-  <label for="fileInput"
-         data-en="Upload your file"
-         data-hi="अपनी फाइल अपलोड करें">
-    Upload your file
-  </label>
-
-  <input
-    type="file"
-    id="fileInput"
-    accept=".pdf,.txt,.jpg,.jpeg,.png"
-  >
-
-  <div class="status"
-       id="fileStatus"
-       role="status"
-       aria-live="polite">
-    Supported: PDF, TXT, JPG and PNG. Maximum 10 MB.
+<section class="section" id="portals">
+  <div class="section-head">
+    <h2>Choose Your Student Portal</h2>
+    <p>Select the dashboard that matches your academic journey.</p>
   </div>
 
-  <!-- Reading warnings (stays visible until another file is chosen) -->
-  <div class="status warning hidden"
-       id="fileWarning"
-       role="status"
-       aria-live="polite"></div>
+  <div class="role-grid">
+    <article class="card role-card" onclick="openDashboard('school')">
+      <div class="emoji">🏫</div>
+      <h3>School Students</h3>
+      <p>Manage homework, school syllabus, study plans, timetable and exams.</p>
+      <button class="btn" type="button">Open School Dashboard</button>
+    </article>
 
-  <label for="noticeText"
-         data-en="Paste notice text"
-         data-hi="नोटिस का टेक्स्ट पेस्ट करें">
-    Paste notice text
-  </label>
+    <article class="card role-card" onclick="openDashboard('college')">
+      <div class="emoji">🎓</div>
+      <h3>College Students</h3>
+      <p>Organise subjects, assignments, college exams, timetable and notices.</p>
+      <button class="btn" type="button">Open College Dashboard</button>
+    </article>
 
-  <textarea
-    id="noticeText"
-    placeholder="Paste your notice here..."
-  ></textarea>
-
-  <button class="primary" id="analyzeBtn"
-          onclick="analyzeNotice()"
-          data-en="Analyze My Notice"
-          data-hi="मेरा नोटिस समझें">
-    Analyze My Notice
-  </button>
-
-  <p class="muted"
-     data-en="Basic analysis runs in your browser. Uploaded file content is not sent to an AI server."
-     data-hi="बेसिक विश्लेषण आपके ब्राउज़र में होता है। अपलोड की गई फाइल का टेक्स्ट किसी AI सर्वर पर नहीं भेजा जाता।">
-    Basic analysis runs in your browser. Uploaded file content is not sent to an AI server.
-  </p>
-
-  <p class="muted"
-     data-en="External libraries and OCR language data may load from third-party CDNs."
-     data-hi="बाहरी लाइब्रेरी और OCR भाषा डेटा थर्ड-पार्टी CDN से लोड हो सकते हैं।">
-    External libraries and OCR language data may load from third-party CDNs.
-  </p>
-
-</section>
-
-<!-- RESULTS -->
-
-<section class="card hidden" id="output">
-
-  <h2 data-en="📋 Notice Analysis"
-      data-hi="📋 नोटिस का विश्लेषण">
-    📋 Notice Analysis
-  </h2>
-
-  <div class="result" id="result"></div>
-
-  <div class="actions">
-
-    <button class="secondary" id="copyBtn" onclick="copyResult()" disabled
-            data-en="Copy Results" data-hi="कॉपी करें">
-      Copy Results
-    </button>
-
-    <button class="secondary" id="downloadBtn" onclick="downloadResult()" disabled
-            data-en="Download Results" data-hi="डाउनलोड करें">
-      Download Results
-    </button>
-
+    <article class="card role-card" onclick="openDashboard('competitive')">
+      <div class="emoji">📚</div>
+      <h3>Competitive Exam Aspirants</h3>
+      <p>Track exam preparation, syllabus, revision, mock tests and targets.</p>
+      <button class="btn" type="button">Open Exam Dashboard</button>
+    </article>
   </div>
-
 </section>
 
-<!-- STUDENT TOOLS -->
-
-<section class="card" id="tools">
-
-  <h2 data-en="🎓 Student Tools"
-      data-hi="🎓 स्टूडेंट टूल्स">
-    🎓 Student Tools
-  </h2>
-
-  <div class="grid">
-
-    <div class="tool">
-      📚<br>
-      <b data-en="Study Assistant" data-hi="स्टडी असिस्टेंट">
-        Study Assistant
-      </b>
-      <p class="muted"
-         data-en="Organise your study topics."
-         data-hi="पढ़ाई के विषय व्यवस्थित करें।">
-        Organise your study topics.
-      </p>
-      <small>Coming soon</small>
-    </div>
-
-    <div class="tool">
-      📝<br>
-      <b data-en="Syllabus Manager" data-hi="सिलेबस मैनेजर">
-        Syllabus Manager
-      </b>
-      <p class="muted"
-         data-en="Manage your syllabus."
-         data-hi="अपना सिलेबस व्यवस्थित करें।">
-        Manage your syllabus.
-      </p>
-      <small>Coming soon</small>
-    </div>
-
-    <div class="tool">
-      📅<br>
-      <b data-en="Exam Planner" data-hi="एग्जाम प्लानर">
-        Exam Planner
-      </b>
-      <p class="muted"
-         data-en="Plan your exam preparation."
-         data-hi="परीक्षा की तैयारी की योजना बनाएं।">
-        Plan your exam preparation.
-      </p>
-      <small>Coming soon</small>
-    </div>
-
-    <div class="tool">
-      📌<br>
-      <b data-en="Task Organiser" data-hi="टास्क ऑर्गनाइज़र">
-        Task Organiser
-      </b>
-      <p class="muted"
-         data-en="Manage academic tasks."
-         data-hi="पढ़ाई के काम व्यवस्थित करें।">
-        Manage academic tasks.
-      </p>
-      <small>Coming soon</small>
-    </div>
-
+<!-- SCHOOL DASHBOARD -->
+<section class="section dashboard" id="school">
+  <div class="dashboard-top">
+    <div><h2>🏫 School Dashboard</h2><p>Your school study workspace</p></div>
+    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
   </div>
-
+  <div class="tabs" data-tabs="school">
+    <button class="tab-btn active" onclick="showModule('school','overview',this)">Overview</button>
+    <button class="tab-btn" onclick="showModule('school','planner',this)">Study Planner</button>
+    <button class="tab-btn" onclick="showModule('school','tasks',this)">Homework & Tasks</button>
+    <button class="tab-btn" onclick="showModule('school','syllabus',this)">Syllabus</button>
+    <button class="tab-btn" onclick="showModule('school','timetable',this)">Timetable</button>
+    <button class="tab-btn" onclick="showModule('school','exams',this)">Exam Countdown</button>
+  </div>
+  <div class="module active" data-module="school-overview">
+    <div class="stat-grid" id="school-stats"></div>
+    <div class="tool"><h3>My School Workspace</h3><p>Use the tabs above to plan your study sessions, track homework and monitor syllabus progress.</p></div>
+  </div>
+  <div class="module" data-module="school-planner">
+    <div class="tool">
+      <h3>Daily Study Planner</h3>
+      <p class="hint">Add the subjects and study sessions you want to complete.</p>
+      <div class="inline-form">
+        <input id="school-plan-name" placeholder="Subject / Study task">
+        <input id="school-plan-time" type="time">
+        <input id="school-plan-date" type="date">
+        <button class="btn" onclick="addItem('school','plans','school-plan')">Add</button>
+      </div>
+      <div class="entry-list" id="school-plans"></div>
+    </div>
+  </div>
+  <div class="module" data-module="school-tasks">
+    <div class="tool">
+      <h3>Homework & Tasks</h3>
+      <div class="inline-form">
+        <input id="school-task-name" placeholder="Homework / Task">
+        <input id="school-task-date" type="date">
+        <button class="btn" onclick="addItem('school','tasks','school-task')">Add Task</button>
+      </div>
+      <div class="entry-list" id="school-tasks"></div>
+    </div>
+  </div>
+  <div class="module" data-module="school-syllabus">
+    <div class="tool">
+      <h3>Syllabus Tracker</h3>
+      <p class="hint">Add chapters and mark them complete as you study.</p>
+      <div class="inline-form">
+        <input id="school-syllabus-name" placeholder="Subject / Chapter name">
+        <button class="btn" onclick="addItem('school','syllabus','school-syllabus')">Add Chapter</button>
+      </div>
+      <div id="school-syllabus"></div>
+    </div>
+  </div>
+  <div class="module" data-module="school-timetable">
+    <div class="tool">
+      <h3>My Timetable</h3>
+      <div class="inline-form">
+        <select id="school-time-day">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+        <input id="school-time-subject" placeholder="Subject / Activity">
+        <input id="school-time-hour" type="time">
+        <button class="btn" onclick="addItem('school','timetable','school-time')">Add</button>
+      </div>
+      <div id="school-timetable"></div>
+    </div>
+  </div>
+  <div class="module" data-module="school-exams">
+    <div class="tool">
+      <h3>Exam Countdown</h3>
+      <div class="inline-form">
+        <input id="school-exam-name" placeholder="Exam name">
+        <input id="school-exam-date" type="date">
+        <button class="btn" onclick="addItem('school','exams','school-exam')">Add Exam</button>
+      </div>
+      <div id="school-exams"></div>
+    </div>
+  </div>
 </section>
 
-<!-- ABOUT -->
-
-<section class="card about" id="about">
-
-  <h2 data-en="Meet the Founder"
-      data-hi="फाउंडर से मिलें">
-    Meet the Founder
-  </h2>
-
-  <div class="founder">Ashlesha Pandey</div>
-
-  <div class="tag">Founder &amp; Developer</div>
-
-  <p data-en="NoticeMate is a student-focused platform created to make understanding college notices, academic updates and important announcements easier and more accessible."
-     data-hi="NoticeMate एक स्टूडेंट-केंद्रित प्लेटफॉर्म है, जिसे कॉलेज नोटिस, शैक्षणिक अपडेट और महत्वपूर्ण घोषणाओं को समझना आसान बनाने के लिए बनाया गया है।">
-    NoticeMate is a student-focused platform created to make understanding college notices, academic updates and important announcements easier and more accessible.
-  </p>
-
-  <p class="muted"
-     data-en="Built with the vision of simplifying information for every student."
-     data-hi="हर विद्यार्थी के लिए जानकारी को सरल बनाने के उद्देश्य से बनाया गया।">
-    Built with the vision of simplifying information for every student.
-  </p>
-
+<!-- COLLEGE DASHBOARD -->
+<section class="section dashboard" id="college">
+  <div class="dashboard-top">
+    <div><h2>🎓 College Dashboard</h2><p>Your college academic workspace</p></div>
+    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
+  </div>
+  <div class="tabs" data-tabs="college">
+    <button class="tab-btn active" onclick="showModule('college','overview',this)">Overview</button>
+    <button class="tab-btn" onclick="showModule('college','planner',this)">Study Planner</button>
+    <button class="tab-btn" onclick="showModule('college','tasks',this)">Assignments</button>
+    <button class="tab-btn" onclick="showModule('college','syllabus',this)">Subject Syllabus</button>
+    <button class="tab-btn" onclick="showModule('college','timetable',this)">Timetable</button>
+    <button class="tab-btn" onclick="showModule('college','exams',this)">Exam Countdown</button>
+  </div>
+  <div class="module active" data-module="college-overview">
+    <div class="stat-grid" id="college-stats"></div>
+    <div class="tool"><h3>College Workspace</h3><p>Manage your subjects, assignments, study sessions and exam dates from one place. Use Notice Analyzer below to understand college announcements.</p></div>
+  </div>
+  <div class="module" data-module="college-planner">
+    <div class="tool">
+      <h3>College Study Planner</h3>
+      <div class="inline-form">
+        <input id="college-plan-name" placeholder="Subject / Study task">
+        <input id="college-plan-time" type="time">
+        <input id="college-plan-date" type="date">
+        <button class="btn" onclick="addItem('college','plans','college-plan')">Add</button>
+      </div>
+      <div id="college-plans"></div>
+    </div>
+  </div>
+  <div class="module" data-module="college-tasks">
+    <div class="tool">
+      <h3>Assignments & Tasks</h3>
+      <div class="inline-form">
+        <input id="college-task-name" placeholder="Assignment / Practical / Task">
+        <input id="college-task-date" type="date">
+        <button class="btn" onclick="addItem('college','tasks','college-task')">Add Task</button>
+      </div>
+      <div id="college-tasks"></div>
+    </div>
+  </div>
+  <div class="module" data-module="college-syllabus">
+    <div class="tool">
+      <h3>Subject-wise Syllabus Tracker</h3>
+      <p class="hint">Add a subject or topic. Track completed topics.</p>
+      <div class="inline-form">
+        <input id="college-syllabus-name" placeholder="Subject / Unit / Topic">
+        <button class="btn" onclick="addItem('college','syllabus','college-syllabus')">Add Topic</button>
+      </div>
+      <div id="college-syllabus"></div>
+    </div>
+  </div>
+  <div class="module" data-module="college-timetable">
+    <div class="tool">
+      <h3>College Timetable</h3>
+      <div class="inline-form">
+        <select id="college-time-day">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+        <input id="college-time-subject" placeholder="Subject / Lecture">
+        <input id="college-time-hour" type="time">
+        <button class="btn" onclick="addItem('college','timetable','college-time')">Add</button>
+      </div>
+      <div id="college-timetable"></div>
+    </div>
+  </div>
+  <div class="module" data-module="college-exams">
+    <div class="tool">
+      <h3>College Exam Countdown</h3>
+      <div class="inline-form">
+        <input id="college-exam-name" placeholder="Exam name">
+        <input id="college-exam-date" type="date">
+        <button class="btn" onclick="addItem('college','exams','college-exam')">Add Exam</button>
+      </div>
+      <div id="college-exams"></div>
+    </div>
+  </div>
 </section>
 
+<!-- COMPETITIVE EXAM DASHBOARD -->
+<section class="section dashboard" id="competitive">
+  <div class="dashboard-top">
+    <div><h2>📚 Competitive Exam Dashboard</h2><p>Your exam preparation workspace</p></div>
+    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
+  </div>
+  <div class="tabs" data-tabs="competitive">
+    <button class="tab-btn active" onclick="showModule('competitive','overview',this)">Overview</button>
+    <button class="tab-btn" onclick="showModule('competitive','exams',this)">Exam Tracker</button>
+    <button class="tab-btn" onclick="showModule('competitive','planner',this)">Daily Planner</button>
+    <button class="tab-btn" onclick="showModule('competitive','syllabus',this)">Syllabus Tracker</button>
+    <button class="tab-btn" onclick="showModule('competitive','revision',this)">Revision Tracker</button>
+    <button class="tab-btn" onclick="showModule('competitive','mock',this)">Mock Tests</button>
+  </div>
+  <div class="module active" data-module="competitive-overview">
+    <div class="stat-grid" id="competitive-stats"></div>
+    <div class="tool"><h3>Preparation Workspace</h3><p>Track your target exams, daily study sessions, syllabus coverage, revision and mock test performance.</p></div>
+  </div>
+  <div class="module" data-module="competitive-exams">
+    <div class="tool">
+      <h3>Target Exam Tracker</h3>
+      <p class="hint">Add exams you are preparing for and their expected dates.</p>
+      <div class="inline-form">
+        <input id="competitive-exam-name" placeholder="e.g. UPSC CSE, SSC CGL, State PCS">
+        <input id="competitive-exam-date" type="date">
+        <button class="btn" onclick="addItem('competitive','exams','competitive-exam')">Add Exam</button>
+      </div>
+      <div id="competitive-exams"></div>
+    </div>
+  </div>
+  <div class="module" data-module="competitive-planner">
+    <div class="tool">
+      <h3>Daily Study Planner</h3>
+      <div class="inline-form">
+        <input id="competitive-plan-name" placeholder="Subject / Topic / Study task">
+        <input id="competitive-plan-time" type="time">
+        <input id="competitive-plan-date" type="date">
+        <button class="btn" onclick="addItem('competitive','plans','competitive-plan')">Add Session</button>
+      </div>
+      <div id="competitive-plans"></div>
+    </div>
+  </div>
+  <div class="module" data-module="competitive-syllabus">
+    <div class="tool">
+      <h3>Exam-wise Syllabus Tracker</h3>
+      <p class="hint">Add topics from your chosen competitive exam syllabus.</p>
+      <div class="inline-form">
+        <input id="competitive-syllabus-name" placeholder="Exam / Subject / Topic">
+        <button class="btn" onclick="addItem('competitive','syllabus','competitive-syllabus')">Add Topic</button>
+      </div>
+      <div id="competitive-syllabus"></div>
+    </div>
+  </div>
+  <div class="module" data-module="competitive-revision">
+    <div class="tool">
+      <h3>Revision Tracker</h3>
+      <p class="hint">Record topics you have revised and schedule the next revision.</p>
+      <div class="inline-form">
+        <input id="competitive-revision-name" placeholder="Topic revised">
+        <input id="competitive-revision-date" type="date">
+        <button class="btn" onclick="addItem('competitive','revision','competitive-revision')">Add Revision</button>
+      </div>
+      <div id="competitive-revision"></div>
+    </div>
+  </div>
+  <div class="module" data-module="competitive-mock">
+    <div class="tool">
+      <h3>Mock Test Score Tracker</h3>
+      <p class="hint">Record your test scores to monitor performance over time.</p>
+      <div class="inline-form">
+        <input id="competitive-mock-name" placeholder="Test name / Subject">
+        <input id="competitive-mock-score" type="number" min="0" placeholder="Score">
+        <input id="competitive-mock-total" type="number" min="1" placeholder="Total marks">
+        <button class="btn" onclick="addMock()">Save Score</button>
+      </div>
+      <div id="competitive-mock"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE ANALYZER -->
+<section class="section" id="notice">
+  <div class="section-head">
+    <h2>📄 Notice Analyzer</h2>
+    <p>Upload a notice and extract its text to identify important information.</p>
+  </div>
+  <div class="tool">
+    <h3>Upload Your Notice</h3>
+    <p class="hint">Supported: TXT, text-based PDF and image files. Scanned PDF/image OCR may require an internet connection.</p>
+    <div class="field">
+      <label for="noticeFile">Choose notice file</label>
+      <input id="noticeFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg">
+    </div>
+    <button class="btn" id="analyzeBtn" type="button">Analyze Notice</button>
+    <button class="btn secondary" id="clearNotice" type="button">Clear</button>
+    <p id="noticeStatus" class="hint" style="margin-top:10px" aria-live="polite"></p>
+    <div id="noticeResult" class="notice-output hidden"></div>
+    <div class="hero-actions">
+      <button class="btn secondary small" id="copyNotice" type="button">Copy Result</button>
+      <button class="btn secondary small" id="downloadNotice" type="button">Download Result</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head">
+    <h2>About NoticeMate</h2>
+    <p>A student-focused platform designed to make academic organisation easier.</p>
+  </div>
+  <div class="tool">
+    <h3>Built for students, by a student.</h3>
+    <p>NoticeMate brings study planning, task organisation, syllabus tracking and exam preparation tools together in one place.</p>
+    <p style="margin-top:10px"><strong>Founder:</strong> Ashlesha Pandey</p>
+    <p class="hint" style="margin-top:12px">NoticeMate is an independent student productivity project. Always verify official exam dates, college notices and deadlines with the relevant institution or exam authority.</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <strong>✦ NoticeMate</strong> © 2026
-  <br>
-  Founded by <strong>Ashlesha Pandey</strong>
-  <br>
-  Founder &amp; Developer
-  <br>
-  Always verify important information with the original notice.
-  <br>
-  <a href="#about" style="color:inherit">About NoticeMate</a>
+  <strong>NoticeMate</strong>
+  <p>Your Smart Student Assistant</p>
+  <p>© 2026 NoticeMate. All rights reserved.</p>
 </footer>
 
 <script>
+"use strict";
 
-// ------------------------------
-// LANGUAGE SYSTEM
-// ------------------------------
+/* ---------- LOCAL DATA STORAGE ---------- */
+const STORAGE_KEY = "noticemate_v1_data";
 
-let hindi = false;
-let analysisText = "";
-let busy = false;
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  }catch(error){
+    return {};
+  }
+}
+let appData = loadData();
 
-function changeLanguage() {
-
-  hindi = !hindi;
-
-  document.documentElement.lang = hindi ? "hi" : "en";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent = hindi
-      ? element.dataset.hi
-      : element.dataset.en;
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }catch(error){
+    alert("Could not save data. Your browser storage may be full or unavailable.");
+  }
+}
+function getList(portal,type){
+  if(!appData[portal]) appData[portal] = {};
+  if(!Array.isArray(appData[portal][type])) appData[portal][type] = [];
+  return appData[portal][type];
+}
+function makeId(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function getValue(id){
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function clearFields(ids){
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value="";
   });
-
-  document.getElementById("langbtn").textContent =
-    hindi ? "English" : "हिन्दी";
-
-  document.getElementById("noticeText").placeholder =
-    hindi
-      ? "अपना नोटिस यहाँ पेस्ट करें..."
-      : "Paste your notice here...";
-
-  if (analysisText && !document.getElementById("output").classList.contains("hidden")) {
-    analyzeNotice(false);
-  }
-
-  // Re-draw any reading warning in the newly selected language.
-  renderWarnings();
-
-  if (!busy) {
-    setStatus(hindi
-      ? "PDF, TXT, JPG और PNG समर्थित हैं। अधिकतम 10 MB।"
-      : "Supported: PDF, TXT, JPG and PNG. Maximum 10 MB.");
-  }
 }
 
-// ------------------------------
-// STATUS, WARNINGS AND SCRIPT LOADER
-// ------------------------------
-
-function setStatus(message) {
-  document.getElementById("fileStatus").textContent = message;
+/* ---------- DASHBOARD NAVIGATION ---------- */
+function openDashboard(portal){
+  closeDashboards();
+  const el=document.getElementById(portal);
+  if(!el) return;
+  el.classList.add("active");
+  document.getElementById(portal+"-stats")?.scrollIntoView({behavior:"smooth",block:"start"});
+  renderPortal(portal);
+}
+function closeDashboards(){
+  document.querySelectorAll(".dashboard").forEach(el=>el.classList.remove("active"));
+}
+function showModule(portal,module,button){
+  document.querySelectorAll(`[data-module^="${portal}-"]`).forEach(el=>el.classList.remove("active"));
+  const target=document.querySelector(`[data-module="${portal}-${module}"]`);
+  if(target) target.classList.add("active");
+  const tabs=document.querySelector(`[data-tabs="${portal}"]`);
+  if(tabs) tabs.querySelectorAll(".tab-btn").forEach(btn=>btn.classList.remove("active"));
+  if(button) button.classList.add("active");
+  renderPortal(portal);
 }
 
-// Warnings about pages that could not be fully read.
-// Each item looks like {type:"ocr-limit", pages:[6,7]}.
-let readWarnings = [];
+/* ---------- ADD ITEMS ---------- */
+function addItem(portal,type,prefix){
+  let item={id:makeId(),done:false,createdAt:Date.now()};
 
-function warningText(warning) {
-
-  const list = warning.pages.join(", ");
-
-  switch (warning.type) {
-
-    case "ocr-limit":
-      return hindi
-        ? `केवल पहले 5 स्कैन किए गए पेज का OCR हुआ। ये पेज नहीं पढ़े गए: ${list}। कृपया इन्हें मूल PDF में देखें।`
-        : `Only the first 5 scanned pages were read with OCR. Pages not read: ${list}. Please check them in the original PDF.`;
-
-    case "ocr-failed":
-      return hindi
-        ? `OCR ये पेज नहीं पढ़ सका: ${list}। बाकी पेजों का टेक्स्ट सुरक्षित रखा गया है।`
-        : `OCR could not read these pages: ${list}. Text from the other pages was kept.`;
-
-    case "ocr-unavailable":
-      return hindi
-        ? `OCR लोड नहीं हो सका (इंटरनेट जांचें)। स्कैन किए गए ये पेज नहीं पढ़े गए: ${list}। बाकी पेजों का टेक्स्ट सुरक्षित रखा गया है।`
-        : `OCR could not load (check your internet). Scanned pages not read: ${list}. Text from the other pages was kept.`;
-
-    case "ocr-size":
-      return hindi
-        ? `ये पेज OCR के लिए बहुत बड़े हैं: ${list}।`
-        : `These pages are too large for OCR: ${list}.`;
-
-    default:
-      return "";
+  if(type==="plans"){
+    item.name=getValue(prefix+"-name");
+    item.time=getValue(prefix+"-time");
+    item.date=getValue(prefix+"-date");
+    if(!item.name){alert("Please enter a study task.");return;}
+    clearFields([prefix+"-name",prefix+"-time",prefix+"-date"]);
+  }else if(type==="tasks"){
+    item.name=getValue(prefix+"-name");
+    item.date=getValue(prefix+"-date");
+    if(!item.name){alert("Please enter a task.");return;}
+    clearFields([prefix+"-name",prefix+"-date"]);
+  }else if(type==="syllabus"){
+    item.name=getValue(prefix+"-name");
+    if(!item.name){alert("Please enter a topic.");return;}
+    clearFields([prefix+"-name"]);
+  }else if(type==="timetable"){
+    item.day=getValue(prefix+"-day");
+    item.name=getValue(prefix+"-subject");
+    item.time=getValue(prefix+"-hour");
+    if(!item.name){alert("Please enter a subject or activity.");return;}
+    clearFields([prefix+"-subject",prefix+"-hour"]);
+  }else if(type==="exams"){
+    item.name=getValue(prefix+"-name");
+    item.date=getValue(prefix+"-date");
+    if(!item.name || !item.date){alert("Please enter the exam name and date.");return;}
+    if(!validDate(item.date)){alert("Please enter a valid date.");return;}
+    clearFields([prefix+"-name",prefix+"-date"]);
+  }else if(type==="revision"){
+    item.name=getValue(prefix+"-name");
+    item.date=getValue(prefix+"-date");
+    if(!item.name){alert("Please enter a topic.");return;}
+    clearFields([prefix+"-name",prefix+"-date"]);
   }
+
+  getList(portal,type).push(item);
+  saveData();
+  renderPortal(portal);
 }
 
-function renderWarnings() {
+function addMock(){
+  const name=getValue("competitive-mock-name");
+  const score=Number(getValue("competitive-mock-score"));
+  const total=Number(getValue("competitive-mock-total"));
+  if(!name || getValue("competitive-mock-score")==="" || getValue("competitive-mock-total")===""){
+    alert("Please fill in all mock test fields.");return;
+  }
+  if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){
+    alert("Enter a valid score. Score cannot exceed total marks.");return;
+  }
+  getList("competitive","mock").push({
+    id:makeId(),name,score,total,date:new Date().toISOString().slice(0,10)
+  });
+  saveData();
+  clearFields(["competitive-mock-name","competitive-mock-score","competitive-mock-total"]);
+  renderPortal("competitive");
+}
 
-  const box = document.getElementById("fileWarning");
+/* ---------- DATE HELPERS ---------- */
+function validDate(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d=new Date(value+"T00:00:00");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0,10)===value;
+}
+function daysUntil(value){
+  if(!validDate(value)) return null;
+  const now=new Date();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const target=new Date(value+"T00:00:00");
+  return Math.round((target-today)/86400000);
+}
+function prettyDate(value){
+  if(!validDate(value)) return "";
+  return new Date(value+"T00:00:00").toLocaleDateString();
+}
 
-  if (!readWarnings.length) {
-    box.textContent = "";
-    box.classList.add("hidden");
+/* ---------- SAFE LIST RENDERING ---------- */
+function renderList(portal,type,targetId){
+  const target=document.getElementById(targetId);
+  if(!target) return;
+  const items=getList(portal,type);
+  if(!items.length){
+    target.innerHTML='<p class="empty">Nothing added yet. Add your first item above.</p>';
     return;
   }
-
-  box.textContent = "⚠️ " + readWarnings
-    .map(warningText)
-    .filter(Boolean)
-    .join("\n⚠️ ");
-
-  box.classList.remove("hidden");
-}
-
-const loadedScripts = {};
-
-function loadScript(url, name) {
-
-  if (loadedScripts[name]) return loadedScripts[name];
-
-  loadedScripts[name] = new Promise((resolve, reject) => {
-
-    const script = document.createElement("script");
-
-    script.src = url;
-    script.async = true;
-
-    script.onload = resolve;
-
-    script.onerror = () => {
-      delete loadedScripts[name];
-      reject(new Error("library-load"));
-    };
-
-    document.head.appendChild(script);
-
-  });
-
-  return loadedScripts[name];
-}
-
-// ------------------------------
-// PDF.JS LAZY LOADING
-// ------------------------------
-
-async function getPDFLibrary() {
-
-  if (!window.pdfjsLib) {
-
-    await loadScript(
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
-      "pdfjs"
-    );
-
-  }
-
-  if (!window.pdfjsLib) {
-    throw new Error("pdf-library");
-  }
-
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-  return pdfjsLib;
-}
-
-// ------------------------------
-// OCR LAZY LOADING
-// ------------------------------
-
-async function getOCRLibrary() {
-
-  if (!window.Tesseract) {
-
-    await loadScript(
-      "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
-      "tesseract"
-    );
-
-  }
-
-  if (!window.Tesseract) {
-    throw new Error("ocr-library");
-  }
-
-  return window.Tesseract;
-}
-
-// ------------------------------
-// PDF TEXT LINE EXTRACTION
-// ------------------------------
-
-function formatPDFText(items) {
-
-  // Sort once, then group adjacent items by their vertical position.
-  // This avoids repeatedly searching every previously-created line.
-  const sorted = items
-    .filter(item => item.str && item.str.trim())
-    .map(item => ({
-      x: item.transform ? item.transform[4] : 0,
-      y: item.transform ? item.transform[5] : 0,
-      text: item.str
-    }))
-    .sort((a, b) => b.y - a.y || a.x - b.x);
-
-  const lines = [];
-
-  for (const item of sorted) {
-    let line = lines[lines.length - 1];
-
-    if (!line || Math.abs(line.y - item.y) >= 3) {
-      line = { y: item.y, items: [] };
-      lines.push(line);
+  target.innerHTML=items.map(item=>{
+    let detail="";
+    if(item.date) detail+=`<small>Date: ${escapeHTML(prettyDate(item.date))}</small>`;
+    if(item.time) detail+=`<small>Time: ${escapeHTML(item.time)}</small>`;
+    if(item.day) detail+=`<small>${escapeHTML(item.day)}</small>`;
+    if(type==="exams"){
+      const days=daysUntil(item.date);
+      detail+=`<small>${days===null?"Invalid date":days<0?"Date passed":days===0?"Today":days+" days remaining"}</small>`;
     }
-
-    line.items.push(item);
-  }
-
-  return lines.map(line =>
-    line.items
-      .sort((a, b) => a.x - b.x)
-      .map(item => item.text)
-      .join(" ")
-  ).join("\n");
+    if(type==="revision" && item.date) detail+=`<small>Revision date: ${escapeHTML(prettyDate(item.date))}</small>`;
+    if(type==="mock"){
+      const percent=((Number(item.score)/Number(item.total))*100).toFixed(1);
+      detail=`<small>${escapeHTML(item.score)} / ${escapeHTML(item.total)} marks · ${percent}% · ${escapeHTML(prettyDate(item.date))}</small>`;
+    }
+    const toggle=(type==="tasks"||type==="plans"||type==="syllabus"||type==="revision");
+    return `<div class="entry">
+      <div class="entry-main">
+        <strong class="${item.done?"done":""}">${escapeHTML(item.name)}</strong>
+        ${detail}
+      </div>
+      <div class="entry-actions">
+        ${toggle?`<button class="btn secondary small" onclick="toggleItem('${portal}','${type}','${item.id}')">${item.done?"Undo":"Done"}</button>`:""}
+        <button class="btn danger small" onclick="deleteItem('${portal}','${type}','${item.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-// ------------------------------
-// SCANNED-PAGE DETECTION HELPERS
-// ------------------------------
-
-const MIN_PAGE_TEXT = 25;   // fewer visible characters than this = "very little text"
-const MAX_OCR_PAGES = 5;    // OCR is limited to this many pages per PDF
-
-// Counts visible characters, ignoring spaces and line breaks.
-function textLength(text) {
-  return (text || "").replace(/\s/g, "").length;
+function renderSyllabus(portal){
+  const target=document.getElementById(portal+"-syllabus");
+  if(!target)return;
+  const items=getList(portal,"syllabus");
+  const completed=items.filter(x=>x.done).length;
+  const percent=items.length?Math.round(completed/items.length*100):0;
+  target.innerHTML=`
+    <p style="font-size:13px;margin-top:15px">${completed} of ${items.length} topics completed · ${percent}%</p>
+    <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+    ${items.length?items.map(item=>`
+      <div class="entry">
+        <div class="entry-main"><strong class="${item.done?"done":""}">${escapeHTML(item.name)}</strong></div>
+        <div class="entry-actions">
+          <button class="btn secondary small" onclick="toggleItem('${portal}','syllabus','${item.id}')">${item.done?"Undo":"Complete"}</button>
+          <button class="btn danger small" onclick="deleteItem('${portal}','syllabus','${item.id}')">Delete</button>
+        </div>
+      </div>`).join(""):'<p class="empty">No topics added yet.</p>'}`;
 }
 
-// PDF.js uses "operators" to describe what a page draws.
-// These are the ones that draw pictures.
-function getImageOperators(library) {
+function renderStats(portal){
+  const target=document.getElementById(portal+"-stats");
+  if(!target)return;
+  const tasks=getList(portal,"tasks");
+  const syllabus=getList(portal,"syllabus");
+  const exams=getList(portal,"exams");
+  const completed=tasks.filter(x=>x.done).length;
+  const syllabusDone=syllabus.filter(x=>x.done).length;
+  target.innerHTML=`
+    <div class="stat"><strong>${tasks.length}</strong><span>Total tasks</span></div>
+    <div class="stat"><strong>${completed}</strong><span>Completed tasks</span></div>
+    <div class="stat"><strong>${syllabus.length?Math.round(syllabusDone/syllabus.length*100):0}%</strong><span>Syllabus progress</span></div>`;
+}
 
-  const names = [
-    "paintImageXObject",
-    "paintInlineImageXObject",
-    "paintImageMaskXObject",
-    "paintImageXObjectRepeat",
-    "paintImageMaskXObjectGroup",
-    "paintImageMaskXObjectRepeat",
-    "paintInlineImageXObjectGroup",
-    "paintJpegXObject"
+function renderPortal(portal){
+  renderStats(portal);
+  renderList(portal,"plans",portal+"-plans");
+  renderList(portal,"tasks",portal+"-tasks");
+  renderSyllabus(portal);
+  renderList(portal,"timetable",portal+"-timetable");
+  renderList(portal,"exams",portal+"-exams");
+  renderList(portal,"revision",portal+"-revision");
+  renderList(portal,"mock",portal+"-mock");
+}
+
+function toggleItem(portal,type,id){
+  const item=getList(portal,type).find(x=>x.id===id);
+  if(!item)return;
+  item.done=!item.done;
+  saveData();renderPortal(portal);
+}
+function deleteItem(portal,type,id){
+  if(!confirm("Delete this item?"))return;
+  appData[portal][type]=getList(portal,type).filter(x=>x.id!==id);
+  saveData();renderPortal(portal);
+}
+
+/* ---------- NOTICE ANALYZER ---------- */
+let lastNoticeResult="";
+const noticeFile=document.getElementById("noticeFile");
+const noticeStatus=document.getElementById("noticeStatus");
+const noticeResult=document.getElementById("noticeResult");
+
+function analyzeText(text){
+  const clean=text.replace(/\r/g,"").replace(/[ \t]+/g," ").trim();
+  if(!clean)return "No readable text was found in this file.";
+  const lines=clean.split("\n").map(x=>x.trim()).filter(Boolean);
+  const patterns=[
+    ["Date",/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i],
+    ["Deadline",/last date|deadline|due date|submit by|before \d|upto \d|till \d/i],
+    ["Exam",/examination|exam|mid[- ]?term|semester|practical|viva|admit card/i],
+    ["Fees",/fee|fees|payment|deposit|scholarship/i],
+    ["Documents",/documents|aadhaar|certificate|registration|enrollment|enrolment/i],
+    ["Meeting / Event",/meeting|orientation|seminar|conference|competition|assembly|event/i],
+    ["Action Required",/submit|bring|attach|report|attend|contact|register|apply/i]
   ];
-
-  return names
-    .map(name => library.OPS && library.OPS[name])
-    .filter(value => typeof value === "number");
-
+  let findings=[];
+  patterns.forEach(([label,regex])=>{
+    const matches=lines.filter(line=>regex.test(line));
+    if(matches.length)findings.push(label+":\n- "+matches.slice(0,5).join("\n- "));
+  });
+  const heading=lines.slice(0,3).join("\n");
+  return "NOTICE SUMMARY\n\n"+heading+
+    "\n\nIMPORTANT INFORMATION\n\n"+
+    (findings.length?findings.join("\n\n"):"No common deadline, exam, fee or action keywords were detected.")+
+    "\n\nFULL EXTRACTED TEXT\n\n"+clean;
 }
 
-// True if the page draws at least one picture (a scanned page does).
-// If PDF.js cannot tell us, we answer true and let the blank-page check decide.
-async function pageHasImages(page, imageOps) {
-
-  try {
-
-    const operatorList = await page.getOperatorList();
-
-    return operatorList.fnArray.some(fn => imageOps.includes(fn));
-
-  } catch (error) {
-
-    console.error(error);
-    return true;
-
+async function readNotice(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".txt"))return await file.text();
+  if(name.endsWith(".pdf")){
+    if(!window.pdfjsLib)throw new Error("PDF reader is not available. Please refresh the page and try again.");
+    const buffer=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buffer}).promise;
+    let output="";
+    for(let i=1;i<=pdf.numPages;i++){
+      const page=await pdf.getPage(i);
+      const content=await page.getTextContent();
+      output+=content.items.map(x=>x.str).join(" ")+"\n";
+    }
+    if(!output.trim())throw new Error("This PDF appears to be scanned or image-based. Text extraction could not read it.");
+    return output;
   }
-
+  if(name.endsWith(".png")||name.endsWith(".jpg")||name.endsWith(".jpeg")){
+    if(!window.Tesseract)throw new Error("Image text reader is unavailable. Please refresh and try again.");
+    const result=await Tesseract.recognize(file,"eng");
+    return result.data.text;
+  }
+  throw new Error("Unsupported file. Please upload TXT, PDF, JPG or PNG.");
 }
 
-// True if almost every pixel of the drawn page is white.
-// A wrong "not blank" only costs extra OCR time, so this check is cautious.
-function isCanvasBlank(canvas) {
-
-  try {
-
-    const context = canvas.getContext("2d");
-
-    const data = context.getImageData(
-      0, 0, canvas.width, canvas.height
-    ).data;
-
-    let samples = 0;
-    let ink = 0;
-
-    // Look at every second pixel (each pixel = 4 numbers).
-    for (let i = 0; i < data.length; i += 8) {
-
-      samples++;
-
-      const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
-
-      if (brightness < 200) ink++;
-
-    }
-
-    return samples > 0 && (ink / samples) < 0.00005;
-
-  } catch (error) {
-
-    console.error(error);
-    return false;
-
+document.getElementById("analyzeBtn").addEventListener("click",async()=>{
+  const file=noticeFile.files[0];
+  if(!file){noticeStatus.textContent="Please choose a notice file first.";return;}
+  if(file.size>10*1024*1024){noticeStatus.textContent="File is too large. Maximum file size is 10 MB.";return;}
+  noticeStatus.textContent="Reading your notice...";
+  noticeResult.classList.add("hidden");
+  try{
+    const text=await readNotice(file);
+    lastNoticeResult=analyzeText(text);
+    noticeResult.textContent=lastNoticeResult;
+    noticeResult.classList.remove("hidden");
+    noticeStatus.textContent="Notice analysis complete. Please verify dates and instructions from the original notice.";
+  }catch(error){
+    noticeStatus.textContent=error.message||"Could not read this file.";
   }
-
-}
-
-// ------------------------------
-// DRAW A PDF PAGE FOR OCR
-// ------------------------------
-
-async function renderPageForOCR(page) {
-
-  const originalViewport = page.getViewport({scale:1});
-
-  const maxDimension = 1800;
-
-  const scale = Math.min(
-    1.5,
-    maxDimension / Math.max(
-      originalViewport.width,
-      originalViewport.height
-    )
-  );
-
-  const viewport = page.getViewport({scale});
-
-  const width = Math.ceil(viewport.width);
-  const height = Math.ceil(viewport.height);
-
-  if (width * height > 3240000) {
-    throw new Error("ocr-size");
-  }
-
-  const canvas = document.createElement("canvas");
-
-  canvas.width = width;
-  canvas.height = height;
-
-  const context = canvas.getContext("2d");
-
-  // White background, so unpainted areas are not transparent.
-  context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, width, height);
-
-  await page.render({
-    canvasContext:context,
-    viewport:viewport
-  }).promise;
-
-  return canvas;
-
-}
-
-// ------------------------------
-// PDF READER
-// ------------------------------
-
-async function readPDF(file) {
-
-  setStatus(hindi
-    ? "PDF लाइब्रेरी लोड हो रही है..."
-    : "Loading PDF reader...");
-
-  const library = await getPDFLibrary();
-
-  const buffer = await file.arrayBuffer();
-
-  const pdf = await library.getDocument({
-    data:new Uint8Array(buffer),
-    isEvalSupported:false,
-    stopAtErrors:true
-  }).promise;
-
-  if (pdf.numPages > 30) {
-    await pdf.destroy();
-    throw new Error("too-many-pages");
-  }
-
-  const imageOps = getImageOperators(library);
-
-  let fullText = "";
-  let ocrWorker = null;
-  let ocrAttempts = 0;
-  let ocrUnavailable = false;
-
-  const skippedPages = [];      // scanned pages beyond the OCR limit
-  const failedPages = [];       // OCR started but failed on this page
-  const unavailablePages = [];  // OCR library could not load
-  const sizePages = [];         // page too large for OCR
-
-  // Loads OCR once, and only when a page really needs it.
-  async function getWorker() {
-
-    if (ocrWorker) return ocrWorker;
-
-    setStatus(hindi
-      ? "स्कैन किए गए पेज के लिए OCR लोड हो रहा है..."
-      : "Loading OCR for scanned pages...");
-
-    try {
-
-      const OCR = await getOCRLibrary();
-
-      ocrWorker = await OCR.createWorker("eng+hin");
-
-    } catch (error) {
-
-      console.error(error);
-      throw new Error("ocr-unavailable");
-
-    }
-
-    return ocrWorker;
-
-  }
-
-  try {
-
-    for (let i = 1; i <= pdf.numPages; i++) {
-
-      setStatus(hindi
-        ? `पेज ${i}/${pdf.numPages} पढ़ा जा रहा है...`
-        : `Reading page ${i} of ${pdf.numPages}...`);
-
-      const page = await pdf.getPage(i);
-
-      const content = await page.getTextContent();
-
-      const nativeText = formatPDFText(content.items);
-
-      let finalPageText = nativeText;
-
-      // A page is treated as "scanned" only if it has very little text
-      // AND it contains a picture. Blank pages and short real-text
-      // pages (no picture) are left alone.
-      const looksScanned =
-        textLength(nativeText) < MIN_PAGE_TEXT &&
-        await pageHasImages(page, imageOps);
-
-      if (looksScanned) {
-
-        if (ocrUnavailable) {
-
-          unavailablePages.push(i);
-
-        } else if (ocrAttempts >= MAX_OCR_PAGES) {
-
-          skippedPages.push(i);
-
-        } else {
-
-          try {
-
-            const canvas = await renderPageForOCR(page);
-
-            try {
-
-              // A scan of an empty sheet needs no OCR.
-              if (!isCanvasBlank(canvas)) {
-
-                const worker = await getWorker();
-
-                ocrAttempts++;
-
-                setStatus(hindi
-                  ? `स्कैन किए गए पेज ${i} पर OCR चल रहा है...`
-                  : `Running OCR on scanned page ${i}...`);
-
-                const result = await worker.recognize(canvas);
-
-                const ocrText = result.data.text || "";
-
-                // Use OCR only if it found more text than the PDF already had.
-                if (textLength(ocrText) > textLength(nativeText)) {
-                  finalPageText = ocrText;
-                }
-
-              }
-
-            } finally {
-
-              canvas.width = 0;
-              canvas.height = 0;
-
-            }
-
-          } catch (ocrError) {
-
-            // One bad page must not throw away the other pages.
-            console.error(ocrError);
-
-            if (ocrError.message === "ocr-size") {
-              sizePages.push(i);
-            } else if (ocrError.message === "ocr-unavailable") {
-              ocrUnavailable = true;
-              unavailablePages.push(i);
-            } else {
-              failedPages.push(i);
-            }
-
-          }
-
-        }
-
-      }
-
-      fullText += "\n\nPAGE " + i + "\n" + finalPageText;
-
-      if (fullText.length > 2000000) {
-        throw new Error("text-too-large");
-      }
-
-      if (typeof page.cleanup === "function") page.cleanup();
-
-    }
-
-  } finally {
-
-    if (ocrWorker) {
-
-      try {
-        await ocrWorker.terminate();
-      } catch (error) {
-        console.error("OCR worker cleanup failed:", error);
-      }
-
-    }
-
-    // Release PDF.js page/document resources after extraction.
-    try {
-      await pdf.destroy();
-    } catch (error) {
-      console.error("PDF cleanup failed:", error);
-    }
-
-    // Save warnings even if something fails later.
-    if (skippedPages.length)
-      readWarnings.push({type:"ocr-limit", pages:skippedPages});
-
-    if (failedPages.length)
-      readWarnings.push({type:"ocr-failed", pages:failedPages});
-
-    if (unavailablePages.length)
-      readWarnings.push({type:"ocr-unavailable", pages:unavailablePages});
-
-    if (sizePages.length)
-      readWarnings.push({type:"ocr-size", pages:sizePages});
-
-  }
-
-  if (!fullText.replace(/PAGE \d+/g,"").trim()) {
-
-    throw new Error(
-      unavailablePages.length ? "ocr-library" : "empty-pdf"
-    );
-
-  }
-
-  return fullText;
-
-}
-
-// ------------------------------
-// IMAGE OCR
-// ------------------------------
-
-async function readImage(file) {
-
-  // Compressed images can decode to very large bitmaps. Check decoded
-  // dimensions before passing the file to OCR.
-  let bitmap;
-  try {
-    bitmap = await createImageBitmap(file);
-    const maxPixels = 20000000;
-
-    if (bitmap.width * bitmap.height > maxPixels) {
-      throw new Error("image-too-large");
-    }
-  } finally {
-    if (bitmap) bitmap.close();
-  }
-
-  const OCR = await getOCRLibrary();
-
-  setStatus(hindi
-    ? "इमेज पढ़ने के लिए OCR शुरू हो रहा है..."
-    : "Starting image OCR...");
-
-  const worker = await OCR.createWorker("eng+hin");
-
-  try {
-    const result = await worker.recognize(file);
-    return result.data.text || "";
-  } finally {
-    await worker.terminate();
-  }
-}
-
-// ------------------------------
-// FILE UPLOAD
-// ------------------------------
-
-const fileInput = document.getElementById("fileInput");
-const analyzeBtn = document.getElementById("analyzeBtn");
-const copyBtn = document.getElementById("copyBtn");
-const downloadBtn = document.getElementById("downloadBtn");
-const noticeText = document.getElementById("noticeText");
-
-function invalidateAnalysis() {
-  analysisText = "";
-  document.getElementById("output").classList.add("hidden");
-  document.getElementById("result").textContent = "";
-  copyBtn.disabled = true;
-  downloadBtn.disabled = true;
-}
-
-noticeText.addEventListener("input", invalidateAnalysis);
-
-fileInput.addEventListener("change", async function() {
-
-  const file = this.files[0];
-
-  if (!file) return;
-
-  if (busy) return;
-
-  const extension = file.name.split(".").pop().toLowerCase();
-
-  const isPDF = extension === "pdf";
-  const isTXT = extension === "txt";
-
-  const isImage = ["jpg","jpeg","png"].includes(extension);
-
-  if (!isPDF && !isTXT && !isImage) {
-
-    setStatus(hindi
-      ? "यह फाइल फॉर्मेट समर्थित नहीं है। PDF, TXT, JPG या PNG चुनें।"
-      : "Unsupported file format. Choose PDF, TXT, JPG or PNG.");
-
-    this.value = "";
-    return;
-
-  }
-
-  if (file.size === 0) {
-
-    setStatus(hindi
-      ? "यह फाइल खाली है।"
-      : "This file is empty.");
-
-    this.value = "";
-    return;
-
-  }
-
-  if (file.size > 10 * 1024 * 1024) {
-
-    setStatus(hindi
-      ? "फाइल 10 MB से छोटी होनी चाहिए।"
-      : "File must be smaller than 10 MB.");
-
-    this.value = "";
-    return;
-
-  }
-
-  invalidateAnalysis();
-  busy = true;
-  fileInput.disabled = true;
-  analyzeBtn.disabled = true;
-
-  // Start fresh: clear warnings from any earlier file.
-  readWarnings = [];
-  renderWarnings();
-
-  try {
-
-    let newText = "";
-
-    if (isTXT) {
-
-      newText = await file.text();
-      if (newText.length > 2000000) throw new Error("text-too-large");
-
-    }
-
-    else if (isPDF) {
-
-      newText = await readPDF(file);
-
-    }
-
-    else if (isImage) {
-
-      newText = await readImage(file);
-
-    }
-
-    if (!newText.trim()) {
-      throw new Error("empty");
-    }
-
-    // Replace pasted text only after successful extraction.
-    document.getElementById("noticeText").value = newText;
-
-    analysisText = "";
-
-    document.getElementById("output").classList.add("hidden");
-
-    // If some pages were not fully read, say so instead of a plain success.
-    if (readWarnings.length) {
-
-      setStatus(hindi
-        ? "फाइल पढ़ी गई, लेकिन कुछ पेज पूरी तरह नहीं पढ़े जा सके। नीचे दी गई चेतावनी देखें, फिर Analyze पर क्लिक करें।"
-        : "File read, but some pages were not fully read. See the warning below, then click Analyze.");
-
-    } else {
-
-      setStatus(hindi
-        ? "फाइल सफलतापूर्वक पढ़ ली गई। अब Analyze पर क्लिक करें।"
-        : "File successfully read. Click Analyze to continue.");
-
-    }
-
-  }
-
-  catch(error) {
-
-    console.error(error);
-
-    let message;
-
-    if (error.message === "too-many-pages") {
-      message = hindi
-        ? "PDF में 30 से अधिक पेज हैं। छोटी PDF चुनें।"
-        : "PDF has more than 30 pages. Please choose a smaller PDF.";
-    }
-
-    else if (error.message === "library-load" ||
-             error.message === "pdf-library") {
-      message = hindi
-        ? "PDF रीडर लोड नहीं हुआ। इंटरनेट कनेक्शन जांचें।"
-        : "PDF reader could not load. Check your internet connection.";
-    }
-
-    else if (error.message === "ocr-library") {
-      message = hindi
-        ? "OCR लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जांचें।"
-        : "OCR library could not load. Check your internet connection.";
-    }
-
-    else if (error.message === "text-too-large") {
-      message = hindi
-        ? "फाइल से निकला टेक्स्ट बहुत बड़ा है। छोटी फाइल या कम पेज वाली PDF चुनें।"
-        : "The extracted text is too large. Please choose a smaller file or a PDF with fewer pages.";
-    }
-
-    else if (error.message === "empty-pdf" ||
-             error.message === "empty") {
-      message = hindi
-        ? "फाइल में पढ़ने योग्य टेक्स्ट नहीं मिला।"
-        : "No readable text was found in the file.";
-    }
-
-    else if (error.message === "ocr-size" || error.message === "image-too-large") {
-      message = hindi
-        ? "इमेज का आकार OCR के लिए बहुत बड़ा है। छोटी इमेज चुनें।"
-        : "Image dimensions are too large for OCR. Please choose a smaller image.";
-    }
-
-    else {
-      message = hindi
-        ? "फाइल पढ़ने में समस्या आई। दूसरी फाइल आजमाएं।"
-        : "Unable to read this file. Please try another file.";
-    }
-
-    setStatus(message);
-
-  }
-
-  finally {
-
-    renderWarnings();
-
-    busy = false;
-
-    fileInput.disabled = false;
-    analyzeBtn.disabled = false;
-
-    // Allows selecting the same file again.
-    this.value = "";
-
-  }
-
+});
+document.getElementById("clearNotice").addEventListener("click",()=>{
+  noticeFile.value="";
+  lastNoticeResult="";
+  noticeResult.textContent="";
+  noticeResult.classList.add("hidden");
+  noticeStatus.textContent="";
+});
+document.getElementById("copyNotice").addEventListener("click",async()=>{
+  if(!lastNoticeResult){alert("Analyze a notice first.");return;}
+  try{
+    await navigator.clipboard.writeText(lastNoticeResult);
+    alert("Result copied.");
+  }catch(error){alert("Copy is unavailable in this browser. Select and copy the result manually.");}
+});
+document.getElementById("downloadNotice").addEventListener("click",()=>{
+  if(!lastNoticeResult){alert("Analyze a notice first.");return;}
+  const blob=new Blob([lastNoticeResult],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="NoticeMate-Notice-Summary.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
 });
 
-// ------------------------------
-// NOTICE ANALYZER
-// ------------------------------
+/* ---------- LANGUAGE SWITCH ---------- */
+let currentLang="en";
+document.getElementById("langToggle").addEventListener("click",()=>{
+  currentLang=currentLang==="en"?"hi":"en";
+  document.documentElement.lang=currentLang;
+  document.querySelectorAll("[data-en][data-hi]").forEach(el=>{
+    el.textContent=el.getAttribute("data-"+currentLang);
+  });
+  document.getElementById("langToggle").textContent=currentLang==="en"?"हिंदी":"English";
+});
 
-function analyzeNotice(shouldScroll = true) {
-
-  const text = document.getElementById("noticeText")
-    .value.trim();
-
-  if (!text) {
-
-    if (shouldScroll) {
-      alert(hindi
-        ? "कृपया पहले नोटिस पेस्ट या अपलोड करें।"
-        : "Please paste or upload a notice first.");
-    }
-
-    return;
-
-  }
-
-  const lines = text.split(/\r?\n+/)
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  const dates = text.match(
-    /(?:\b(?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b|[०-९]{1,2}\s*(?:जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)\s*[०-९]{2,4}|(?:दिनांक|तारीख)\s*[:：-]?\s*[०-९]{1,2}[./-][०-९]{1,2}[./-][०-९]{2,4})/gi
-  ) || [];
-
-  const keywords = [
-    "Aadhaar",
-    "ID card",
-    "photograph",
-    "marksheet",
-    "certificate",
-    "fee receipt",
-    "admit card",
-    "registration number",
-    "आधार कार्ड",
-    "प्रवेश पत्र",
-    "फीस रसीद",
-    "प्रमाण पत्र",
-    "अंकपत्र"
-  ];
-
-  const foundDocs = keywords.filter(item =>
-    text.toLowerCase().includes(item.toLowerCase())
-  );
-
-  const actionPattern =
-    /\b(submit|bring|carry|report|attend|register|apply|pay|complete|visit|contact|upload|download|collect|produce|required|must|shall|inform|verify|renew|deposit)\b|जमा करें|जमा करना|संपर्क करें|उपस्थित हों|भुगतान करें|आवेदन करें|लेकर आएं|प्रस्तुत करें|रिपोर्ट करें|अनिवार्य|सूचित किया जाता है|जांच कराएं|करना होगा|पहुँचें|पहुंचें/i;
-
-  const tasks = lines.filter(line =>
-    actionPattern.test(line)
-  );
-
-  const uniqueDates = [...new Set(dates)];
-  const uniqueDocs = [...new Set(foundDocs)];
-  const uniqueTasks = [...new Set(tasks)];
-
-  let output = "";
-
-  output += hindi
-    ? "📌 नोटिस का मुख्य विवरण\n"
-    : "📌 NOTICE OVERVIEW\n";
-
-  output += lines.slice(0,5).join("\n");
-
-  output += "\n\n" + (hindi
-    ? "📅 पहचानी गई तारीखें\n"
-    : "📅 DETECTED DATES\n");
-
-  output += uniqueDates.length
-    ? uniqueDates.join("\n")
-    : (hindi ? "कोई तारीख नहीं मिली।" : "No dates detected.");
-
-  output += "\n\n" + (hindi
-    ? "📄 संभावित जरूरी दस्तावेज़\n"
-    : "📄 POSSIBLE DOCUMENTS\n");
-
-  output += uniqueDocs.length
-    ? uniqueDocs.join("\n")
-    : (hindi
-      ? "कोई सामान्य दस्तावेज़ नहीं मिला।"
-      : "No common document keywords detected.");
-
-  output += "\n\n" + (hindi
-    ? "✅ संभावित निर्देश\n"
-    : "✅ POSSIBLE ACTIONS\n");
-
-  output += uniqueTasks.length
-    ? uniqueTasks.join("\n")
-    : (hindi
-      ? "कोई स्पष्ट निर्देश नहीं मिला।"
-      : "No clear action keywords detected.");
-
-  output += "\n\n" + (hindi
-    ? "⚠️ यह बेसिक कीवर्ड-आधारित विश्लेषण है। यह AI सारांश या अनुवाद नहीं है। सभी तारीखों, दस्तावेज़ों और निर्देशों को मूल नोटिस से सत्यापित करें।"
-    : "⚠️ This is basic keyword-based analysis, not an AI summary or translation. Verify all dates, documents and instructions against the original notice.");
-
-  analysisText = output;
-
-  document.getElementById("result").textContent = output;
-
-  document.getElementById("output").classList.remove("hidden");
-  copyBtn.disabled = false;
-  downloadBtn.disabled = false;
-
-  if (shouldScroll) {
-    document.getElementById("output")
-      .scrollIntoView({behavior:"smooth",block:"start"});
-  }
-
-}
-
-// ------------------------------
-// COPY RESULTS
-// ------------------------------
-
-async function copyResult() {
-
-  if (!analysisText) return;
-
-  try {
-
-    if (navigator.clipboard && window.isSecureContext) {
-
-      await navigator.clipboard.writeText(analysisText);
-
-    } else {
-
-      const area = document.createElement("textarea");
-
-      area.value = analysisText;
-
-      document.body.appendChild(area);
-
-      area.select();
-
-      const copied = document.execCommand("copy");
-
-      area.remove();
-
-      if (!copied) throw new Error("copy-failed");
-
-    }
-
-    alert(hindi ? "कॉपी हो गया!" : "Results copied!");
-
-  }
-
-  catch(error) {
-
-    alert(hindi
-      ? "कॉपी नहीं हो पाया।"
-      : "Unable to copy results.");
-
-  }
-
-}
-
-// ------------------------------
-// DOWNLOAD RESULTS
-// ------------------------------
-
-function downloadResult() {
-
-  if (!analysisText) return;
-
-  const blob = new Blob(
-    [analysisText],
-    {type:"text/plain;charset=utf-8"}
-  );
-
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "NoticeMate-Analysis.txt";
-
-  document.body.appendChild(link);
-
-  link.click();
-
-  link.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-
-}
-
+/* ---------- INITIAL RENDER ---------- */
+["school","college","competitive"].forEach(renderPortal);
 </script>
+
+<!-- PDF text extraction and image OCR libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 </body>
 </html>
