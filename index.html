@@ -1,870 +1,327 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e8eee4">
-<meta name="description" content="NoticeMate - a smart study and academic management platform for school, college and competitive exam students.">
+<meta name="description" content="NoticeMate — a student productivity and academic management platform.">
 <title>NoticeMate | Student Assistant</title>
-
 <style>
-:root{
-  --sage:#81947c;
-  --dark:#26352b;
-  --cream:#f5f5ed;
-  --white:#fff;
-  --soft:#e8eee4;
-  --muted:#6e796e;
-  --border:#dce4d8;
-  --danger:#b94c4c;
-  --shadow:0 8px 25px rgba(38,53,43,.07);
-}
+:root{--sage:#81947c;--dark:#26352b;--cream:#f5f5ed;--white:#fff;--soft:#e8eee4;--muted:#6e796e;--border:#dce4d8;--danger:#b94c4c;--shadow:0 8px 25px rgba(38,53,43,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--cream);
-  color:var(--dark);
-  line-height:1.6;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{
-  background:rgba(245,245,237,.96);
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:20;
-  backdrop-filter:blur(12px);
-}
-.nav-wrap{
-  max-width:1150px;margin:auto;padding:13px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:25px;font-weight:800;color:var(--dark)}
-.logo span{color:var(--sage)}
-.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.nav-links a{font-size:13px;font-weight:700;color:var(--muted)}
-.nav-links a:hover{color:var(--sage)}
-.lang-btn,.btn{
-  border:0;border-radius:10px;padding:10px 15px;
-  background:var(--sage);color:white;font-weight:700;
-}
-.lang-btn{padding:8px 12px}
-.btn.secondary{background:var(--soft);color:var(--dark)}
-.btn.danger{background:#f8e5e5;color:var(--danger)}
-.btn.small{padding:7px 10px;font-size:12px}
-button:focus,input:focus,select:focus,textarea:focus{
-  outline:2px solid #9caf96;outline-offset:2px
-}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #647f60;outline-offset:3px}
+header{background:rgba(245,245,237,.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.nav-wrap{max-width:1150px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;color:var(--dark)}.logo span{color:var(--sage)}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.nav-links a{font-size:13px;font-weight:700;color:var(--muted)}.nav-links a:hover{color:var(--sage)}
+.lang-btn,.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--sage);color:white;font-weight:700}.lang-btn{padding:8px 12px}
+.btn.secondary{background:var(--soft);color:var(--dark)}.btn.danger{background:#f8e5e5;color:var(--danger)}.btn.small{padding:7px 10px;font-size:12px}
 main{max-width:1150px;margin:auto;padding:25px 20px 60px}
-.hero{
-  background:linear-gradient(125deg,#dce8d8,#f1f2e9);
-  padding:55px 35px;border-radius:24px;margin:15px 0 28px;
-}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:13px}
-.hero p{max-width:650px;color:#536153;font-size:16px}
+.hero{background:linear-gradient(125deg,#dce8d8,#f1f2e9);padding:55px 35px;border-radius:24px;margin:15px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:13px}.hero p{max-width:650px;color:#536153;font-size:16px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.section{margin:35px 0;scroll-margin-top:90px}
-.section-head{margin-bottom:18px}
-.section-head h2{font-size:25px}
-.section-head p{color:var(--muted);font-size:14px}
-.role-grid,.grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px
-}
-.card,.panel,.tool{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:17px;padding:20px;box-shadow:var(--shadow);
-}
-.role-card{cursor:pointer;transition:.2s}
-.role-card:hover{transform:translateY(-3px);border-color:var(--sage)}
-.role-card .emoji{font-size:32px;margin-bottom:10px}
-.role-card h3{margin-bottom:5px}
-.role-card p{font-size:13px;color:var(--muted)}
-.role-card .btn{margin-top:15px}
-.dashboard{display:none}
-.dashboard.active{display:block}
-.dashboard-top{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;flex-wrap:wrap;margin-bottom:18px
-}
-.dashboard-top p{font-size:13px;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
-.tab-btn{
-  background:var(--white);border:1px solid var(--border);
-  color:var(--dark);border-radius:10px;padding:9px 13px;font-weight:700;
-}
-.tab-btn.active{background:var(--sage);color:white;border-color:var(--sage)}
-.module{display:none}
-.module.active{display:block}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tool h3{font-size:17px;margin-bottom:12px}
-.tool p.hint{font-size:12px;color:var(--muted);margin:-5px 0 12px}
-.field{margin:10px 0}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
-.field input,.field select,.field textarea,
-.inline-form input,.inline-form select{
-  width:100%;padding:11px;border:1px solid var(--border);
-  border-radius:9px;background:#fbfcf9;color:var(--dark);
-}
-.field textarea{min-height:85px;resize:vertical}
-.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.inline-form input,.inline-form select{flex:1;min-width:130px}
-.entry-list{margin-top:13px}
-.entry{
-  display:flex;align-items:flex-start;justify-content:space-between;
-  gap:10px;padding:11px 0;border-bottom:1px solid var(--border);
-}
-.entry:last-child{border-bottom:0}
-.entry-main{min-width:0;flex:1}
-.entry-main strong{display:block;font-size:14px;overflow-wrap:anywhere}
-.entry-main small{display:block;color:var(--muted);font-size:12px}
-.entry-actions{display:flex;gap:5px;flex-wrap:wrap}
-.done{text-decoration:line-through;color:#899489}
-.progress-track{height:9px;background:#e8eee4;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress-fill{height:100%;background:var(--sage);width:0;transition:.3s}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
-.stat{background:var(--soft);padding:15px;border-radius:13px}
-.stat strong{display:block;font-size:24px}
-.stat span{font-size:12px;color:var(--muted)}
-.empty{font-size:13px;color:var(--muted);padding:10px 0}
-.notice-output{
-  white-space:pre-wrap;background:#f5f7f2;padding:14px;
-  border-radius:10px;font-size:13px;margin-top:12px;overflow-wrap:anywhere
-}
-.badge{
-  display:inline-block;padding:4px 8px;border-radius:20px;
-  background:var(--soft);font-size:11px;font-weight:700
-}
-footer{
-  background:#26352b;color:#edf2e9;text-align:center;
-  padding:25px 15px;font-size:13px
-}
-footer p{opacity:.8}
-.hidden{display:none!important}
-@media(max-width:750px){
-  .role-grid,.grid{grid-template-columns:1fr}
-  .module-grid{grid-template-columns:1fr}
-  .hero{padding:35px 22px}
-  .nav-wrap{justify-content:center}
-  .nav-links{justify-content:center;gap:12px}
-  .nav-links a{font-size:12px}
-  main{padding:15px 13px 45px}
-}
-@media(max-width:400px){
-  .stat-grid{grid-template-columns:1fr}
-  .entry{flex-direction:column}
-}
+.section{margin:35px 0;scroll-margin-top:90px}.section-head{margin-bottom:18px}.section-head h2{font-size:25px}.section-head p{color:var(--muted);font-size:14px}
+.role-grid,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card,.panel,.tool{background:var(--white);border:1px solid var(--border);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.role-card{transition:.2s}.role-card:hover{transform:translateY(-3px);border-color:var(--sage)}.role-card .emoji{font-size:32px;margin-bottom:10px}.role-card h3{margin-bottom:5px}.role-card p{font-size:13px;color:var(--muted)}.role-card .btn{margin-top:15px}
+.dashboard{display:none}.dashboard.active{display:block}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}.dashboard-top p{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.tab-btn{background:var(--white);border:1px solid var(--border);color:var(--dark);border-radius:10px;padding:9px 13px;font-weight:700}.tab-btn.active{background:var(--sage);color:white;border-color:var(--sage)}
+.module{display:none}.module.active{display:block}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool h3{font-size:17px;margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin:-5px 0 12px}
+.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea,.inline-form input,.inline-form select{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:#fbfcf9;color:var(--dark)}
+.field textarea{min-height:85px;resize:vertical}.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.inline-form input,.inline-form select{flex:1;min-width:130px}
+.entry-list{margin-top:13px}.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}.entry:last-child{border-bottom:0}
+.entry-main{min-width:0;flex:1}.entry-main strong{display:block;font-size:14px;overflow-wrap:anywhere}.entry-main small{display:block;color:var(--muted);font-size:12px}
+.entry-actions{display:flex;gap:5px;flex-wrap:wrap}.done{text-decoration:line-through;color:#899489}
+.progress-track{height:9px;background:#e8eee4;border-radius:20px;overflow:hidden;margin:8px 0}.progress-fill{height:100%;background:var(--sage);width:0;transition:.3s}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{background:var(--soft);padding:15px;border-radius:13px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.empty{font-size:13px;color:var(--muted);padding:10px 0}.notice-output{white-space:pre-wrap;background:#f5f7f2;padding:14px;border-radius:10px;font-size:13px;margin-top:12px;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--soft);font-size:11px;font-weight:700}
+footer{background:#26352b;color:#edf2e9;text-align:center;padding:25px 15px;font-size:13px}footer p{opacity:.8}.hidden{display:none!important}
+.status-error{color:var(--danger)}.status-ok{color:#426b43}
+@media(max-width:750px){.role-grid,.grid,.module-grid{grid-template-columns:1fr}.hero{padding:35px 22px}.nav-wrap{justify-content:center}.nav-links{justify-content:center;gap:12px}.nav-links a{font-size:12px}main{padding:15px 13px 45px}}
+@media(max-width:400px){.stat-grid{grid-template-columns:1fr}.entry{flex-direction:column}.entry-actions{width:100%}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="nav-wrap">
-    <a class="logo" href="#home">Notice<span>Mate</span></a>
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#portals">Student Portals</a>
-      <a href="#notice">Notice Analyzer</a>
-      <a href="#about">About</a>
-      <button class="lang-btn" id="langToggle" type="button">हिंदी</button>
-    </nav>
-  </div>
-</header>
-
+<header><div class="nav-wrap">
+<a class="logo" href="#home" aria-label="NoticeMate home">Notice<span>Mate</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="#home" data-i18n="home">Home</a><a href="#portals" data-i18n="portals">Student Portals</a>
+<a href="#notice" data-i18n="analyzer">Notice Analyzer</a><a href="#about" data-i18n="about">About</a>
+<button class="lang-btn" id="langToggle" type="button">हिंदी</button>
+</nav></div></header>
 <main>
-<section class="hero" id="home">
-  <h1 data-en="Your studies. Your plans. One place."
-      data-hi="आपकी पढ़ाई, आपकी योजना — सब एक जगह।">
-    Your studies. Your plans. One place.
-  </h1>
-  <p data-en="A smart academic companion for school students, college students and competitive exam aspirants."
-     data-hi="स्कूल, कॉलेज और प्रतियोगी परीक्षाओं के विद्यार्थियों के लिए एक स्मार्ट स्टडी प्लेटफॉर्म।">
-    A smart academic companion for school students, college students and competitive exam aspirants.
-  </p>
-  <div class="hero-actions">
-    <a class="btn" href="#portals">Explore Student Portals</a>
-    <a class="btn secondary" href="#notice">Analyze a Notice</a>
-  </div>
-</section>
-
-<section class="section" id="portals">
-  <div class="section-head">
-    <h2>Choose Your Student Portal</h2>
-    <p>Select the dashboard that matches your academic journey.</p>
-  </div>
-
-  <div class="role-grid">
-    <article class="card role-card" onclick="openDashboard('school')">
-      <div class="emoji">🏫</div>
-      <h3>School Students</h3>
-      <p>Manage homework, school syllabus, study plans, timetable and exams.</p>
-      <button class="btn" type="button">Open School Dashboard</button>
-    </article>
-
-    <article class="card role-card" onclick="openDashboard('college')">
-      <div class="emoji">🎓</div>
-      <h3>College Students</h3>
-      <p>Organise subjects, assignments, college exams, timetable and notices.</p>
-      <button class="btn" type="button">Open College Dashboard</button>
-    </article>
-
-    <article class="card role-card" onclick="openDashboard('competitive')">
-      <div class="emoji">📚</div>
-      <h3>Competitive Exam Aspirants</h3>
-      <p>Track exam preparation, syllabus, revision, mock tests and targets.</p>
-      <button class="btn" type="button">Open Exam Dashboard</button>
-    </article>
-  </div>
-</section>
-
-<!-- SCHOOL DASHBOARD -->
-<section class="section dashboard" id="school">
-  <div class="dashboard-top">
-    <div><h2>🏫 School Dashboard</h2><p>Your school study workspace</p></div>
-    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
-  </div>
-  <div class="tabs" data-tabs="school">
-    <button class="tab-btn active" onclick="showModule('school','overview',this)">Overview</button>
-    <button class="tab-btn" onclick="showModule('school','planner',this)">Study Planner</button>
-    <button class="tab-btn" onclick="showModule('school','tasks',this)">Homework & Tasks</button>
-    <button class="tab-btn" onclick="showModule('school','syllabus',this)">Syllabus</button>
-    <button class="tab-btn" onclick="showModule('school','timetable',this)">Timetable</button>
-    <button class="tab-btn" onclick="showModule('school','exams',this)">Exam Countdown</button>
-  </div>
-  <div class="module active" data-module="school-overview">
-    <div class="stat-grid" id="school-stats"></div>
-    <div class="tool"><h3>My School Workspace</h3><p>Use the tabs above to plan your study sessions, track homework and monitor syllabus progress.</p></div>
-  </div>
-  <div class="module" data-module="school-planner">
-    <div class="tool">
-      <h3>Daily Study Planner</h3>
-      <p class="hint">Add the subjects and study sessions you want to complete.</p>
-      <div class="inline-form">
-        <input id="school-plan-name" placeholder="Subject / Study task">
-        <input id="school-plan-time" type="time">
-        <input id="school-plan-date" type="date">
-        <button class="btn" onclick="addItem('school','plans','school-plan')">Add</button>
-      </div>
-      <div class="entry-list" id="school-plans"></div>
-    </div>
-  </div>
-  <div class="module" data-module="school-tasks">
-    <div class="tool">
-      <h3>Homework & Tasks</h3>
-      <div class="inline-form">
-        <input id="school-task-name" placeholder="Homework / Task">
-        <input id="school-task-date" type="date">
-        <button class="btn" onclick="addItem('school','tasks','school-task')">Add Task</button>
-      </div>
-      <div class="entry-list" id="school-tasks"></div>
-    </div>
-  </div>
-  <div class="module" data-module="school-syllabus">
-    <div class="tool">
-      <h3>Syllabus Tracker</h3>
-      <p class="hint">Add chapters and mark them complete as you study.</p>
-      <div class="inline-form">
-        <input id="school-syllabus-name" placeholder="Subject / Chapter name">
-        <button class="btn" onclick="addItem('school','syllabus','school-syllabus')">Add Chapter</button>
-      </div>
-      <div id="school-syllabus"></div>
-    </div>
-  </div>
-  <div class="module" data-module="school-timetable">
-    <div class="tool">
-      <h3>My Timetable</h3>
-      <div class="inline-form">
-        <select id="school-time-day">
-          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
-          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-        </select>
-        <input id="school-time-subject" placeholder="Subject / Activity">
-        <input id="school-time-hour" type="time">
-        <button class="btn" onclick="addItem('school','timetable','school-time')">Add</button>
-      </div>
-      <div id="school-timetable"></div>
-    </div>
-  </div>
-  <div class="module" data-module="school-exams">
-    <div class="tool">
-      <h3>Exam Countdown</h3>
-      <div class="inline-form">
-        <input id="school-exam-name" placeholder="Exam name">
-        <input id="school-exam-date" type="date">
-        <button class="btn" onclick="addItem('school','exams','school-exam')">Add Exam</button>
-      </div>
-      <div id="school-exams"></div>
-    </div>
-  </div>
-</section>
-
-<!-- COLLEGE DASHBOARD -->
-<section class="section dashboard" id="college">
-  <div class="dashboard-top">
-    <div><h2>🎓 College Dashboard</h2><p>Your college academic workspace</p></div>
-    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
-  </div>
-  <div class="tabs" data-tabs="college">
-    <button class="tab-btn active" onclick="showModule('college','overview',this)">Overview</button>
-    <button class="tab-btn" onclick="showModule('college','planner',this)">Study Planner</button>
-    <button class="tab-btn" onclick="showModule('college','tasks',this)">Assignments</button>
-    <button class="tab-btn" onclick="showModule('college','syllabus',this)">Subject Syllabus</button>
-    <button class="tab-btn" onclick="showModule('college','timetable',this)">Timetable</button>
-    <button class="tab-btn" onclick="showModule('college','exams',this)">Exam Countdown</button>
-  </div>
-  <div class="module active" data-module="college-overview">
-    <div class="stat-grid" id="college-stats"></div>
-    <div class="tool"><h3>College Workspace</h3><p>Manage your subjects, assignments, study sessions and exam dates from one place. Use Notice Analyzer below to understand college announcements.</p></div>
-  </div>
-  <div class="module" data-module="college-planner">
-    <div class="tool">
-      <h3>College Study Planner</h3>
-      <div class="inline-form">
-        <input id="college-plan-name" placeholder="Subject / Study task">
-        <input id="college-plan-time" type="time">
-        <input id="college-plan-date" type="date">
-        <button class="btn" onclick="addItem('college','plans','college-plan')">Add</button>
-      </div>
-      <div id="college-plans"></div>
-    </div>
-  </div>
-  <div class="module" data-module="college-tasks">
-    <div class="tool">
-      <h3>Assignments & Tasks</h3>
-      <div class="inline-form">
-        <input id="college-task-name" placeholder="Assignment / Practical / Task">
-        <input id="college-task-date" type="date">
-        <button class="btn" onclick="addItem('college','tasks','college-task')">Add Task</button>
-      </div>
-      <div id="college-tasks"></div>
-    </div>
-  </div>
-  <div class="module" data-module="college-syllabus">
-    <div class="tool">
-      <h3>Subject-wise Syllabus Tracker</h3>
-      <p class="hint">Add a subject or topic. Track completed topics.</p>
-      <div class="inline-form">
-        <input id="college-syllabus-name" placeholder="Subject / Unit / Topic">
-        <button class="btn" onclick="addItem('college','syllabus','college-syllabus')">Add Topic</button>
-      </div>
-      <div id="college-syllabus"></div>
-    </div>
-  </div>
-  <div class="module" data-module="college-timetable">
-    <div class="tool">
-      <h3>College Timetable</h3>
-      <div class="inline-form">
-        <select id="college-time-day">
-          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
-          <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
-        </select>
-        <input id="college-time-subject" placeholder="Subject / Lecture">
-        <input id="college-time-hour" type="time">
-        <button class="btn" onclick="addItem('college','timetable','college-time')">Add</button>
-      </div>
-      <div id="college-timetable"></div>
-    </div>
-  </div>
-  <div class="module" data-module="college-exams">
-    <div class="tool">
-      <h3>College Exam Countdown</h3>
-      <div class="inline-form">
-        <input id="college-exam-name" placeholder="Exam name">
-        <input id="college-exam-date" type="date">
-        <button class="btn" onclick="addItem('college','exams','college-exam')">Add Exam</button>
-      </div>
-      <div id="college-exams"></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMPETITIVE EXAM DASHBOARD -->
-<section class="section dashboard" id="competitive">
-  <div class="dashboard-top">
-    <div><h2>📚 Competitive Exam Dashboard</h2><p>Your exam preparation workspace</p></div>
-    <button class="btn secondary small" onclick="closeDashboards()">← All Portals</button>
-  </div>
-  <div class="tabs" data-tabs="competitive">
-    <button class="tab-btn active" onclick="showModule('competitive','overview',this)">Overview</button>
-    <button class="tab-btn" onclick="showModule('competitive','exams',this)">Exam Tracker</button>
-    <button class="tab-btn" onclick="showModule('competitive','planner',this)">Daily Planner</button>
-    <button class="tab-btn" onclick="showModule('competitive','syllabus',this)">Syllabus Tracker</button>
-    <button class="tab-btn" onclick="showModule('competitive','revision',this)">Revision Tracker</button>
-    <button class="tab-btn" onclick="showModule('competitive','mock',this)">Mock Tests</button>
-  </div>
-  <div class="module active" data-module="competitive-overview">
-    <div class="stat-grid" id="competitive-stats"></div>
-    <div class="tool"><h3>Preparation Workspace</h3><p>Track your target exams, daily study sessions, syllabus coverage, revision and mock test performance.</p></div>
-  </div>
-  <div class="module" data-module="competitive-exams">
-    <div class="tool">
-      <h3>Target Exam Tracker</h3>
-      <p class="hint">Add exams you are preparing for and their expected dates.</p>
-      <div class="inline-form">
-        <input id="competitive-exam-name" placeholder="e.g. UPSC CSE, SSC CGL, State PCS">
-        <input id="competitive-exam-date" type="date">
-        <button class="btn" onclick="addItem('competitive','exams','competitive-exam')">Add Exam</button>
-      </div>
-      <div id="competitive-exams"></div>
-    </div>
-  </div>
-  <div class="module" data-module="competitive-planner">
-    <div class="tool">
-      <h3>Daily Study Planner</h3>
-      <div class="inline-form">
-        <input id="competitive-plan-name" placeholder="Subject / Topic / Study task">
-        <input id="competitive-plan-time" type="time">
-        <input id="competitive-plan-date" type="date">
-        <button class="btn" onclick="addItem('competitive','plans','competitive-plan')">Add Session</button>
-      </div>
-      <div id="competitive-plans"></div>
-    </div>
-  </div>
-  <div class="module" data-module="competitive-syllabus">
-    <div class="tool">
-      <h3>Exam-wise Syllabus Tracker</h3>
-      <p class="hint">Add topics from your chosen competitive exam syllabus.</p>
-      <div class="inline-form">
-        <input id="competitive-syllabus-name" placeholder="Exam / Subject / Topic">
-        <button class="btn" onclick="addItem('competitive','syllabus','competitive-syllabus')">Add Topic</button>
-      </div>
-      <div id="competitive-syllabus"></div>
-    </div>
-  </div>
-  <div class="module" data-module="competitive-revision">
-    <div class="tool">
-      <h3>Revision Tracker</h3>
-      <p class="hint">Record topics you have revised and schedule the next revision.</p>
-      <div class="inline-form">
-        <input id="competitive-revision-name" placeholder="Topic revised">
-        <input id="competitive-revision-date" type="date">
-        <button class="btn" onclick="addItem('competitive','revision','competitive-revision')">Add Revision</button>
-      </div>
-      <div id="competitive-revision"></div>
-    </div>
-  </div>
-  <div class="module" data-module="competitive-mock">
-    <div class="tool">
-      <h3>Mock Test Score Tracker</h3>
-      <p class="hint">Record your test scores to monitor performance over time.</p>
-      <div class="inline-form">
-        <input id="competitive-mock-name" placeholder="Test name / Subject">
-        <input id="competitive-mock-score" type="number" min="0" placeholder="Score">
-        <input id="competitive-mock-total" type="number" min="1" placeholder="Total marks">
-        <button class="btn" onclick="addMock()">Save Score</button>
-      </div>
-      <div id="competitive-mock"></div>
-    </div>
-  </div>
-</section>
-
-<!-- NOTICE ANALYZER -->
-<section class="section" id="notice">
-  <div class="section-head">
-    <h2>📄 Notice Analyzer</h2>
-    <p>Upload a notice and extract its text to identify important information.</p>
-  </div>
-  <div class="tool">
-    <h3>Upload Your Notice</h3>
-    <p class="hint">Supported: TXT, text-based PDF and image files. Scanned PDF/image OCR may require an internet connection.</p>
-    <div class="field">
-      <label for="noticeFile">Choose notice file</label>
-      <input id="noticeFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg">
-    </div>
-    <button class="btn" id="analyzeBtn" type="button">Analyze Notice</button>
-    <button class="btn secondary" id="clearNotice" type="button">Clear</button>
-    <p id="noticeStatus" class="hint" style="margin-top:10px" aria-live="polite"></p>
-    <div id="noticeResult" class="notice-output hidden"></div>
-    <div class="hero-actions">
-      <button class="btn secondary small" id="copyNotice" type="button">Copy Result</button>
-      <button class="btn secondary small" id="downloadNotice" type="button">Download Result</button>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="section-head">
-    <h2>About NoticeMate</h2>
-    <p>A student-focused platform designed to make academic organisation easier.</p>
-  </div>
-  <div class="tool">
-    <h3>Built for students, by a student.</h3>
-    <p>NoticeMate brings study planning, task organisation, syllabus tracking and exam preparation tools together in one place.</p>
-    <p style="margin-top:10px"><strong>Founder:</strong> Ashlesha Pandey</p>
-    <p class="hint" style="margin-top:12px">NoticeMate is an independent student productivity project. Always verify official exam dates, college notices and deadlines with the relevant institution or exam authority.</p>
-  </div>
-</section>
+<section class="hero" id="home"><h1 data-i18n="heroTitle">Your studies. Your plans. One place.</h1>
+<p data-i18n="heroText">A smart academic companion for school students, college students and competitive exam aspirants.</p>
+<div class="hero-actions"><a class="btn" href="#portals" data-i18n="explore">Explore Student Portals</a><a class="btn secondary" href="#notice" data-i18n="analyzeNotice">Analyze a Notice</a></div></section>
+<section class="section" id="portals"><div class="section-head"><h2 data-i18n="choosePortal">Choose Your Student Portal</h2><p data-i18n="choosePortalText">Select the dashboard that matches your academic journey.</p></div>
+<div class="role-grid">
+<article class="card role-card"><div class="emoji">🏫</div><h3 data-i18n="school">School Students</h3><p data-i18n="schoolDesc">Manage homework, school syllabus, study plans, timetable and exams.</p><button class="btn" type="button" data-open="school" data-i18n="openSchool">Open School Dashboard</button></article>
+<article class="card role-card"><div class="emoji">🎓</div><h3 data-i18n="college">College Students</h3><p data-i18n="collegeDesc">Organise subjects, assignments, college exams, timetable and notices.</p><button class="btn" type="button" data-open="college" data-i18n="openCollege">Open College Dashboard</button></article>
+<article class="card role-card"><div class="emoji">📚</div><h3 data-i18n="competitive">Competitive Exam Aspirants</h3><p data-i18n="competitiveDesc">Track exam preparation, syllabus, revision, mock tests and targets.</p><button class="btn" type="button" data-open="competitive" data-i18n="openCompetitive">Open Exam Dashboard</button></article>
+</div></section>
+<div id="dashboards"></div>
+<section class="section" id="notice"><div class="section-head"><h2 data-i18n="analyzerTitle">📄 Notice Analyzer</h2><p data-i18n="analyzerDesc">Upload a notice and extract its text to identify important information.</p></div>
+<div class="tool"><h3 data-i18n="uploadNotice">Upload Your Notice</h3><p class="hint" data-i18n="supported">Supported: TXT, text-based PDF and image files. Hindi OCR needs an internet connection to download language data.</p>
+<div class="field"><label for="noticeFile" data-i18n="chooseFile">Choose notice file</label><input id="noticeFile" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg"></div>
+<button class="btn" id="analyzeBtn" type="button" data-i18n="analyze">Analyze Notice</button>
+<button class="btn secondary" id="clearNotice" type="button" data-i18n="clear">Clear</button>
+<p id="noticeStatus" class="hint" style="margin-top:10px" aria-live="polite"></p><div id="noticeResult" class="notice-output hidden"></div>
+<div class="hero-actions"><button class="btn secondary small" id="copyNotice" type="button" data-i18n="copyResult">Copy Result</button><button class="btn secondary small" id="downloadNotice" type="button" data-i18n="downloadResult">Download Result</button></div>
+</div></section>
+<section class="section" id="about"><div class="section-head"><h2 data-i18n="aboutTitle">About NoticeMate</h2><p data-i18n="aboutDesc">A student-focused platform designed to make academic organisation easier.</p></div>
+<div class="tool"><h3 data-i18n="builtFor">Built for students, by a student.</h3><p data-i18n="aboutBody">NoticeMate brings study planning, task organisation, syllabus tracking and exam preparation tools together in one place.</p>
+<p style="margin-top:10px"><strong data-i18n="founder">Founder:</strong> Ashlesha Pandey</p>
+<p class="hint" style="margin-top:12px" data-i18n="disclaimer">NoticeMate is an independent student productivity project. Always verify official exam dates, college notices and deadlines with the relevant institution or exam authority.</p></div></section>
 </main>
-
-<footer>
-  <strong>NoticeMate</strong>
-  <p>Your Smart Student Assistant</p>
-  <p>© 2026 NoticeMate. All rights reserved.</p>
-</footer>
-
+<footer><strong>NoticeMate</strong><p data-i18n="tagline">Your Smart Student Assistant</p><p>© 2026 NoticeMate. All rights reserved.</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 "use strict";
 
-/* ---------- LOCAL DATA STORAGE ---------- */
-const STORAGE_KEY = "noticemate_v1_data";
+const STORAGE_KEY = "noticemate_v2_data";
+const portals = {
+ school:{title:"🏫 School Dashboard",subtitle:"Your school study workspace",tabs:["overview","planner","tasks","syllabus","timetable","exams"]},
+ college:{title:"🎓 College Dashboard",subtitle:"Your college academic workspace",tabs:["overview","planner","tasks","syllabus","timetable","exams"]},
+ competitive:{title:"📚 Competitive Exam Dashboard",subtitle:"Your exam preparation workspace",tabs:["overview","exams","planner","syllabus","revision","mock"]}
+};
+const labels = {
+ en:{home:"Home",portals:"Student Portals",analyzer:"Notice Analyzer",about:"About",heroTitle:"Your studies. Your plans. One place.",heroText:"A smart academic companion for school students, college students and competitive exam aspirants.",explore:"Explore Student Portals",analyzeNotice:"Analyze a Notice",choosePortal:"Choose Your Student Portal",choosePortalText:"Select the dashboard that matches your academic journey.",school:"School Students",college:"College Students",competitive:"Competitive Exam Aspirants",schoolDesc:"Manage homework, school syllabus, study plans, timetable and exams.",collegeDesc:"Organise subjects, assignments, college exams, timetable and notices.",competitiveDesc:"Track exam preparation, syllabus, revision, mock tests and targets.",openSchool:"Open School Dashboard",openCollege:"Open College Dashboard",openCompetitive:"Open Exam Dashboard",analyzerTitle:"📄 Notice Analyzer",analyzerDesc:"Upload a notice and extract its text to identify important information.",uploadNotice:"Upload Your Notice",supported:"Supported: TXT, text-based PDF and image files. Hindi OCR needs an internet connection to download language data.",chooseFile:"Choose notice file",analyze:"Analyze Notice",clear:"Clear",copyResult:"Copy Result",downloadResult:"Download Result",aboutTitle:"About NoticeMate",aboutDesc:"A student-focused platform designed to make academic organisation easier.",builtFor:"Built for students, by a student.",aboutBody:"NoticeMate brings study planning, task organisation, syllabus tracking and exam preparation tools together in one place.",founder:"Founder:",disclaimer:"NoticeMate is an independent student productivity project. Always verify official exam dates, college notices and deadlines with the relevant institution or exam authority.",tagline:"Your Smart Student Assistant",allPortals:"← All Portals",overview:"Overview",planner:"Study Planner",tasks:"Homework & Tasks",assignments:"Assignments",syllabus:"Syllabus Tracker",timetable:"Timetable",exams:"Exam Countdown",revision:"Revision Tracker",mock:"Mock Tests",workspace:"My Workspace",workspaceText:"Use the tabs above to organise your academic work.",taskPlaceholder:"Task / Study activity",date:"Date",time:"Time",add:"Add",addTask:"Add Task",topicPlaceholder:"Subject / Unit / Topic",addTopic:"Add Topic",day:"Day",subject:"Subject / Activity",addExam:"Add Exam",examPlaceholder:"Exam name",revisionPlaceholder:"Topic revised",addRevision:"Add Revision",testPlaceholder:"Test name / Subject",score:"Score",total:"Total marks",saveScore:"Save Score",totalTasks:"Total tasks",completedTasks:"Completed tasks",syllabusProgress:"Syllabus progress",nothing:"Nothing added yet. Add your first item above.",complete:"Complete",undo:"Undo",delete:"Delete",topicsCompleted:"topics completed",datePassed:"Date passed",today:"Today",daysRemaining:"days remaining",invalidDate:"Invalid date",noTopics:"No topics added yet.",confirmDelete:"Delete this item?",enterTask:"Please enter a task.",enterTopic:"Please enter a topic.",enterExam:"Please enter the exam name and a valid date.",invalidScore:"Enter a valid score. Score cannot exceed total marks.",fillMock:"Please fill in all mock test fields.",reading:"Reading your notice...",doneAnalysis:"Notice analysis complete. Verify dates and instructions from the original notice.",selectFile:"Please choose a notice file first.",tooLarge:"File is too large. Maximum file size is 10 MB.",noText:"No readable text was found in this file.",pdfUnavailable:"PDF reader is unavailable. Check your internet connection and refresh.",scannedPdf:"This PDF appears scanned or image-based; text extraction could not read it.",ocrUnavailable:"Image text reader is unavailable. Check your internet connection and refresh.",unsupported:"Unsupported file. Upload TXT, PDF, JPG or PNG.",copyFirst:"Analyze a notice first.",copied:"Result copied.",copyFail:"Copy unavailable. Select and copy the result manually.",analysisFailed:"Could not read this file.",noticeSummary:"NOTICE SUMMARY",important:"IMPORTANT INFORMATION",fullText:"FULL EXTRACTED TEXT",noKeywords:"No common deadline, exam, fee or action keywords were detected.",dateLabel:"Date",deadline:"Deadline",examLabel:"Exam",fees:"Fees",documents:"Documents",event:"Meeting / Event",action:"Action Required"},
+ hi:{home:"होम",portals:"स्टूडेंट पोर्टल",analyzer:"नोटिस एनालाइज़र",about:"परिचय",heroTitle:"आपकी पढ़ाई, आपकी योजना — सब एक जगह।",heroText:"स्कूल, कॉलेज और प्रतियोगी परीक्षाओं के विद्यार्थियों के लिए एक स्मार्ट स्टडी प्लेटफॉर्म।",explore:"स्टूडेंट पोर्टल देखें",analyzeNotice:"नोटिस का विश्लेषण करें",choosePortal:"अपना स्टूडेंट पोर्टल चुनें",choosePortalText:"अपनी पढ़ाई के अनुसार डैशबोर्ड चुनें।",school:"स्कूल विद्यार्थी",college:"कॉलेज विद्यार्थी",competitive:"प्रतियोगी परीक्षा अभ्यर्थी",schoolDesc:"होमवर्क, सिलेबस, स्टडी प्लान, टाइमटेबल और परीक्षा मैनेज करें।",collegeDesc:"विषय, असाइनमेंट, कॉलेज परीक्षा, टाइमटेबल और नोटिस व्यवस्थित करें।",competitiveDesc:"परीक्षा तैयारी, सिलेबस, रिवीजन, मॉक टेस्ट और लक्ष्य ट्रैक करें।",openSchool:"स्कूल डैशबोर्ड खोलें",openCollege:"कॉलेज डैशबोर्ड खोलें",openCompetitive:"एग्जाम डैशबोर्ड खोलें",analyzerTitle:"📄 नोटिस एनालाइज़र",analyzerDesc:"नोटिस अपलोड करके उसका टेक्स्ट और जरूरी जानकारी निकालें।",uploadNotice:"अपना नोटिस अपलोड करें",supported:"TXT, टेक्स्ट PDF और इमेज सपोर्टेड हैं। हिंदी OCR के लिए इंटरनेट जरूरी है।",chooseFile:"नोटिस फ़ाइल चुनें",analyze:"नोटिस का विश्लेषण करें",clear:"साफ़ करें",copyResult:"रिजल्ट कॉपी करें",downloadResult:"रिजल्ट डाउनलोड करें",aboutTitle:"NoticeMate के बारे में",aboutDesc:"विद्यार्थियों के लिए पढ़ाई व्यवस्थित करने वाला प्लेटफॉर्म।",builtFor:"विद्यार्थियों के लिए, एक विद्यार्थी द्वारा बनाया गया।",aboutBody:"NoticeMate में स्टडी प्लानिंग, टास्क, सिलेबस ट्रैकिंग और परीक्षा तैयारी के टूल एक जगह मिलते हैं।",founder:"संस्थापक:",disclaimer:"NoticeMate एक स्वतंत्र स्टूडेंट प्रोडक्टिविटी प्रोजेक्ट है। आधिकारिक तारीखें और निर्देश संबंधित संस्थान से जरूर जांचें।",tagline:"आपका स्मार्ट स्टूडेंट असिस्टेंट",allPortals:"← सभी पोर्टल",overview:"ओवरव्यू",planner:"स्टडी प्लानर",tasks:"होमवर्क और टास्क",assignments:"असाइनमेंट",syllabus:"सिलेबस ट्रैकर",timetable:"टाइमटेबल",exams:"परीक्षा काउंटडाउन",revision:"रिवीजन ट्रैकर",mock:"मॉक टेस्ट",workspace:"मेरा वर्कस्पेस",workspaceText:"अपना अकादमिक काम व्यवस्थित करने के लिए ऊपर दिए टैब इस्तेमाल करें।",taskPlaceholder:"टास्क / पढ़ाई का विषय",date:"तारीख",time:"समय",add:"जोड़ें",addTask:"टास्क जोड़ें",topicPlaceholder:"विषय / यूनिट / टॉपिक",addTopic:"टॉपिक जोड़ें",day:"दिन",subject:"विषय / गतिविधि",addExam:"परीक्षा जोड़ें",examPlaceholder:"परीक्षा का नाम",revisionPlaceholder:"रिवाइज किया गया टॉपिक",addRevision:"रिवीजन जोड़ें",testPlaceholder:"टेस्ट का नाम / विषय",score:"अंक",total:"कुल अंक",saveScore:"स्कोर सेव करें",totalTasks:"कुल टास्क",completedTasks:"पूरे हुए टास्क",syllabusProgress:"सिलेबस प्रगति",nothing:"अभी कुछ नहीं जोड़ा गया है।",complete:"पूरा",undo:"वापस करें",delete:"हटाएं",topicsCompleted:"टॉपिक पूरे",datePassed:"तारीख निकल गई",today:"आज",daysRemaining:"दिन बाकी",invalidDate:"अमान्य तारीख",noTopics:"अभी कोई टॉपिक नहीं जोड़ा गया।",confirmDelete:"क्या यह आइटम हटाना है?",enterTask:"कृपया टास्क लिखें।",enterTopic:"कृपया टॉपिक लिखें।",enterExam:"परीक्षा का नाम और सही तारीख डालें।",invalidScore:"सही स्कोर डालें। प्राप्त अंक कुल अंकों से अधिक नहीं हो सकते।",fillMock:"मॉक टेस्ट की सभी जानकारी भरें।",reading:"नोटिस पढ़ा जा रहा है...",doneAnalysis:"विश्लेषण पूरा। तारीख और निर्देश मूल नोटिस से जांचें।",selectFile:"पहले नोटिस फ़ाइल चुनें।",tooLarge:"फ़ाइल 10 MB से बड़ी है।",noText:"इस फ़ाइल में पढ़ने योग्य टेक्स्ट नहीं मिला।",pdfUnavailable:"PDF रीडर उपलब्ध नहीं है। इंटरनेट जांचकर पेज रीफ्रेश करें।",scannedPdf:"यह स्कैन किया हुआ PDF लगता है; टेक्स्ट नहीं निकाला जा सका।",ocrUnavailable:"इमेज रीडर उपलब्ध नहीं है। इंटरनेट जांचकर पेज रीफ्रेश करें।",unsupported:"यह फ़ाइल सपोर्टेड नहीं है। TXT, PDF, JPG या PNG अपलोड करें।",copyFirst:"पहले नोटिस का विश्लेषण करें।",copied:"रिजल्ट कॉपी हो गया।",copyFail:"कॉपी उपलब्ध नहीं। टेक्स्ट चुनकर मैन्युअली कॉपी करें।",analysisFailed:"फ़ाइल पढ़ी नहीं जा सकी।",noticeSummary:"नोटिस सारांश",important:"जरूरी जानकारी",fullText:"पूरा निकाला गया टेक्स्ट",noKeywords:"कोई सामान्य डेडलाइन, परीक्षा, फीस या कार्रवाई संबंधी शब्द नहीं मिले।",dateLabel:"तारीख",deadline:"अंतिम तारीख",examLabel:"परीक्षा",fees:"फीस",documents:"दस्तावेज़",event:"मीटिंग / कार्यक्रम",action:"जरूरी कार्रवाई"}
+};
+let currentLang="en";
+const t = key => labels[currentLang][key] || labels.en[key] || key;
+function setLanguage(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=t(key)});document.getElementById("langToggle").textContent=lang==="en"?"हिंदी":"English";renderAllOpen();}
+document.getElementById("langToggle").addEventListener("click",()=>setLanguage(currentLang==="en"?"hi":"en"));
 
-function loadData(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return parsed && typeof parsed === "object" ? parsed : {};
-  }catch(error){
-    return {};
+function safeLoad(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw)return {};
+  const parsed=JSON.parse(raw);
+  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return {};
+  const clean={};
+  for(const portal of Object.keys(portals)){
+   const p=parsed[portal];if(!p||typeof p!=="object"||Array.isArray(p))continue;
+   clean[portal]={};
+   for(const type of ["plans","tasks","syllabus","timetable","exams","revision","mock"]){
+    clean[portal][type]=Array.isArray(p[type])?p[type].filter(x=>x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.id==="string").map(x=>({...x,done:x.done===true})): [];
+   }
   }
+  return clean;
+ }catch(err){console.warn("NoticeMate data could not be read:",err);return {};}
 }
-let appData = loadData();
-
+let appData=safeLoad();
 function saveData(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-  }catch(error){
-    alert("Could not save data. Your browser storage may be full or unavailable.");
-  }
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));return true;}
+ catch(err){console.error("NoticeMate storage error:",err);alert("Your changes could not be saved. Browser storage may be full, blocked or unavailable. Export your data if possible.");return false;}
 }
 function getList(portal,type){
-  if(!appData[portal]) appData[portal] = {};
-  if(!Array.isArray(appData[portal][type])) appData[portal][type] = [];
-  return appData[portal][type];
+ if(!appData[portal]||typeof appData[portal]!=="object")appData[portal]={};
+ if(!Array.isArray(appData[portal][type]))appData[portal][type]=[];
+ return appData[portal][type];
 }
-function makeId(){
-  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
-}
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[ch]);
-}
-function getValue(id){
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : "";
-}
-function clearFields(ids){
-  ids.forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.value="";
-  });
-}
-
-/* ---------- DASHBOARD NAVIGATION ---------- */
-function openDashboard(portal){
-  closeDashboards();
-  const el=document.getElementById(portal);
-  if(!el) return;
-  el.classList.add("active");
-  document.getElementById(portal+"-stats")?.scrollIntoView({behavior:"smooth",block:"start"});
-  renderPortal(portal);
-}
-function closeDashboards(){
-  document.querySelectorAll(".dashboard").forEach(el=>el.classList.remove("active"));
-}
-function showModule(portal,module,button){
-  document.querySelectorAll(`[data-module^="${portal}-"]`).forEach(el=>el.classList.remove("active"));
-  const target=document.querySelector(`[data-module="${portal}-${module}"]`);
-  if(target) target.classList.add("active");
-  const tabs=document.querySelector(`[data-tabs="${portal}"]`);
-  if(tabs) tabs.querySelectorAll(".tab-btn").forEach(btn=>btn.classList.remove("active"));
-  if(button) button.classList.add("active");
-  renderPortal(portal);
-}
-
-/* ---------- ADD ITEMS ---------- */
-function addItem(portal,type,prefix){
-  let item={id:makeId(),done:false,createdAt:Date.now()};
-
-  if(type==="plans"){
-    item.name=getValue(prefix+"-name");
-    item.time=getValue(prefix+"-time");
-    item.date=getValue(prefix+"-date");
-    if(!item.name){alert("Please enter a study task.");return;}
-    clearFields([prefix+"-name",prefix+"-time",prefix+"-date"]);
-  }else if(type==="tasks"){
-    item.name=getValue(prefix+"-name");
-    item.date=getValue(prefix+"-date");
-    if(!item.name){alert("Please enter a task.");return;}
-    clearFields([prefix+"-name",prefix+"-date"]);
-  }else if(type==="syllabus"){
-    item.name=getValue(prefix+"-name");
-    if(!item.name){alert("Please enter a topic.");return;}
-    clearFields([prefix+"-name"]);
-  }else if(type==="timetable"){
-    item.day=getValue(prefix+"-day");
-    item.name=getValue(prefix+"-subject");
-    item.time=getValue(prefix+"-hour");
-    if(!item.name){alert("Please enter a subject or activity.");return;}
-    clearFields([prefix+"-subject",prefix+"-hour"]);
-  }else if(type==="exams"){
-    item.name=getValue(prefix+"-name");
-    item.date=getValue(prefix+"-date");
-    if(!item.name || !item.date){alert("Please enter the exam name and date.");return;}
-    if(!validDate(item.date)){alert("Please enter a valid date.");return;}
-    clearFields([prefix+"-name",prefix+"-date"]);
-  }else if(type==="revision"){
-    item.name=getValue(prefix+"-name");
-    item.date=getValue(prefix+"-date");
-    if(!item.name){alert("Please enter a topic.");return;}
-    clearFields([prefix+"-name",prefix+"-date"]);
-  }
-
-  getList(portal,type).push(item);
-  saveData();
-  renderPortal(portal);
-}
-
-function addMock(){
-  const name=getValue("competitive-mock-name");
-  const score=Number(getValue("competitive-mock-score"));
-  const total=Number(getValue("competitive-mock-total"));
-  if(!name || getValue("competitive-mock-score")==="" || getValue("competitive-mock-total")===""){
-    alert("Please fill in all mock test fields.");return;
-  }
-  if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){
-    alert("Enter a valid score. Score cannot exceed total marks.");return;
-  }
-  getList("competitive","mock").push({
-    id:makeId(),name,score,total,date:new Date().toISOString().slice(0,10)
-  });
-  saveData();
-  clearFields(["competitive-mock-name","competitive-mock-score","competitive-mock-total"]);
-  renderPortal("competitive");
-}
-
-/* ---------- DATE HELPERS ---------- */
+const id=()=>crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2));
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val=field=>document.getElementById(field)?.value.trim()||"";
 function validDate(value){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const d=new Date(value+"T00:00:00");
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0,10)===value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const [year,month,day]=value.split("-").map(Number);
+ const d=new Date(year,month-1,day);
+ return d.getFullYear()===year&&d.getMonth()===month-1&&d.getDate()===day;
 }
-function daysUntil(value){
-  if(!validDate(value)) return null;
-  const now=new Date();
-  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const target=new Date(value+"T00:00:00");
-  return Math.round((target-today)/86400000);
+function dayCount(value){
+ if(!validDate(value))return null;
+ const [y,m,d]=value.split("-").map(Number);
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ return Math.round((Date.UTC(y,m-1,d)-today)/86400000);
 }
-function prettyDate(value){
-  if(!validDate(value)) return "";
-  return new Date(value+"T00:00:00").toLocaleDateString();
+function prettyDate(value){if(!validDate(value))return "";const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(currentLang==="hi"?"hi-IN":"en-IN");}
+const daysLabel=n=>n===null?t("invalidDate"):n<0?t("datePassed"):n===0?t("today"):`${n} ${t("daysRemaining")}`;
+
+function buildDashboards(){
+ const host=document.getElementById("dashboards");
+ host.innerHTML=Object.entries(portals).map(([portal,config])=>{
+  const tabs=config.tabs.map((tab,i)=>`<button type="button" class="tab-btn ${i===0?"active":""}" data-portal="${portal}" data-tab="${tab}" data-i18n="${tab}">${t(tab)}</button>`).join("");
+  const modules=config.tabs.map((tab,i)=>`<div class="module ${i===0?"active":""}" data-module="${portal}-${tab}">${moduleHTML(portal,tab)}</div>`).join("");
+  return `<section class="section dashboard" id="${portal}"><div class="dashboard-top"><div><h2>${config.title}</h2><p>${config.subtitle}</p></div><button type="button" class="btn secondary small" data-close>${t("allPortals")}</button></div><div class="tabs" data-tabs="${portal}">${tabs}</div>${modules}</section>`;
+ }).join("");
+}
+function input(id,type,placeholder,extra=""){return `<input id="${id}" type="${type}" placeholder="${placeholder}" ${extra}>`;}
+function moduleHTML(p,tab){
+ if(tab==="overview")return `<div class="stat-grid" id="${p}-stats"></div><div class="tool"><h3>${t("workspace")}</h3><p>${t("workspaceText")}</p></div>`;
+ if(tab==="planner")return `<div class="tool"><h3>${t("planner")}</h3><div class="inline-form">${input(p+"-plan-name","text",t("taskPlaceholder"),'maxlength="160"')}${input(p+"-plan-time","time","")}${input(p+"-plan-date","date","")}<button class="btn" data-add="${p}:plans:plan">${t("add")}</button></div><div id="${p}-plans" class="entry-list"></div></div>`;
+ if(tab==="tasks")return `<div class="tool"><h3>${t(p==="college"?"assignments":"tasks")}</h3><div class="inline-form">${input(p+"-task-name","text",t("taskPlaceholder"),'maxlength="160"')}${input(p+"-task-date","date","")}<button class="btn" data-add="${p}:tasks:task">${t("addTask")}</button></div><div id="${p}-tasks" class="entry-list"></div></div>`;
+ if(tab==="syllabus")return `<div class="tool"><h3>${t("syllabus")}</h3><p class="hint">${t("topicPlaceholder")}</p><div class="inline-form">${input(p+"-syllabus-name","text",t("topicPlaceholder"),'maxlength="160"')}<button class="btn" data-add="${p}:syllabus:syllabus">${t("addTopic")}</button></div><div id="${p}-syllabus"></div></div>`;
+ if(tab==="timetable")return `<div class="tool"><h3>${t("timetable")}</h3><div class="inline-form"><select id="${p}-time-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>${input(p+"-time-subject","text",t("subject"),'maxlength="160"')}${input(p+"-time-hour","time","")}<button class="btn" data-add="${p}:timetable:time">${t("add")}</button></div><div id="${p}-timetable" class="entry-list"></div></div>`;
+ if(tab==="exams")return `<div class="tool"><h3>${t("exams")}</h3><div class="inline-form">${input(p+"-exam-name","text",t("examPlaceholder"),'maxlength="160"')}${input(p+"-exam-date","date","")}<button class="btn" data-add="${p}:exams:exam">${t("addExam")}</button></div><div id="${p}-exams" class="entry-list"></div></div>`;
+ if(tab==="revision")return `<div class="tool"><h3>${t("revision")}</h3><div class="inline-form">${input(p+"-revision-name","text",t("revisionPlaceholder"),'maxlength="160"')}${input(p+"-revision-date","date","")}<button class="btn" data-add="${p}:revision:revision">${t("addRevision")}</button></div><div id="${p}-revision" class="entry-list"></div></div>`;
+ if(tab==="mock")return `<div class="tool"><h3>${t("mock")}</h3><div class="inline-form">${input("competitive-mock-name","text",t("testPlaceholder"),'maxlength="160"')}${input("competitive-mock-score","number",t("score"),'min="0" step="any"')}${input("competitive-mock-total","number",t("total"),'min="0.01" step="any"')}<button class="btn" data-add-mock>${t("saveScore")}</button></div><div id="competitive-mock" class="entry-list"></div></div>`;
+ return "";
+}
+buildDashboards();
+function openDashboard(portal){
+ if(!portals[portal])return;
+ document.querySelectorAll(".dashboard").forEach(el=>el.classList.remove("active"));
+ const section=document.getElementById(portal);section.classList.add("active");
+ renderPortal(portal);section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeDashboards(){document.querySelectorAll(".dashboard").forEach(el=>el.classList.remove("active"));}
+function showModule(portal,tab,button){
+ document.querySelectorAll(`[data-module^="${portal}-"]`).forEach(el=>el.classList.remove("active"));
+ document.querySelector(`[data-module="${portal}-${tab}"]`)?.classList.add("active");
+ document.querySelectorAll(`[data-tabs="${portal}"] .tab-btn`).forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");renderPortal(portal);
+}
+document.addEventListener("click",event=>{
+ const open=event.target.closest("[data-open]");if(open){openDashboard(open.dataset.open);return;}
+ const close=event.target.closest("[data-close]");if(close){closeDashboards();document.getElementById("portals").scrollIntoView({behavior:"smooth"});return;}
+ const tab=event.target.closest("[data-tab]");if(tab){showModule(tab.dataset.portal,tab.dataset.tab,tab);return;}
+ const add=event.target.closest("[data-add]");if(add){const [p,type,prefix]=add.dataset.add.split(":");addItem(p,type,prefix);return;}
+ if(event.target.closest("[data-add-mock]")){addMock();return;}
+ const action=event.target.closest("[data-action]");if(action){const [verb,p,type,itemId]=action.dataset.action.split("|");if(verb==="toggle")toggleItem(p,type,itemId);if(verb==="delete")deleteItem(p,type,itemId);}
+});
+function addItem(p,type,prefix){
+ const item={id:id(),done:false,createdAt:Date.now()};
+ if(type==="plans"){item.name=val(p+"-plan-name");item.time=val(p+"-plan-time");item.date=val(p+"-plan-date");}
+ if(type==="tasks"){item.name=val(p+"-task-name");item.date=val(p+"-task-date");}
+ if(type==="syllabus")item.name=val(p+"-syllabus-name");
+ if(type==="timetable"){item.day=val(p+"-time-day");item.name=val(p+"-time-subject");item.time=val(p+"-time-hour");}
+ if(type==="exams"){item.name=val(p+"-exam-name");item.date=val(p+"-exam-date");if(!validDate(item.date)){alert(t("enterExam"));return;}}
+ if(type==="revision"){item.name=val(p+"-revision-name");item.date=val(p+"-revision-date");if(item.date&&!validDate(item.date)){alert(t("enterExam"));return;}}
+ if(!item.name){alert(type==="syllabus"?t("enterTopic"):t("enterTask"));return;}
+ getList(p,type).push(item);saveData();
+ const ids=type==="plans"?[p+"-plan-name",p+"-plan-time",p+"-plan-date"]:type==="tasks"?[p+"-task-name",p+"-task-date"]:type==="syllabus"?[p+"-syllabus-name"]:type==="timetable"?[p+"-time-subject",p+"-time-hour"]:type==="exams"?[p+"-exam-name",p+"-exam-date"]:[p+"-revision-name",p+"-revision-date"];
+ ids.forEach(x=>{const el=document.getElementById(x);if(el)el.value="";});renderPortal(p);
+}
+function addMock(){
+ const name=val("competitive-mock-name"),scoreRaw=val("competitive-mock-score"),totalRaw=val("competitive-mock-total"),score=Number(scoreRaw),total=Number(totalRaw);
+ if(!name||!scoreRaw||!totalRaw){alert(t("fillMock"));return;}
+ if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert(t("invalidScore"));return;}
+ getList("competitive","mock").push({id:id(),name,score,total,date:new Date().toLocaleDateString("en-CA")});
+ saveData();["competitive-mock-name","competitive-mock-score","competitive-mock-total"].forEach(x=>document.getElementById(x).value="");renderPortal("competitive");
+}
+function actionButtons(p,type,item){
+ const safeId=encodeURIComponent(item.id);
+ const toggle=["tasks","plans","syllabus","revision"].includes(type)?`<button class="btn secondary small" data-action="toggle|${p}|${type}|${safeId}">${item.done?t("undo"):t("complete")}</button>`:"";
+ return `<div class="entry-actions">${toggle}<button class="btn danger small" data-action="delete|${p}|${type}|${safeId}">${t("delete")}</button></div>`;
+}
+function renderList(p,type){
+ const target=document.getElementById(p+"-"+type);if(!target)return;
+ let items=getList(p,type).slice();
+ if(type==="timetable")items.sort((a,b)=>(a.day||"").localeCompare(b.day||"")||(a.time||"").localeCompare(b.time||""));
+ if(type==="plans"||type==="tasks"||type==="exams"||type==="revision")items.sort((a,b)=>(a.date||"9999-99-99").localeCompare(b.date||"9999-99-99"));
+ if(!items.length){target.innerHTML=`<p class="empty">${t("nothing")}</p>`;return;}
+ target.innerHTML=items.map(item=>{
+  let detail="";
+  if(item.date)detail+=`<small>${t("date")}: ${esc(prettyDate(item.date))}</small>`;
+  if(item.time)detail+=`<small>${t("time")}: ${esc(item.time)}</small>`;
+  if(item.day)detail+=`<small>${esc(item.day)}</small>`;
+  if(type==="exams")detail+=`<small>${esc(daysLabel(dayCount(item.date)))}</small>`;
+  if(type==="mock"){const pct=(Number(item.score)/Number(item.total)*100).toFixed(1);detail=`<small>${esc(item.score)} / ${esc(item.total)} · ${pct}% · ${esc(prettyDate(item.date))}</small>`;}
+  return `<div class="entry"><div class="entry-main"><strong class="${item.done?"done":""}">${esc(item.name)}</strong>${detail}</div>${actionButtons(p,type,item)}</div>`;
+ }).join("");
+}
+function renderSyllabus(p){
+ const target=document.getElementById(p+"-syllabus");if(!target)return;
+ const items=getList(p,"syllabus"),done=items.filter(x=>x.done).length,pct=items.length?Math.round(done/items.length*100):0;
+ target.innerHTML=`<p style="font-size:13px;margin-top:15px">${done} / ${items.length} ${t("topicsCompleted")} · ${pct}%</p><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>${items.length?items.map(item=>`<div class="entry"><div class="entry-main"><strong class="${item.done?"done":""}">${esc(item.name)}</strong></div>${actionButtons(p,"syllabus",item)}</div>`).join(""):`<p class="empty">${t("noTopics")}</p>`}`;
+}
+function renderStats(p){
+ const target=document.getElementById(p+"-stats");if(!target)return;
+ const tasks=getList(p,"tasks"),syllabus=getList(p,"syllabus"),done=tasks.filter(x=>x.done).length,syllabusDone=syllabus.filter(x=>x.done).length,pct=syllabus.length?Math.round(syllabusDone/syllabus.length*100):0;
+ target.innerHTML=`<div class="stat"><strong>${tasks.length}</strong><span>${t("totalTasks")}</span></div><div class="stat"><strong>${done}</strong><span>${t("completedTasks")}</span></div><div class="stat"><strong>${pct}%</strong><span>${t("syllabusProgress")}</span></div>`;
+}
+function renderPortal(p){renderStats(p);["plans","tasks","timetable","exams","revision","mock"].forEach(type=>renderList(p,type));renderSyllabus(p);}
+function renderAllOpen(){document.querySelectorAll(".dashboard.active").forEach(el=>renderPortal(el.id));}
+function toggleItem(p,type,itemId){
+ const decoded=decodeURIComponent(itemId),item=getList(p,type).find(x=>x.id===decoded);if(!item)return;item.done=!item.done;saveData();renderPortal(p);
+}
+function deleteItem(p,type,itemId){
+ if(!confirm(t("confirmDelete")))return;
+ const decoded=decodeURIComponent(itemId);appData[p][type]=getList(p,type).filter(x=>x.id!==decoded);saveData();renderPortal(p);
 }
 
-/* ---------- SAFE LIST RENDERING ---------- */
-function renderList(portal,type,targetId){
-  const target=document.getElementById(targetId);
-  if(!target) return;
-  const items=getList(portal,type);
-  if(!items.length){
-    target.innerHTML='<p class="empty">Nothing added yet. Add your first item above.</p>';
-    return;
-  }
-  target.innerHTML=items.map(item=>{
-    let detail="";
-    if(item.date) detail+=`<small>Date: ${escapeHTML(prettyDate(item.date))}</small>`;
-    if(item.time) detail+=`<small>Time: ${escapeHTML(item.time)}</small>`;
-    if(item.day) detail+=`<small>${escapeHTML(item.day)}</small>`;
-    if(type==="exams"){
-      const days=daysUntil(item.date);
-      detail+=`<small>${days===null?"Invalid date":days<0?"Date passed":days===0?"Today":days+" days remaining"}</small>`;
-    }
-    if(type==="revision" && item.date) detail+=`<small>Revision date: ${escapeHTML(prettyDate(item.date))}</small>`;
-    if(type==="mock"){
-      const percent=((Number(item.score)/Number(item.total))*100).toFixed(1);
-      detail=`<small>${escapeHTML(item.score)} / ${escapeHTML(item.total)} marks · ${percent}% · ${escapeHTML(prettyDate(item.date))}</small>`;
-    }
-    const toggle=(type==="tasks"||type==="plans"||type==="syllabus"||type==="revision");
-    return `<div class="entry">
-      <div class="entry-main">
-        <strong class="${item.done?"done":""}">${escapeHTML(item.name)}</strong>
-        ${detail}
-      </div>
-      <div class="entry-actions">
-        ${toggle?`<button class="btn secondary small" onclick="toggleItem('${portal}','${type}','${item.id}')">${item.done?"Undo":"Done"}</button>`:""}
-        <button class="btn danger small" onclick="deleteItem('${portal}','${type}','${item.id}')">Delete</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-
-function renderSyllabus(portal){
-  const target=document.getElementById(portal+"-syllabus");
-  if(!target)return;
-  const items=getList(portal,"syllabus");
-  const completed=items.filter(x=>x.done).length;
-  const percent=items.length?Math.round(completed/items.length*100):0;
-  target.innerHTML=`
-    <p style="font-size:13px;margin-top:15px">${completed} of ${items.length} topics completed · ${percent}%</p>
-    <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-    ${items.length?items.map(item=>`
-      <div class="entry">
-        <div class="entry-main"><strong class="${item.done?"done":""}">${escapeHTML(item.name)}</strong></div>
-        <div class="entry-actions">
-          <button class="btn secondary small" onclick="toggleItem('${portal}','syllabus','${item.id}')">${item.done?"Undo":"Complete"}</button>
-          <button class="btn danger small" onclick="deleteItem('${portal}','syllabus','${item.id}')">Delete</button>
-        </div>
-      </div>`).join(""):'<p class="empty">No topics added yet.</p>'}`;
-}
-
-function renderStats(portal){
-  const target=document.getElementById(portal+"-stats");
-  if(!target)return;
-  const tasks=getList(portal,"tasks");
-  const syllabus=getList(portal,"syllabus");
-  const exams=getList(portal,"exams");
-  const completed=tasks.filter(x=>x.done).length;
-  const syllabusDone=syllabus.filter(x=>x.done).length;
-  target.innerHTML=`
-    <div class="stat"><strong>${tasks.length}</strong><span>Total tasks</span></div>
-    <div class="stat"><strong>${completed}</strong><span>Completed tasks</span></div>
-    <div class="stat"><strong>${syllabus.length?Math.round(syllabusDone/syllabus.length*100):0}%</strong><span>Syllabus progress</span></div>`;
-}
-
-function renderPortal(portal){
-  renderStats(portal);
-  renderList(portal,"plans",portal+"-plans");
-  renderList(portal,"tasks",portal+"-tasks");
-  renderSyllabus(portal);
-  renderList(portal,"timetable",portal+"-timetable");
-  renderList(portal,"exams",portal+"-exams");
-  renderList(portal,"revision",portal+"-revision");
-  renderList(portal,"mock",portal+"-mock");
-}
-
-function toggleItem(portal,type,id){
-  const item=getList(portal,type).find(x=>x.id===id);
-  if(!item)return;
-  item.done=!item.done;
-  saveData();renderPortal(portal);
-}
-function deleteItem(portal,type,id){
-  if(!confirm("Delete this item?"))return;
-  appData[portal][type]=getList(portal,type).filter(x=>x.id!==id);
-  saveData();renderPortal(portal);
-}
-
-/* ---------- NOTICE ANALYZER ---------- */
+/* Notice Analyzer */
 let lastNoticeResult="";
-const noticeFile=document.getElementById("noticeFile");
-const noticeStatus=document.getElementById("noticeStatus");
-const noticeResult=document.getElementById("noticeResult");
-
-function analyzeText(text){
-  const clean=text.replace(/\r/g,"").replace(/[ \t]+/g," ").trim();
-  if(!clean)return "No readable text was found in this file.";
-  const lines=clean.split("\n").map(x=>x.trim()).filter(Boolean);
-  const patterns=[
-    ["Date",/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i],
-    ["Deadline",/last date|deadline|due date|submit by|before \d|upto \d|till \d/i],
-    ["Exam",/examination|exam|mid[- ]?term|semester|practical|viva|admit card/i],
-    ["Fees",/fee|fees|payment|deposit|scholarship/i],
-    ["Documents",/documents|aadhaar|certificate|registration|enrollment|enrolment/i],
-    ["Meeting / Event",/meeting|orientation|seminar|conference|competition|assembly|event/i],
-    ["Action Required",/submit|bring|attach|report|attend|contact|register|apply/i]
-  ];
-  let findings=[];
-  patterns.forEach(([label,regex])=>{
-    const matches=lines.filter(line=>regex.test(line));
-    if(matches.length)findings.push(label+":\n- "+matches.slice(0,5).join("\n- "));
-  });
-  const heading=lines.slice(0,3).join("\n");
-  return "NOTICE SUMMARY\n\n"+heading+
-    "\n\nIMPORTANT INFORMATION\n\n"+
-    (findings.length?findings.join("\n\n"):"No common deadline, exam, fee or action keywords were detected.")+
-    "\n\nFULL EXTRACTED TEXT\n\n"+clean;
+const noticeFile=document.getElementById("noticeFile"),noticeStatus=document.getElementById("noticeStatus"),noticeResult=document.getElementById("noticeResult");
+function status(message,isError=false){noticeStatus.textContent=message;noticeStatus.className="hint "+(isError?"status-error":"");}
+function analyzeText(raw){
+ const clean=String(raw).replace(/\r/g,"").replace(/[ \t]+/g," ").trim();if(!clean)return t("noText");
+ const lines=clean.split("\n").map(x=>x.trim()).filter(Boolean);
+ const patterns=[["dateLabel",/\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i],["deadline",/last date|deadline|due date|submit by|before \d|upto \d|till \d|अंतिम तिथि|जमा करने की अंतिम तारीख/i],["examLabel",/examination|exam|mid[- ]?term|semester|practical|viva|admit card|परीक्षा|प्रायोगिक/i],["fees",/fee|fees|payment|deposit|scholarship|शुल्क|फीस/i],["documents",/documents|aadhaar|certificate|registration|enrollment|enrolment|दस्तावेज़/i],["event",/meeting|orientation|seminar|conference|competition|assembly|event|बैठक|कार्यक्रम/i],["action",/submit|bring|attach|report|attend|contact|register|apply|जमा करें|उपस्थित|लाएं/i]];
+ const findings=[];patterns.forEach(([key,re])=>{const matches=lines.filter(line=>re.test(line));if(matches.length)findings.push(t(key)+":\n- "+matches.slice(0,5).join("\n- "));});
+ return `${t("noticeSummary")}\n\n${lines.slice(0,3).join("\n")}\n\n${t("important")}\n\n${findings.length?findings.join("\n\n"):t("noKeywords")}\n\n${t("fullText")}\n\n${clean}`;
 }
-
 async function readNotice(file){
-  const name=file.name.toLowerCase();
-  if(name.endsWith(".txt"))return await file.text();
-  if(name.endsWith(".pdf")){
-    if(!window.pdfjsLib)throw new Error("PDF reader is not available. Please refresh the page and try again.");
-    const buffer=await file.arrayBuffer();
-    const pdf=await pdfjsLib.getDocument({data:buffer}).promise;
-    let output="";
-    for(let i=1;i<=pdf.numPages;i++){
-      const page=await pdf.getPage(i);
-      const content=await page.getTextContent();
-      output+=content.items.map(x=>x.str).join(" ")+"\n";
-    }
-    if(!output.trim())throw new Error("This PDF appears to be scanned or image-based. Text extraction could not read it.");
-    return output;
-  }
-  if(name.endsWith(".png")||name.endsWith(".jpg")||name.endsWith(".jpeg")){
-    if(!window.Tesseract)throw new Error("Image text reader is unavailable. Please refresh and try again.");
-    const result=await Tesseract.recognize(file,"eng");
-    return result.data.text;
-  }
-  throw new Error("Unsupported file. Please upload TXT, PDF, JPG or PNG.");
+ const name=file.name.toLowerCase();
+ if(name.endsWith(".txt"))return await file.text();
+ if(name.endsWith(".pdf")){
+  if(!window.pdfjsLib)throw new Error(t("pdfUnavailable"));
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let output="";
+  for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();output+=content.items.map(x=>x.str).join(" ")+"\n";}
+  if(!output.trim())throw new Error(t("scannedPdf"));return output;
+ }
+ if(/\.(png|jpe?g)$/.test(name)){
+  if(!window.Tesseract)throw new Error(t("ocrUnavailable"));
+  const result=await Tesseract.recognize(file,"eng+hin");return result.data.text;
+ }
+ throw new Error(t("unsupported"));
 }
-
 document.getElementById("analyzeBtn").addEventListener("click",async()=>{
-  const file=noticeFile.files[0];
-  if(!file){noticeStatus.textContent="Please choose a notice file first.";return;}
-  if(file.size>10*1024*1024){noticeStatus.textContent="File is too large. Maximum file size is 10 MB.";return;}
-  noticeStatus.textContent="Reading your notice...";
-  noticeResult.classList.add("hidden");
-  try{
-    const text=await readNotice(file);
-    lastNoticeResult=analyzeText(text);
-    noticeResult.textContent=lastNoticeResult;
-    noticeResult.classList.remove("hidden");
-    noticeStatus.textContent="Notice analysis complete. Please verify dates and instructions from the original notice.";
-  }catch(error){
-    noticeStatus.textContent=error.message||"Could not read this file.";
-  }
+ const file=noticeFile.files[0];if(!file){status(t("selectFile"),true);return;}
+ if(file.size>10*1024*1024){status(t("tooLarge"),true);return;}
+ const button=document.getElementById("analyzeBtn");button.disabled=true;status(t("reading"));noticeResult.classList.add("hidden");
+ try{const extracted=await readNotice(file);lastNoticeResult=analyzeText(extracted);noticeResult.textContent=lastNoticeResult;noticeResult.classList.remove("hidden");status(t("doneAnalysis"));}
+ catch(err){lastNoticeResult="";status(err.message||t("analysisFailed"),true);}
+ finally{button.disabled=false;}
 });
-document.getElementById("clearNotice").addEventListener("click",()=>{
-  noticeFile.value="";
-  lastNoticeResult="";
-  noticeResult.textContent="";
-  noticeResult.classList.add("hidden");
-  noticeStatus.textContent="";
-});
+document.getElementById("clearNotice").addEventListener("click",()=>{noticeFile.value="";lastNoticeResult="";noticeResult.textContent="";noticeResult.classList.add("hidden");status("");});
 document.getElementById("copyNotice").addEventListener("click",async()=>{
-  if(!lastNoticeResult){alert("Analyze a notice first.");return;}
-  try{
-    await navigator.clipboard.writeText(lastNoticeResult);
-    alert("Result copied.");
-  }catch(error){alert("Copy is unavailable in this browser. Select and copy the result manually.");}
+ if(!lastNoticeResult){alert(t("copyFirst"));return;}
+ try{if(!navigator.clipboard||!window.isSecureContext)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(lastNoticeResult);alert(t("copied"));}
+ catch(err){alert(t("copyFail"));}
 });
 document.getElementById("downloadNotice").addEventListener("click",()=>{
-  if(!lastNoticeResult){alert("Analyze a notice first.");return;}
-  const blob=new Blob([lastNoticeResult],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="NoticeMate-Notice-Summary.txt";
-  document.body.appendChild(a);a.click();a.remove();
-  URL.revokeObjectURL(url);
+ if(!lastNoticeResult){alert(t("copyFirst"));return;}
+ const blob=new Blob([lastNoticeResult],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="NoticeMate-Notice-Summary.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-/* ---------- LANGUAGE SWITCH ---------- */
-let currentLang="en";
-document.getElementById("langToggle").addEventListener("click",()=>{
-  currentLang=currentLang==="en"?"hi":"en";
-  document.documentElement.lang=currentLang;
-  document.querySelectorAll("[data-en][data-hi]").forEach(el=>{
-    el.textContent=el.getAttribute("data-"+currentLang);
-  });
-  document.getElementById("langToggle").textContent=currentLang==="en"?"हिंदी":"English";
-});
-
-/* ---------- INITIAL RENDER ---------- */
-["school","college","competitive"].forEach(renderPortal);
-</script>
-
-<!-- PDF text extraction and image OCR libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
-if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc=
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+/* Backup and restore user data */
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(appData,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="NoticeMate-Backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function importBackup(file){
+ if(!file)return;
+ if(file.size>2*1024*1024){alert("Backup file is too large (maximum 2 MB).");return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw new Error("Invalid backup format.");
+   const restored={};
+   for(const p of Object.keys(portals)){restored[p]={};for(const type of ["plans","tasks","syllabus","timetable","exams","revision","mock"]){const list=parsed[p]?.[type]??[];if(!Array.isArray(list))throw new Error("Invalid backup data.");restored[p][type]=list.filter(x=>x&&typeof x==="object"&&typeof x.id==="string"&&typeof x.name==="string").map(x=>({...x,done:x.done===true}));}}
+   if(!confirm("Importing a backup will replace the data currently saved in this browser. Continue?"))return;
+   appData=restored;if(saveData()){renderAllOpen();alert("Backup restored successfully.");}
+  }catch(err){alert("Could not import backup: "+err.message);}
+ };
+ reader.onerror=()=>alert("Could not read the selected backup file.");reader.readAsText(file);
+}
+const backupTools=document.createElement("div");backupTools.className="tool";backupTools.style.marginTop="16px";
+backupTools.innerHTML='<h3>Data Backup</h3><p class="hint">Your entries are saved in this browser only. Export a backup before clearing browser data or changing devices.</p><div class="hero-actions"><button class="btn secondary small" type="button" id="exportBackup">Export Backup</button><label class="btn secondary small" for="importBackup" style="display:inline-flex;align-items:center">Import Backup</label><input id="importBackup" type="file" accept=".json,application/json" class="hidden"></div>';
+document.querySelector("#about .tool").appendChild(backupTools);
+document.getElementById("exportBackup").addEventListener("click",exportBackup);
+document.getElementById("importBackup").addEventListener("change",e=>{importBackup(e.target.files[0]);e.target.value="";});
+["school","college","competitive"].forEach(renderPortal);
+if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 </script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
 </body>
 </html>
