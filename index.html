@@ -170,6 +170,13 @@ function moduleHTML(p,tab){
    <p class="hint">Create practice questions for your subject.</p>
 
    <div class="inline-form">
+    <select id="${p}-q-class">
+  <option value="">Select Class</option>
+  <option value="9">Class 9</option>
+  <option value="10">Class 10</option>
+  <option value="11">Class 11</option>
+  <option value="12">Class 12</option>
+</select>
      <select id="${p}-q-stream">
        <option value="">Select Stream</option>
        <option>PCB</option>
@@ -193,7 +200,9 @@ function moduleHTML(p,tab){
        <option>Sociology</option>
        <option>English</option>
      </select>
-
+<select id="${p}-q-chapter">
+  <option value="">Select Chapter</option>
+</select>
      <select id="${p}-q-level">
        <option value="easy">Easy</option>
        <option value="medium">Medium</option>
@@ -222,6 +231,84 @@ function moduleHTML(p,tab){
  </div>`;
  return "";
 }
+
+function generateQuestions(portal){
+ const className=val(portal+"-q-class");
+ const stream=val(portal+"-q-stream");
+ const subject=val(portal+"-q-subject");
+ const chapter=val(portal+"-q-chapter");
+ const level=val(portal+"-q-level");
+ const language=val(portal+"-q-language");
+ const target=document.getElementById(portal+"-question-results");
+
+ if(!className||!subject||!chapter){
+  alert("Please select Class, Subject and Chapter.");
+  return;
+ }
+
+ const templates={
+  en:{
+   easy:[
+    "Define the main concept of {chapter}.",
+    "Explain the basic features of {chapter}.",
+    "Write a short note on {chapter}.",
+    "What is the importance of {chapter}?",
+    "List five key points related to {chapter}."
+   ],
+   medium:[
+    "Explain the concept of {chapter} with examples.",
+    "Discuss the major characteristics of {chapter}.",
+    "Describe the causes and effects related to {chapter}.",
+    "Differentiate between the key ideas in {chapter}.",
+    "Explain the significance of {chapter} in detail."
+   ],
+   hard:[
+    "Critically analyse the major concepts of {chapter}.",
+    "Evaluate the importance of {chapter} with arguments.",
+    "Examine the challenges and limitations of {chapter}.",
+    "Compare different perspectives related to {chapter}.",
+    "How would you apply the principles of {chapter} to a real situation?"
+   ]
+  },
+  hi:{
+   easy:[
+    "{chapter} की परिभाषा दीजिए।",
+    "{chapter} की मुख्य विशेषताएँ समझाइए।",
+    "{chapter} पर संक्षिप्त टिप्पणी लिखिए।",
+    "{chapter} का क्या महत्व है?",
+    "{chapter} से जुड़े पाँच मुख्य बिंदु लिखिए।"
+   ],
+   medium:[
+    "उदाहरण सहित {chapter} की व्याख्या कीजिए।",
+    "{chapter} की प्रमुख विशेषताओं पर चर्चा कीजिए।",
+    "{chapter} से संबंधित कारणों और प्रभावों का वर्णन कीजिए।",
+    "{chapter} के प्रमुख विचारों में अंतर स्पष्ट कीजिए।",
+    "{chapter} के महत्व की विस्तार से व्याख्या कीजिए।"
+   ],
+   hard:[
+    "{chapter} की प्रमुख अवधारणाओं का आलोचनात्मक विश्लेषण कीजिए।",
+    "तर्कों सहित {chapter} के महत्व का मूल्यांकन कीजिए।",
+    "{chapter} की चुनौतियों और सीमाओं का परीक्षण कीजिए।",
+    "{chapter} से जुड़े विभिन्न दृष्टिकोणों की तुलना कीजिए।",
+    "{chapter} के सिद्धांतों को वास्तविक परिस्थितियों में कैसे लागू करेंगे?"
+   ]
+  }
+ };
+
+ const questions=templates[language]||templates.en;
+ const selected=questions[level]||questions.easy;
+
+ target.innerHTML=`
+  <h4>Generated Practice Questions</h4>
+  <p><b>Class:</b> ${esc(className)} |
+  <b>Subject:</b> ${esc(subject)}</p>
+  <p><b>Chapter:</b> ${esc(chapter)} |
+  <b>Level:</b> ${esc(level)}</p>
+  <ol>
+   ${selected.map(q=>`<li>${esc(q.replaceAll("{chapter}",chapter))}</li>`).join("")}
+  </ol>
+ `;
+}
 buildDashboards();
 function openDashboard(portal){
  if(!portals[portal])return;
@@ -242,6 +329,8 @@ document.addEventListener("click",event=>{
  const tab=event.target.closest("[data-tab]");if(tab){showModule(tab.dataset.portal,tab.dataset.tab,tab);return;}
  const add=event.target.closest("[data-add]");if(add){const [p,type,prefix]=add.dataset.add.split(":");addItem(p,type,prefix);return;}
  if(event.target.closest("[data-add-mock]")){addMock();return;}
+const generate=event.target.closest("[data-generate-questions]");
+if(generate){generateQuestions(generate.dataset.generateQuestions);return;}
  const action=event.target.closest("[data-action]");if(action){const [verb,p,type,itemId]=action.dataset.action.split("|");if(verb==="toggle")toggleItem(p,type,itemId);if(verb==="delete")deleteItem(p,type,itemId);}
 });
 function addItem(p,type,prefix){
