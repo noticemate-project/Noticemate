@@ -164,6 +164,62 @@ function moduleHTML(p,tab){
  if(tab==="exams")return `<div class="tool"><h3>${t("exams")}</h3><div class="inline-form">${input(p+"-exam-name","text",t("examPlaceholder"),'maxlength="160"')}${input(p+"-exam-date","date","")}<button class="btn" data-add="${p}:exams:exam">${t("addExam")}</button></div><div id="${p}-exams" class="entry-list"></div></div>`;
  if(tab==="revision")return `<div class="tool"><h3>${t("revision")}</h3><div class="inline-form">${input(p+"-revision-name","text",t("revisionPlaceholder"),'maxlength="160"')}${input(p+"-revision-date","date","")}<button class="btn" data-add="${p}:revision:revision">${t("addRevision")}</button></div><div id="${p}-revision" class="entry-list"></div></div>`;
  if(tab==="mock")return `<div class="tool"><h3>${t("mock")}</h3><div class="inline-form">${input("competitive-mock-name","text",t("testPlaceholder"),'maxlength="160"')}${input("competitive-mock-score","number",t("score"),'min="0" step="any"')}${input("competitive-mock-total","number",t("total"),'min="0.01" step="any"')}<button class="btn" data-add-mock>${t("saveScore")}</button></div><div id="competitive-mock" class="entry-list"></div></div>`;
+ if(tab==="question")return `
+ <div class="tool">
+   <h3>Question Generator</h3>
+   <p class="hint">Create practice questions for your subject.</p>
+
+   <div class="inline-form">
+     <select id="${p}-q-stream">
+       <option value="">Select Stream</option>
+       <option>PCB</option>
+       <option>PCM</option>
+       <option>PCMB</option>
+       <option>Commerce</option>
+       <option>Arts</option>
+     </select>
+
+     <select id="${p}-q-subject">
+       <option value="">Select Subject</option>
+       <option>Physics</option>
+       <option>Chemistry</option>
+       <option>Biology</option>
+       <option>Mathematics</option>
+       <option>Accountancy</option>
+       <option>Business Studies</option>
+       <option>Economics</option>
+       <option>History</option>
+       <option>Political Science</option>
+       <option>Sociology</option>
+       <option>English</option>
+     </select>
+
+     <select id="${p}-q-level">
+       <option value="easy">Easy</option>
+       <option value="medium">Medium</option>
+       <option value="hard">Hard</option>
+     </select>
+
+     <select id="${p}-q-language">
+       <option value="en">English</option>
+       <option value="hi">Hindi</option>
+     </select>
+
+     <button class="btn" data-generate-questions="${p}">
+       Generate Questions
+     </button>
+   </div>
+
+   <div id="${p}-question-results" class="entry-list"></div>
+ </div>
+
+ <div class="tool">
+   <h3>Test Analysis</h3>
+   <p class="hint">Track your test performance and identify weak topics.</p>
+   <div id="${p}-test-analysis">
+     <p>No test analysis available yet.</p>
+   </div>
+ </div>`;
  return "";
 }
 buildDashboards();
