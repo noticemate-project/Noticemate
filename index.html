@@ -168,63 +168,140 @@ function moduleHTML(p,tab){
  if(tab==="mock")return `<div class="tool"><h3>${t("mock")}</h3><div class="inline-form">${input("competitive-mock-name","text",t("testPlaceholder"),'maxlength="160"')}${input("competitive-mock-score","number",t("score"),'min="0" step="any"')}${input("competitive-mock-total","number",t("total"),'min="0.01" step="any"')}<button class="btn" data-add-mock>${t("saveScore")}</button></div><div id="competitive-mock" class="entry-list"></div></div>`;
  if(tab==="question")return `
  <div class="tool">
-   <h3>Question Generator</h3>
-   <p class="hint">Create practice questions for your subject.</p>
+   
+<div class="tool">
+  <h3>Question Generator</h3>
+  <p class="hint">Create practice questions for your subject.</p>
 
-   <div class="inline-form">
-    <select id="${p}-q-class">
-  <option value="">Select Class</option>
-  <option value="9">Class 9</option>
-  <option value="10">Class 10</option>
-  <option value="11">Class 11</option>
-  <option value="12">Class 12</option>
-</select>
-     <select id="${p}-q-stream">
-       <option value="">Select Stream</option>
-       <option>PCB</option>
-       <option>PCM</option>
-       <option>PCMB</option>
-       <option>Commerce</option>
-       <option>Arts</option>
-     </select>
+  <div class="inline-form">
 
-     <select id="${p}-q-subject">
-       <option value="">Select Subject</option>
-       <option>Physics</option>
-       <option>Chemistry</option>
-       <option>Biology</option>
-       <option>Mathematics</option>
-       <option>Accountancy</option>
-       <option>Business Studies</option>
-       <option>Economics</option>
-       <option>History</option>
-       <option>Political Science</option>
-       <option>Sociology</option>
-       <option>English</option>
-     </select>
-<input
-  id="${p}-q-chapter"
-  type="text"
-  placeholder="Enter Chapter Name"
-/>
-     <select id="${p}-q-level">
-       <option value="easy">Easy</option>
-       <option value="medium">Medium</option>
-       <option value="hard">Hard</option>
-     </select>
+    <!-- SCHOOL PORTAL -->
+    <div>
+      <h4>School</h4>
 
-     <select id="${p}-q-language">
-       <option value="en">English</option>
-       <option value="hi">Hindi</option>
-     </select>
+      <select id="${p}-q-class">
+        <option value="">Select Class</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+      </select>
 
-     <button class="btn" data-generate-questions="${p}">
-       Generate Questions
-     </button>
-   </div>
+      <select id="${p}-q-stream">
+        <option value="">Select Stream</option>
+        <option>Science</option>
+        <option>Commerce</option>
+        <option>Arts</option>
+      </select>
 
-   <div id="${p}-question-results" class="entry-list"></div>
- </div>
+      <select id="${p}-q-subject">
+        <option value="">Select Subject</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Biology</option>
+        <option>Mathematics</option>
+        <option>Accountancy</option>
+        <option>Business Studies</option>
+        <option>Economics</option>
+        <option>History</option>
+        <option>Political Science</option>
+        <option>Sociology</option>
+        <option>English</option>
+      </select>
+
+      <input id="${p}-q-chapter" type="text"
+        placeholder="Enter Chapter Name">
+    </div>
+
+    <!-- COLLEGE PORTAL -->
+    <div>
+      <h4>College</h4>
+
+      <select id="${p}-q-course">
+        <option value="">Select Course</option>
+        <option>BA</option>
+        <option>BSc</option>
+        <option>BCom</option>
+        <option>BBA</option>
+        <option>BCA</option>
+        <option>Other</option>
+      </select>
+
+      <select id="${p}-q-semester">
+        <option value="">Select Year / Semester</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>Semester 1</option>
+        <option>Semester 2</option>
+        <option>Semester 3</option>
+        <option>Semester 4</option>
+        <option>Semester 5</option>
+        <option>Semester 6</option>
+      </select>
+
+      <select id="${p}-q-college-subject">
+        <option value="">Select Subject</option>
+      </select>
+
+      <input id="${p}-q-unit" type="text"
+        placeholder="Enter Unit / Chapter">
+    </div>
+
+    <!-- COMPETITIVE EXAM PORTAL -->
+    <div>
+      <h4>Competitive Exams</h4>
+
+      <select id="${p}-q-exam">
+        <option value="">Select Exam</option>
+        <option>UPSC CSE</option>
+        <option>UPPSC PCS</option>
+        <option>SSC CGL</option>
+        <option>SSC CHSL</option>
+        <option>Railway Exams</option>
+        <option>Banking Exams</option>
+        <option>Other</option>
+      </select>
+
+      <select id="${p}-q-exam-subject">
+        <option value="">Select Subject</option>
+        <option>History</option>
+        <option>Geography</option>
+        <option>Polity</option>
+        <option>Economy</option>
+        <option>Science</option>
+        <option>Environment</option>
+        <option>Current Affairs</option>
+        <option>Reasoning</option>
+        <option>Quantitative Aptitude</option>
+        <option>English</option>
+      </select>
+
+      <input id="${p}-q-topic" type="text"
+        placeholder="Enter Topic">
+    </div>
+
+    <!-- COMMON SETTINGS -->
+    <select id="${p}-q-level">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <select id="${p}-q-language">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+    </select>
+
+    <button class="btn" data-generate-questions="${p}">
+      Generate Questions
+    </button>
+
+  </div>
+
+  <div id="${p}-question-results" class="entry-list"></div>
+</div>
+
 
  <div class="tool">
    <h3>Test Analysis</h3>
