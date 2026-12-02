@@ -313,6 +313,7 @@ function moduleHTML(p,tab){
  return "";
 }
 
+
 function generateQuestions(portal){
  const className=val(portal+"-q-class");
  const stream=val(portal+"-q-stream");
@@ -357,27 +358,29 @@ function generateQuestions(portal){
     "{chapter} की मुख्य विशेषताएँ समझाइए।",
     "{chapter} पर संक्षिप्त टिप्पणी लिखिए।",
     "{chapter} का क्या महत्व है?",
-    "{chapter} से जुड़े पाँच मुख्य बिंदु लिखिए।"
+    "{chapter} से जुड़े पाँच प्रमुख बिंदु लिखिए।"
    ],
    medium:[
-    "उदाहरण सहित {chapter} की व्याख्या कीजिए।",
-    "{chapter} की प्रमुख विशेषताओं पर चर्चा कीजिए।",
+    "उदाहरण सहित {chapter} की अवधारणा समझाइए।",
+    "{chapter} की प्रमुख विशेषताओं की चर्चा कीजिए।",
     "{chapter} से संबंधित कारणों और प्रभावों का वर्णन कीजिए।",
     "{chapter} के प्रमुख विचारों में अंतर स्पष्ट कीजिए।",
-    "{chapter} के महत्व की विस्तार से व्याख्या कीजिए।"
+    "{chapter} के महत्व का विस्तार से वर्णन कीजिए।"
    ],
    hard:[
     "{chapter} की प्रमुख अवधारणाओं का आलोचनात्मक विश्लेषण कीजिए।",
     "तर्कों सहित {chapter} के महत्व का मूल्यांकन कीजिए।",
     "{chapter} की चुनौतियों और सीमाओं का परीक्षण कीजिए।",
-    "{chapter} से जुड़े विभिन्न दृष्टिकोणों की तुलना कीजिए।",
-    "{chapter} के सिद्धांतों को वास्तविक परिस्थितियों में कैसे लागू करेंगे?"
+    "{chapter} से संबंधित विभिन्न दृष्टिकोणों की तुलना कीजिए।",
+    "वास्तविक परिस्थिति में {chapter} के सिद्धांतों को कैसे लागू करेंगे?"
    ]
   }
  };
 
- const questions=templates[language]||templates.en;
- const selected=questions[level]||questions.easy;
+ const lang=language==="hi"?"hi":"en";
+ const questionSet=templates[lang][level]||templates[lang].easy;
+
+ const selected=[...questionSet];
 
  target.innerHTML=`
   <h4>Generated Practice Questions</h4>
@@ -390,6 +393,7 @@ function generateQuestions(portal){
   </ol>
  `;
 }
+
 buildDashboards();
 function openDashboard(portal){
  if(!portals[portal])return;
