@@ -197,13 +197,42 @@ function moduleHTML(p,tab){
 function questionModule(p){
  let fields="";
  if(p==="school"){
-  fields=selectField(p+"-q-board","Board",[{value:"",label:"Select board"},{value:"ALL",label:"All Boards (combined subject catalogue)"},...schoolBoardOptions.map(x=>({value:x,label:x}))])+selectField(p+"-q-class",t("classLabel"),[{value:"",label:t("selectClass")},...["9","10","11","12"].map(x=>({value:x,label:t("classWord")+" "+x}))])+`<div class="field hidden" id="${p}-stream-wrap">${selectField(p+"-q-stream",t("streamLabel"),[{value:"",label:t("selectStream")},...["Science","Commerce","Arts"].map(x=>({value:x,label:t("stream_"+x)}))])}</div>`+selectField(p+"-q-subject",t("subjectLabel"),[{value:"",label:t("selectSubject")}])+selectField(p+"-q-optional", "Optional / Elective Subject (optional)",[{value:"",label:"No optional subject selected"}])+`<div class="field wide" id="${p}-syllabus-source"><p class="form-note">Select board and class to view the official syllabus source. Subject availability can vary by school and approved combinations.</p></div><div class="field"><label for="${p}-q-custom-subject">${t("customSubject")}</label>${input(p+"-q-custom-subject","text",t("customSchoolSubject"),'maxlength="100"')}</div><div class="field"><label for="${p}-q-chapter">${t("chapterLabel")}</label>${input(p+"-q-chapter","text",t("enterChapter"),'maxlength="160"')}</div>`;
+  fields=selectField(p+"-q-board","Board",[{value:"",label:"Select board"},{value:"ALL",label:"All Boards"},...schoolBoardOptions.map(x=>({value:x,label:x}))])+selectField(p+"-q-class",t("classLabel"),[{value:"",label:t("selectClass")},...["9","10","11","12"].map(x=>({value:x,label:t("classWord")+" "+x}))])+`<div class="field hidden" id="${p}-stream-wrap">${selectField(p+"-q-stream",t("streamLabel"),[{value:"",label:t("selectStream")},...["Science","Commerce","Arts"].map(x=>({value:x,label:t("stream_"+x)}))])}</div>`+selectField(p+"-q-subject",t("subjectLabel"),[{value:"",label:t("selectSubject")}])+selectField(p+"-q-optional","Optional Subject",[{value:"",label:"None"},...schoolHigherElectives.map(x=>({value:x,label:x}))])+`<div class="field"><label>Custom Subject</label>${input(p+"-q-custom-subject","text","Enter subject")}</div><div class="field"><label>${t("chapterLabel")}</label>${input(p+"-q-chapter","text",t("enterChapter"))}</div>`;
  }else if(p==="college"){
-  fields=selectField(p+"-q-course",t("courseLabel"),[{value:"",label:t("selectCourse")},...["BA","BSc","BCom","BBA","BCA","BEd","Other"].map(x=>({value:x,label:x}))])+`<div class="field" id="${p}-custom-course-wrap"><label for="${p}-q-custom-course">${t("customCourse")}</label>${input(p+"-q-custom-course","text",t("customCourse"),'maxlength="100"')}</div>`+selectField(p+"-q-semester",t("semesterLabel"),[{value:"",label:t("selectSemester")}])+selectField(p+"-q-college-subject",t("subjectLabel"),[{value:"",label:t("selectSubject")}])+`<div class="field"><label for="${p}-q-custom-subject">${t("customSubject")}</label>${input(p+"-q-custom-subject","text",t("customSubject"),'maxlength="100"')}</div><div class="field"><label for="${p}-q-unit">${t("chapterLabel")}</label>${input(p+"-q-unit","text",t("enterChapter"),'maxlength="160"')}</div>`;
+  fields=selectField(p+"-q-course",t("courseLabel"),[{value:"",label:t("selectCourse")},...["BA","BSc","BCom","BBA","BCA","BEd","Other"].map(x=>({value:x,label:x}))])+`<div class="field" id="${p}-custom-course-wrap"><label>${t("customCourse")}</label>${input(p+"-q-custom-course","text",t("customCourse"))}</div>`+selectField(p+"-q-semester",t("semesterLabel"),[{value:"",label:t("selectSemester")}])+selectField(p+"-q-college-subject",t("subjectLabel"),[{value:"",label:t("selectSubject")}])+`<div class="field"><label>${t("customSubject")}</label>${input(p+"-q-custom-subject","text",t("customSubject"))}</div><div class="field"><label>${t("chapterLabel")}</label>${input(p+"-q-unit","text",t("enterChapter"))}</div>`;
  }else{
-  fields=selectField(p+"-q-exam",t("examLabelQ"),[{value:"",label:t("selectExam")},...["UPSC CSE","UPPSC PCS","SSC CGL","SSC CHSL","SSC MTS","SSC GD","SSC CPO","Railway NTPC","Railway Group D","Railway ALP","Railway Technician","IBPS PO","IBPS Clerk","SBI PO","SBI Clerk","NDA","CDS","CAPF (AC)","CTET","UGC NET","Other"].map(x=>({value:x,label:x}))])+`<div class="field hidden" id="${p}-custom-exam-wrap"><label for="${p}-q-custom-exam">${t("customExam")}</label>${input(p+"-q-custom-exam","text",t("customExam"),'maxlength="100"')}</div>`+selectField(p+"-q-exam-subject",t("subjectLabel"),[{value:"",label:t("selectTopicSubject")}])+`<div class="field wide"><label for="${p}-q-topic">${t("chapterLabel")}</label>${input(p+"-q-topic","text",t("enterChapter"),'maxlength="160"')}</div>`;
+  fields=selectField(p+"-q-exam",t("examLabelQ"),[{value:"",label:t("selectExam")},...Object.keys(competitiveSubjectMap).map(x=>({value:x,label:x}))])+`<div class="field hidden" id="${p}-custom-exam-wrap"><label>${t("customExam")}</label>${input(p+"-q-custom-exam","text",t("customExam"))}</div>`+selectField(p+"-q-exam-subject",t("subjectLabel"),[{value:"",label:t("selectTopicSubject")}])+`<div class="field wide"><label>${t("chapterLabel")}</label>${input(p+"-q-topic","text",t("enterChapter"))}</div>`;
  }
- return `<div class="tool"><h3>${t("questionTitle")}</h3><p class="hint">${t("questionHint")}</p><p class="hint">${t("sampleNote")}</p>${p==="college"?`<p class="form-note">Course subject options are common choices, not a semester-wise university syllabus. Confirm the exact papers from your university/college scheme.</p>`:""}<div class="question-form">${fields}${selectField(p+"-q-level",t("levelLabel"),[{value:"easy",label:t("easy")},{value:"medium",label:t("medium")},{value:"hard",label:t("hard")}])}${selectField(p+"-q-format",t("selectFormat"),[{value:"written",label:t("writtenMode")},{value:"mcq",label:t("mcqMode")}])}${selectField(p+"-q-language",t("languageLabel"),[{value:"en",label:"English"},{value:"hi",label:"हिंदी"}])}<div class="field wide"><button class="btn" type="button" data-generate-questions="${p}">${t("generate")}</button></div></div><div id="${p}-question-results"></div></div><div class="tool" style="margin-top:16px"><h3>${t("analysisTitle")}</h3><p class="hint">${t("analysisHint")}</p><div class="inline-form">${input(p+"-analysis-name","text",t("testName"),'maxlength="120"')}${input(p+"-analysis-score","number",t("testScore"),'min="0" step="any"')}${input(p+"-analysis-total","number",t("testTotal"),'min="0.01" step="any"')}<button type="button" class="btn" data-save-analysis="${p}">${t("saveTest")}</button></div><div id="${p}-test-analysis"></div></div>`;
+ return `<div class="tool">
+ <h3>${t("questionTitle")}</h3>
+ <p class="hint">Generate practice questions from your subject and study material.</p>
+ <div class="question-form">
+ ${fields}
+ ${selectField(p+"-q-count","Number of Questions",[10,20,30,40,50].map(x=>({value:String(x),label:String(x)})))}
+ ${selectField(p+"-q-level",t("levelLabel"),[{value:"easy",label:t("easy")},{value:"medium",label:t("medium")},{value:"hard",label:t("hard")}])}
+ ${selectField(p+"-q-format","Question Type",[{value:"normal",label:"Normal Questions"},{value:"mcq",label:"MCQ (4 Options)"}])}
+ ${selectField(p+"-q-language",t("languageLabel"),[{value:"en",label:"English"},{value:"hi",label:"हिंदी"}])}
+ <div class="field wide">
+ <label for="${p}-q-notes">Notes / Study Material (optional)</label>
+ <textarea id="${p}-q-notes" maxlength="20000" placeholder="Paste your notes, chapter content or study material here..."></textarea>
+ </div>
+ <div class="field wide">
+ <button class="btn" type="button" data-generate-questions="${p}">Generate Questions</button>
+ </div>
+ </div>
+ <div id="${p}-question-results"></div>
+ </div>
+ <div class="tool" style="margin-top:16px">
+ <h3>${t("analysisTitle")}</h3>
+ <p class="hint">${t("analysisHint")}</p>
+ <div class="inline-form">
+ ${input(p+"-analysis-name","text",t("testName"))}
+ ${input(p+"-analysis-score","number",t("testScore"))}
+ ${input(p+"-analysis-total","number",t("testTotal"))}
+ <button type="button" class="btn" data-save-analysis="${p}">${t("saveTest")}</button>
+ </div>
+ <div id="${p}-test-analysis"></div>
+ </div>`;
 }
 
 // School-only curriculum catalogue. Core and elective choices are separated so a student can select both.
@@ -307,20 +336,183 @@ function mcqStems(lang,level){const L=labels[lang]||labels.en,suffix=level==="ea
 
 function generateQuestions(p){
  let subject="",topic="",context="";
- if(p==="school"){const board=val(p+"-q-board"),cls=val(p+"-q-class"),stream=val(p+"-q-stream"),custom=val(p+"-q-custom-subject"),optional=val(p+"-q-optional");subject=custom||val(p+"-q-subject")||optional;topic=val(p+"-q-chapter");context=`${board||"Board not selected"} · ${t("classWord")} ${cls} · ${stream||"General"} · ${subject}${optional&&subject!==optional?" · Optional: "+optional:""}`;if(!board||!cls||(["11","12"].includes(cls)&&board!=="NIOS"&&!stream)||!subject||!topic){notify(t("invalidSelection"));return;}}
- else if(p==="college"){const course=val(p+"-q-course"),customCourse=val(p+"-q-custom-course"),semester=val(p+"-q-semester");subject=val(p+"-q-custom-subject")||val(p+"-q-college-subject");topic=val(p+"-q-unit");context=`${course==="Other"?customCourse:course} · ${t("semesterWord")} ${semester.replace("Semester ","")} · ${subject}`;if(!course||(course==="Other"&&!customCourse)||!semester||!subject||!topic){notify(t("invalidSelection"));return;}}
- else{const examSel=val(p+"-q-exam"),exam=examSel==="Other"?val(p+"-q-custom-exam"):examSel;subject=val(p+"-q-exam-subject");topic=val(p+"-q-topic");context=`${exam} · ${subject}`;if(!examSel||!exam||!subject||!topic){notify(t("invalidSelection"),true);return;}}
- const level=val(p+"-q-level")||"easy",lang=val(p+"-q-language")||"en",format=val(p+"-q-format")||"written";
- const bank={
- en:{easy:["Define {topic}.","State the main features of {topic}.","Why is {topic} important?","Write a short note on {topic}.","List five key facts or points about {topic}."],medium:["Explain {topic} with suitable examples.","Discuss the major features and significance of {topic}.","What are the causes, effects or implications of {topic}?","Differentiate between the important concepts related to {topic}.","Explain the challenges or issues associated with {topic}."],hard:["Critically examine the key dimensions of {topic}.","Evaluate the significance of {topic} with reasoned arguments.","Analyse the limitations and challenges associated with {topic}.","Compare alternative perspectives on {topic}.","Apply the concepts of {topic} to a relevant real-world situation."]},
- hi:{easy:["{topic} की परिभाषा दीजिए।","{topic} की मुख्य विशेषताएँ बताइए।","{topic} का क्या महत्व है?","{topic} पर संक्षिप्त टिप्पणी लिखिए।","{topic} से जुड़े पाँच प्रमुख तथ्य या बिंदु लिखिए।"],medium:["उदाहरण सहित {topic} समझाइए।","{topic} की प्रमुख विशेषताओं और महत्व की चर्चा कीजिए।","{topic} के कारणों, प्रभावों या निहितार्थों को समझाइए।","{topic} से जुड़ी प्रमुख अवधारणाओं में अंतर स्पष्ट कीजिए।","{topic} से संबंधित चुनौतियों या समस्याओं की व्याख्या कीजिए।"],hard:["{topic} के प्रमुख आयामों का आलोचनात्मक परीक्षण कीजिए।","तर्कपूर्ण उदाहरणों सहित {topic} के महत्व का मूल्यांकन कीजिए।","{topic} की सीमाओं और चुनौतियों का विश्लेषण कीजिए।","{topic} से जुड़े विभिन्न दृष्टिकोणों की तुलना कीजिए।","वास्तविक जीवन की किसी परिस्थिति में {topic} की अवधारणाओं को लागू कीजिए।"]}};
- const family=questionFamily(subject);
-  const subjectBank={
-   en:{math:["State the key formula or rule used in {topic}.","Solve a representative problem based on {topic}.","Explain the steps and reasoning involved in {topic}."],history:["Place {topic} in its historical context.","Explain the causes and consequences of {topic}.","Assess the contribution of important people or events related to {topic}."],polity:["Explain the constitutional or legal principles related to {topic}.","Discuss how {topic} affects institutions, rights or governance.","Evaluate the challenges in implementing {topic}."],science:["Explain the scientific principle behind {topic}.","Describe an application or process related to {topic}.","Discuss the evidence, effects or limitations associated with {topic}."],economy:["Explain the economic or management concepts in {topic}.","Analyse the factors influencing {topic}.","Discuss the impact of {topic} on people, markets or institutions."],reasoning:["Identify the rule or pattern involved in {topic}.","Solve a new example based on the logic of {topic}.","Explain the shortest valid method for {topic}."],language:["Explain the key terms or ideas in {topic}.","Analyse the structure, style or meaning of {topic}.","Give an example that demonstrates the use of {topic}."]},
-   hi:{math:["{topic} में प्रयुक्त मुख्य सूत्र या नियम लिखिए।","{topic} पर आधारित एक उदाहरण हल कीजिए।","{topic} को हल करने की प्रक्रिया और तर्क समझाइए।"],history:["{topic} की ऐतिहासिक पृष्ठभूमि बताइए।","{topic} के कारणों और परिणामों की व्याख्या कीजिए।","{topic} से जुड़े प्रमुख व्यक्तियों या घटनाओं के योगदान का आकलन कीजिए।"],polity:["{topic} से जुड़े संवैधानिक या कानूनी सिद्धांत समझाइए।","शासन, संस्थाओं या अधिकारों पर {topic} के प्रभाव की चर्चा कीजिए।","{topic} को लागू करने में आने वाली चुनौतियों का मूल्यांकन कीजिए।"],science:["{topic} के पीछे का वैज्ञानिक सिद्धांत समझाइए।","{topic} से जुड़ी प्रक्रिया या उपयोग का वर्णन कीजिए।","{topic} से जुड़े प्रमाण, प्रभाव या सीमाओं की चर्चा कीजिए।"],economy:["{topic} में शामिल आर्थिक या प्रबंधन अवधारणाएँ समझाइए।","{topic} को प्रभावित करने वाले कारकों का विश्लेषण कीजिए।","लोगों, बाजार या संस्थाओं पर {topic} के प्रभाव की चर्चा कीजिए।"],reasoning:["{topic} में प्रयुक्त नियम या पैटर्न पहचानिए।","{topic} के तर्क पर आधारित नया उदाहरण हल कीजिए।","{topic} हल करने की सबसे सरल सही विधि समझाइए।"],language:["{topic} के प्रमुख शब्दों या विचारों को समझाइए।","{topic} की संरचना, शैली या अर्थ का विश्लेषण कीजिए।","{topic} के प्रयोग को दर्शाने वाला उदाहरण दीजिए।"]}};
-  const specialized=subjectBank[lang][family]||subjectBank[lang].general||[];const base=bank[lang][level];const questions=(format==="mcq"?mcqStems(lang,level):(family==="general"?base:[...specialized.slice(0,2),...base].slice(0,5))).map(q=>q.replaceAll("{topic}",()=>topic)),target=document.getElementById(p+"-question-results");
- target.innerHTML=`<div class="question-result"><h4>${t("generated")}</h4><p class="result-meta">${esc(context)} · ${esc(t(level))} · ${lang==="hi"?"हिंदी":"English"}</p><ol>${questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol><p class="form-note">${esc(t("questionHint"))}</p>${format==="mcq"?`<p class="form-note">${esc(t("mcqNote"))}</p>`:""}</div>`;
+ const notes=val(p+"-q-notes");
+ const count=Number(val(p+"-q-count")||10);
+ const level=val(p+"-q-level")||"easy";
+ const lang=val(p+"-q-language")||"en";
+ const format=val(p+"-q-format")||"normal";
+
+ if(p==="school"){
+  const board=val(p+"-q-board"),cls=val(p+"-q-class"),stream=val(p+"-q-stream");
+  const optional=val(p+"-q-optional");
+  subject=val(p+"-q-custom-subject")||val(p+"-q-subject")||optional;
+  topic=val(p+"-q-chapter");
+  context=`${board} · Class ${cls} · ${stream} · ${subject}`;
+  if(!board||!cls||!subject||!topic||
+    (["11","12"].includes(cls)&&board!=="NIOS"&&!stream)){
+   notify(t("invalidSelection"),true);return;
+  }
+ }else if(p==="college"){
+  const course=val(p+"-q-course");
+  const semester=val(p+"-q-semester");
+  subject=val(p+"-q-custom-subject")||val(p+"-q-college-subject");
+  topic=val(p+"-q-unit");
+  context=`${course==="Other"?val(p+"-q-custom-course"):course} · ${semester} · ${subject}`;
+  if(!course||(course==="Other"&&!val(p+"-q-custom-course"))||!semester||!subject||!topic){
+   notify(t("invalidSelection"),true);return;
+  }
+ }else{
+  const exam=val(p+"-q-exam");
+  subject=val(p+"-q-exam-subject");
+  topic=val(p+"-q-topic");
+  context=`${exam} · ${subject}`;
+  if(!exam||!subject||!topic){
+   notify(t("invalidSelection"),true);return;
+  }
+ }
+
+ if(![10,20,30,40,50].includes(count)){
+  notify("Select a valid question count.",true);return;
+ }
+
+ const target=document.getElementById(p+"-question-results");
+ const sentences=notes.split(/[.!?।\n]+/)
+  .map(x=>x.trim()).filter(x=>x.length>=15);
+
+ let questions=[];
+ let answerKey=[];
+
+ if(format==="mcq"){
+  if(!notes||sentences.length===0){
+   notify(lang==="hi"?"MCQ बनाने के लिए Study Material डालें।":"Paste study material to generate source-based MCQs.",true);
+   return;
+  }
+
+  const words=[...new Set((notes.match(/[\p{L}\p{N}]{4,}/gu)||[]))];
+
+  if(words.length<4){
+   notify("Study material needs at least four distinct usable words.",true);
+   return;
+  }
+
+  for(let i=0;i<count;i++){
+   const sentence=sentences[i%sentences.length];
+   const sentenceWords=sentence.match(/[\p{L}\p{N}]{4,}/gu)||[];
+
+   if(!sentenceWords.length)continue;
+
+   const answer=sentenceWords[i%sentenceWords.length];
+   const stem=sentence.replace(answer,"_____");
+   const distractors=words.filter(x=>x.toLowerCase()!==answer.toLowerCase());
+
+   if(distractors.length<3)continue;
+
+   const options=[answer];
+   let seed=i;
+
+   while(options.length<4){
+    const candidate=distractors[seed%distractors.length];
+    if(!options.some(x=>x.toLowerCase()===candidate.toLowerCase())){
+     options.push(candidate);
+    }
+    seed++;
+   }
+
+   const correctPosition=i%4;
+   const rotated=options.slice(correctPosition).concat(options.slice(0,correctPosition));
+   const letter="ABCD"[correctPosition];
+
+   questions.push({
+    text:lang==="hi"
+      ?"अपने नोट्स के अनुसार रिक्त स्थान भरें: "+stem
+      :"Complete the statement according to your notes: "+stem,
+    options:rotated
+   });
+
+   answerKey.push(`${questions.length}. ${letter} — ${answer}`);
+  }
+
+ }else{
+  const bank=lang==="hi"?{
+   easy:["परिभाषा दीजिए","मुख्य विशेषताएँ बताइए","महत्व समझाइए","उदाहरण दीजिए","प्रमुख तथ्य लिखिए","उद्देश्य बताइए","मुख्य बिंदु समझाइए","प्रकार बताइए","प्रयोग समझाइए","संबंध स्पष्ट कीजिए"],
+   medium:["विश्लेषण कीजिए","उदाहरण सहित समझाइए","कारण और प्रभाव बताइए","तुलना कीजिए","चुनौतियों की चर्चा कीजिए","महत्व का मूल्यांकन कीजिए","प्रमुख सिद्धांत समझाइए","प्रक्रिया स्पष्ट कीजिए","तर्क सहित व्याख्या कीजिए","व्यावहारिक उपयोग बताइए"],
+   hard:["आलोचनात्मक परीक्षण कीजिए","विभिन्न दृष्टिकोणों का मूल्यांकन कीजिए","सीमाओं का विश्लेषण कीजिए","तर्कपूर्ण तुलना कीजिए","व्यावहारिक परिस्थितियों में लागू कीजिए","प्रभावों का आकलन कीजिए","चुनौतियों का परीक्षण कीजिए","सिद्धांतों का विश्लेषण कीजिए","विकल्पों का मूल्यांकन कीजिए","निष्कर्ष सहित चर्चा कीजिए"]
+  }:{
+   easy:["Define","List the main features of","Explain the importance of","Give examples of","State the key facts about","Describe the purpose of","Explain the main points of","Identify the types of","Describe the uses of","Explain the relationship between"],
+   medium:["Analyse","Explain with examples","Discuss the causes and effects of","Compare","Discuss the challenges of","Evaluate the importance of","Explain the main principles of","Describe the process of","Justify with reasons","Explain the practical applications of"],
+   hard:["Critically examine","Evaluate different perspectives on","Analyse the limitations of","Compare competing arguments about","Apply to a real-world situation","Assess the wider impact of","Examine the challenges of","Analyse the underlying principles of","Evaluate alternative approaches to","Discuss with a reasoned conclusion"]
+  };
+
+  const prompts=bank[level]||bank.easy;
+  const angles=lang==="hi"
+   ?["उदाहरण सहित","अपने शब्दों में","प्रमुख बिंदुओं के आधार पर","उचित तर्क सहित","पाठ्य सामग्री के संदर्भ में"]
+   :["with examples","in your own words","using key points","with supporting reasons","in the context of the study material"];
+
+  if(sentences.length){
+   for(const sentence of sentences){
+    for(let j=0;j<5;j++){
+     questions.push(`${prompts[j%prompts.length]} ${topic}: ${sentence} (${angles[j]})`);
+    }
+   }
+  }else{
+   for(let i=0;i<50;i++){
+    const action=prompts[i%10];
+    const angle=angles[Math.floor(i/10)];
+    questions.push(`${action} ${topic} (${angle}).`);
+   }
+  }
+
+  questions=[...new Set(questions)].slice(0,count);
+ }
+
+ if(!questions.length){
+  notify("Not enough usable study material.",true);return;
+ }
+
+ const mcqHTML=format==="mcq"
+  ?questions.map((q,i)=>`<li><strong>${esc(q.text)}</strong><ol type="A">${q.options.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></li>`).join("")
+  :questions.map(q=>`<li>${esc(q)}</li>`).join("");
+
+ const keyHTML=format==="mcq"
+  ?`<h4 style="margin-top:18px">Answer Key / उत्तर कुंजी</h4><ol>${answerKey.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`
+  :"";
+
+ target.innerHTML=`
+ <div class="question-result">
+ <h4>${lang==="hi"?"तैयार किए गए प्रश्न":"Generated Questions"}</h4>
+ <p class="result-meta">${esc(context)} · ${esc(topic)} · ${esc(t(level))} · ${questions.length} Questions</p>
+ <ol>${mcqHTML}</ol>
+ ${keyHTML}
+ <p class="form-note">${notes
+  ?"Questions generated using your supplied study material."
+  :"Template-based practice questions. No source material was supplied."}</p>
+ <div class="hero-actions">
+ <button class="btn secondary small" type="button" onclick="copyGenerated('${p}')">Copy Questions</button>
+ <button class="btn secondary small" type="button" onclick="downloadGenerated('${p}')">Download TXT</button>
+ </div>
+ </div>`;
+
+ window.generatedQuestionText=target.innerText;
 }
+
+function copyGenerated(p){
+ const el=document.getElementById(p+"-question-results");
+ if(!el)return;
+ const text=el.innerText;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>notify("Questions copied."))
+   .catch(()=>notify("Select and copy the questions manually.",true));
+ }else{
+  notify("Select and copy the questions manually.");
+ }
+}
+
+function downloadGenerated(p){
+ const el=document.getElementById(p+"-question-results");
+ if(!el)return;
+ const blob=new Blob([el.innerText],{type:"text/plain;charset=utf-8"});
+ downloadBlob(blob,"NoticeMate-Questions.txt");
+          }
 const CUSTOM_KEYS={collegeAttendance:"noticemate_college_attendance",collegeMarks:"noticemate_college_marks",currentAffairs:"noticemate_comp_current_affairs",targets:"noticemate_comp_targets"};
 function customRead(type){try{const x=JSON.parse(localStorage.getItem(CUSTOM_KEYS[type])||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}}
 function customWrite(type,items){try{localStorage.setItem(CUSTOM_KEYS[type],JSON.stringify(items));return true;}catch(e){notify("Could not save this entry. Check browser storage.",true);return false;}}
