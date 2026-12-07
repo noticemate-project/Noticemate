@@ -480,19 +480,277 @@ function generateQuestions(p){
  target.innerHTML=`
  <div class="question-result">
  <h4>${lang==="hi"?"तैयार किए गए प्रश्न":"Generated Questions"}</h4>
- <p class="result-meta">${esc(context)} · ${esc(topic)} · ${esc(t(level))} · ${questions.length} Questions</p>
- <ol>${mcqHTML}</ol>
- ${keyHTML}
- <p class="form-note">${notes
-  ?"Questions generated using your supplied study material."
-  :"Template-based practice questions. No source material was supplied."}</p>
- <div class="hero-actions">
- <button class="btn secondary small" type="button" onclick="copyGenerated('${p}')">Copy Questions</button>
- <button class="btn secondary small" type="button" onclick="downloadGenerated('${p}')">Download TXT</button>
- </div>
- </div>`;
+const VERIFIED_MCQ_BANK = [
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 14",
+  en:{
+   q:"Which Article guarantees equality before the law and equal protection of the laws?",
+   o:["Article 14","Article 19","Article 21","Article 32"],
+   a:0
+  },
+  hi:{
+   q:"कानून के समक्ष समानता और कानूनों के समान संरक्षण की गारंटी किस अनुच्छेद में है?",
+   o:["अनुच्छेद 14","अनुच्छेद 19","अनुच्छेद 21","अनुच्छेद 32"],
+   a:0
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 15",
+  en:{
+   q:"Article 15 prohibits discrimination on which grounds?",
+   o:["Religion, race, caste, sex and place of birth","Income and occupation only","Education and language only","Residence and property only"],
+   a:0
+  },
+  hi:{
+   q:"अनुच्छेद 15 किन आधारों पर भेदभाव को प्रतिबंधित करता है?",
+   o:["धर्म, मूलवंश, जाति, लिंग और जन्मस्थान","केवल आय और व्यवसाय","केवल शिक्षा और भाषा","केवल निवास और संपत्ति"],
+   a:0
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 17",
+  en:{
+   q:"Which Article abolishes untouchability?",
+   o:["Article 15","Article 17","Article 18","Article 21"],
+   a:1
+  },
+  hi:{
+   q:"अस्पृश्यता का उन्मूलन किस अनुच्छेद द्वारा किया गया है?",
+   o:["अनुच्छेद 15","अनुच्छेद 17","अनुच्छेद 18","अनुच्छेद 21"],
+   a:1
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 18",
+  en:{
+   q:"Which Article deals with the abolition of titles?",
+   o:["Article 14","Article 16","Article 18","Article 20"],
+   a:2
+  },
+  hi:{
+   q:"उपाधियों के उन्मूलन से संबंधित अनुच्छेद कौन-सा है?",
+   o:["अनुच्छेद 14","अनुच्छेद 16","अनुच्छेद 18","अनुच्छेद 20"],
+   a:2
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 21",
+  en:{
+   q:"Which Article protects life and personal liberty?",
+   o:["Article 19","Article 20","Article 21","Article 22"],
+   a:2
+  },
+  hi:{
+   q:"जीवन और व्यक्तिगत स्वतंत्रता का संरक्षण किस अनुच्छेद में है?",
+   o:["अनुच्छेद 19","अनुच्छेद 20","अनुच्छेद 21","अनुच्छेद 22"],
+   a:2
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 21A",
+  en:{
+   q:"Article 21A provides for free and compulsory education for children in which age group?",
+   o:["3 to 6 years","6 to 14 years","14 to 18 years","5 to 15 years"],
+   a:1
+  },
+  hi:{
+   q:"अनुच्छेद 21A किस आयु वर्ग के बच्चों के लिए निःशुल्क और अनिवार्य शिक्षा का प्रावधान करता है?",
+   o:["3 से 6 वर्ष","6 से 14 वर्ष","14 से 18 वर्ष","5 से 15 वर्ष"],
+   a:1
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 23",
+  en:{
+   q:"Which Article prohibits trafficking in human beings and forced labour?",
+   o:["Article 21","Article 22","Article 23","Article 24"],
+   a:2
+  },
+  hi:{
+   q:"मानव तस्करी और बेगार सहित जबरन श्रम का निषेध किस अनुच्छेद में है?",
+   o:["अनुच्छेद 21","अनुच्छेद 22","अनुच्छेद 23","अनुच्छेद 24"],
+   a:2
+  }
+ },
+ {
+  topic:["fundamental rights","मौलिक अधिकार"],
+  article:"Article 32",
+  en:{
+   q:"Which Article guarantees the right to move the Supreme Court for enforcement of Fundamental Rights?",
+   o:["Article 14","Article 19","Article 21","Article 32"],
+   a:3
+  },
+  hi:{
+   q:"मौलिक अधिकारों के प्रवर्तन के लिए सर्वोच्च न्यायालय जाने का अधिकार किस अनुच्छेद में है?",
+   o:["अनुच्छेद 14","अनुच्छेद 19","अनुच्छेद 21","अनुच्छेद 32"],
+   a:3
+  }
+ }
+];
 
- window.generatedQuestionText=target.innerText;
+function generateQuestions(p){
+ let subject="",topic="",context="";
+ const notes=val(p+"-q-notes");
+ const count=Number(val(p+"-q-count")||10);
+ const level=val(p+"-q-level")||"easy";
+ const lang=val(p+"-q-language")||"en";
+ const format=val(p+"-q-format")||"normal";
+
+ if(p==="school"){
+  const board=val(p+"-q-board");
+  const cls=val(p+"-q-class");
+  const stream=val(p+"-q-stream");
+  const optional=val(p+"-q-optional");
+  subject=val(p+"-q-custom-subject")||val(p+"-q-subject")||optional;
+  topic=val(p+"-q-chapter");
+  context=`${board} · Class ${cls} · ${stream} · ${subject}`;
+  if(!board||!cls||!subject||!topic||
+    (["11","12"].includes(cls)&&board!=="NIOS"&&!stream)){
+   notify(t("invalidSelection"),true);
+   return;
+  }
+ }else if(p==="college"){
+  const course=val(p+"-q-course");
+  const semester=val(p+"-q-semester");
+  subject=val(p+"-q-custom-subject")||val(p+"-q-college-subject");
+  topic=val(p+"-q-unit");
+  context=`${course==="Other"?val(p+"-q-custom-course"):course} · ${semester} · ${subject}`;
+  if(!course||(course==="Other"&&!val(p+"-q-custom-course"))||!semester||!subject||!topic){
+   notify(t("invalidSelection"),true);
+   return;
+  }
+ }else{
+  const exam=val(p+"-q-exam");
+  subject=val(p+"-q-exam-subject");
+  topic=val(p+"-q-topic");
+  context=`${exam} · ${subject}`;
+  if(!exam||!subject||!topic){
+   notify(t("invalidSelection"),true);
+   return;
+  }
+ }
+
+ if(![10,20,30,40,50].includes(count)){
+  notify("Select a valid question count.",true);
+  return;
+ }
+
+ const target=document.getElementById(p+"-question-results");
+ if(!target)return;
+
+ let questions=[];
+ let answerKey=[];
+
+ if(format==="mcq"){
+  const normalizedTopic=topic.trim().toLowerCase();
+
+  const matched=VERIFIED_MCQ_BANK.filter(item=>
+   item.topic.includes(normalizedTopic) ||
+   normalizedTopic==="fundamental rights" ||
+   normalizedTopic==="मौलिक अधिकार"
+  );
+
+  if(!matched.length){
+   target.innerHTML=`<div class="question-result">
+    <p>${esc("Verified questions are not available for this topic yet.")}</p>
+   </div>`;
+   return;
+  }
+
+  const selected=matched.slice(0,count);
+  const letters=["A","B","C","D"];
+
+  selected.forEach((item,index)=>{
+   const data=lang==="hi"?item.hi:item.en;
+   questions.push({
+    text:data.q,
+    options:data.o,
+    article:item.article
+   });
+   answerKey.push({
+    number:index+1,
+    letter:letters[data.a],
+    answer:data.o[data.a]
+   });
+  });
+
+ }else{
+  const sentences=notes.split(/[.!?।\n]+/)
+   .map(x=>x.trim()).filter(x=>x.length>=15);
+
+  const bank=lang==="hi"?{
+   easy:["परिभाषा दीजिए","मुख्य विशेषताएँ बताइए","महत्व समझाइए","उदाहरण दीजिए","प्रमुख तथ्य लिखिए"],
+   medium:["विश्लेषण कीजिए","उदाहरण सहित समझाइए","कारण और प्रभाव बताइए","तुलना कीजिए","चुनौतियों की चर्चा कीजिए"],
+   hard:["आलोचनात्मक परीक्षण कीजिए","विभिन्न दृष्टिकोणों का मूल्यांकन कीजिए","सीमाओं का विश्लेषण कीजिए","तर्कपूर्ण तुलना कीजिए","प्रभावों का आकलन कीजिए"]
+  }:{
+   easy:["Define","List the main features of","Explain the importance of","Give examples of","State the key facts about"],
+   medium:["Analyse","Explain with examples","Discuss the causes and effects of","Compare","Discuss the challenges of"],
+   hard:["Critically examine","Evaluate different perspectives on","Analyse the limitations of","Compare competing arguments about","Assess the wider impact of"]
+  };
+
+  const prompts=bank[level]||bank.easy;
+  const angles=lang==="hi"
+   ?["उदाहरण सहित","अपने शब्दों में","प्रमुख बिंदुओं के आधार पर","उचित तर्क सहित","पाठ्य सामग्री के संदर्भ में"]
+   :["with examples","in your own words","using key points","with supporting reasons","in the context of the study material"];
+
+  if(sentences.length){
+   for(const sentence of sentences){
+    for(let j=0;j<5;j++){
+     questions.push(`${prompts[j%prompts.length]} ${topic}: ${sentence} (${angles[j]})`);
+    }
+   }
+  }else{
+   for(let i=0;i<50;i++){
+    questions.push(`${prompts[i%5]} ${topic} (${angles[Math.floor(i/10)]}).`);
+   }
+  }
+
+  questions=[...new Set(questions)].slice(0,count);
+ }
+
+ if(!questions.length){
+  notify("No questions available.",true);
+  return;
+ }
+
+ const mcqHTML=format==="mcq"
+  ?questions.map((q,i)=>`<li>
+    <strong>${esc(q.text)}</strong>
+    <ol type="A">${q.options.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <small class="form-note">${esc(q.article)}</small>
+   </li>`).join("")
+  :questions.map(q=>`<li>${esc(q)}</li>`).join("");
+
+ const keyHTML=format==="mcq"
+  ?`<h4 style="margin-top:18px">Answer Key / उत्तर कुंजी</h4>
+    <ol>${answerKey.map(x=>`<li>${x.number}. ${x.letter} — ${esc(x.answer)}</li>`).join("")}</ol>`
+  :"";
+
+ target.innerHTML=`
+  <div class="question-result">
+   <h4>${lang==="hi"?"तैयार किए गए प्रश्न":"Generated Questions"}</h4>
+   <p class="result-meta">${esc(context)} · ${esc(topic)} · ${questions.length} Questions</p>
+   <ol>${mcqHTML}</ol>
+   ${keyHTML}
+   <p class="form-note">${
+    format==="mcq"
+     ?"MCQs are selected only from the built-in verified question bank. Notes are not used to invent answers."
+     :notes
+      ?"Practice questions generated using your supplied study material."
+      :"Template-based practice questions. No source material was supplied."
+   }</p>
+   <div class="hero-actions">
+    <button class="btn secondary small" type="button" onclick="copyGenerated('${p}')">Copy Questions</button>
+    <button class="btn secondary small" type="button" onclick="downloadGenerated('${p}')">Download TXT</button>
+   </div>
+  </div>`;
 }
 
 function copyGenerated(p){
@@ -512,7 +770,7 @@ function downloadGenerated(p){
  if(!el)return;
  const blob=new Blob([el.innerText],{type:"text/plain;charset=utf-8"});
  downloadBlob(blob,"NoticeMate-Questions.txt");
-          }
+       }
 const CUSTOM_KEYS={collegeAttendance:"noticemate_college_attendance",collegeMarks:"noticemate_college_marks",currentAffairs:"noticemate_comp_current_affairs",targets:"noticemate_comp_targets"};
 function customRead(type){try{const x=JSON.parse(localStorage.getItem(CUSTOM_KEYS[type])||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}}
 function customWrite(type,items){try{localStorage.setItem(CUSTOM_KEYS[type],JSON.stringify(items));return true;}catch(e){notify("Could not save this entry. Check browser storage.",true);return false;}}
