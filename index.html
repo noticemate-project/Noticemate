@@ -422,64 +422,6 @@ function generateQuestions(p){
    const rotated=options.slice(correctPosition).concat(options.slice(0,correctPosition));
    const letter="ABCD"[correctPosition];
 
-   questions.push({
-    text:lang==="hi"
-      ?"अपने नोट्स के अनुसार रिक्त स्थान भरें: "+stem
-      :"Complete the statement according to your notes: "+stem,
-    options:rotated
-   });
-
-   answerKey.push(`${questions.length}. ${letter} — ${answer}`);
-  }
-
- }else{
-  const bank=lang==="hi"?{
-   easy:["परिभाषा दीजिए","मुख्य विशेषताएँ बताइए","महत्व समझाइए","उदाहरण दीजिए","प्रमुख तथ्य लिखिए","उद्देश्य बताइए","मुख्य बिंदु समझाइए","प्रकार बताइए","प्रयोग समझाइए","संबंध स्पष्ट कीजिए"],
-   medium:["विश्लेषण कीजिए","उदाहरण सहित समझाइए","कारण और प्रभाव बताइए","तुलना कीजिए","चुनौतियों की चर्चा कीजिए","महत्व का मूल्यांकन कीजिए","प्रमुख सिद्धांत समझाइए","प्रक्रिया स्पष्ट कीजिए","तर्क सहित व्याख्या कीजिए","व्यावहारिक उपयोग बताइए"],
-   hard:["आलोचनात्मक परीक्षण कीजिए","विभिन्न दृष्टिकोणों का मूल्यांकन कीजिए","सीमाओं का विश्लेषण कीजिए","तर्कपूर्ण तुलना कीजिए","व्यावहारिक परिस्थितियों में लागू कीजिए","प्रभावों का आकलन कीजिए","चुनौतियों का परीक्षण कीजिए","सिद्धांतों का विश्लेषण कीजिए","विकल्पों का मूल्यांकन कीजिए","निष्कर्ष सहित चर्चा कीजिए"]
-  }:{
-   easy:["Define","List the main features of","Explain the importance of","Give examples of","State the key facts about","Describe the purpose of","Explain the main points of","Identify the types of","Describe the uses of","Explain the relationship between"],
-   medium:["Analyse","Explain with examples","Discuss the causes and effects of","Compare","Discuss the challenges of","Evaluate the importance of","Explain the main principles of","Describe the process of","Justify with reasons","Explain the practical applications of"],
-   hard:["Critically examine","Evaluate different perspectives on","Analyse the limitations of","Compare competing arguments about","Apply to a real-world situation","Assess the wider impact of","Examine the challenges of","Analyse the underlying principles of","Evaluate alternative approaches to","Discuss with a reasoned conclusion"]
-  };
-
-  const prompts=bank[level]||bank.easy;
-  const angles=lang==="hi"
-   ?["उदाहरण सहित","अपने शब्दों में","प्रमुख बिंदुओं के आधार पर","उचित तर्क सहित","पाठ्य सामग्री के संदर्भ में"]
-   :["with examples","in your own words","using key points","with supporting reasons","in the context of the study material"];
-
-  if(sentences.length){
-   for(const sentence of sentences){
-    for(let j=0;j<5;j++){
-     questions.push(`${prompts[j%prompts.length]} ${topic}: ${sentence} (${angles[j]})`);
-    }
-   }
-  }else{
-   for(let i=0;i<50;i++){
-    const action=prompts[i%10];
-    const angle=angles[Math.floor(i/10)];
-    questions.push(`${action} ${topic} (${angle}).`);
-   }
-  }
-
-  questions=[...new Set(questions)].slice(0,count);
- }
-
- if(!questions.length){
-  notify("Not enough usable study material.",true);return;
- }
-
- const mcqHTML=format==="mcq"
-  ?questions.map((q,i)=>`<li><strong>${esc(q.text)}</strong><ol type="A">${q.options.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></li>`).join("")
-  :questions.map(q=>`<li>${esc(q)}</li>`).join("");
-
- const keyHTML=format==="mcq"
-  ?`<h4 style="margin-top:18px">Answer Key / उत्तर कुंजी</h4><ol>${answerKey.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`
-  :"";
-
- target.innerHTML=`
- <div class="question-result">
- <h4>${lang==="hi"?"तैयार किए गए प्रश्न":"Generated Questions"}</h4>
 const VERIFIED_MCQ_BANK = [
  {
   topic:["fundamental rights","मौलिक अधिकार"],
