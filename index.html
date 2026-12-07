@@ -383,15 +383,116 @@ function status(message,isError=false){noticeStatus.textContent=message;noticeSt
 let lastRawText="",lastNote="";
 function setResultButtons(on){["copyNotice","downloadNotice"].forEach(i=>{const b=document.getElementById(i);if(b)b.disabled=!on;});}
 function analyzeText(raw){
- const clean=String(raw).replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+ const clean=String(raw||"")
+  .replace(/\r/g,"")
+  .replace(/[ \t]+/g," ")
+  .replace(/\n{3,}/g,"\n\n")
+  .trim();
+
  if(!clean)throw new Error(t("noReadableText"));
+
+ const hi=document.documentElement.lang==="hi";
+ const L={
+  summary:hi?"नोटिस का सारांश":"NOTICE SUMMARY",
+  key:hi?"मुख्य जानकारी":"KEY INFORMATION",
+  dates:hi?"महत्वपूर्ण तिथियाँ और समय-सीमाएँ":"IMPORTANT DATES & DEADLINES",
+  exams:hi?"परीक्षा संबंधी जानकारी":"EXAM INFORMATION",
+  fees:hi?"फीस और भुगतान":"FEES & PAYMENTS",
+  docs:hi?"ज़रूरी दस्तावेज़":"REQUIRED DOCUMENTS",
+  events:hi?"कार्यक्रम और बैठकें":"EVENTS & MEETINGS",
+  syllabus:hi?"सिलेबस और विषय":"SYLLABUS & SUBJECTS",
+  actions:hi?"विद्यार्थी के लिए आवश्यक काम":"STUDENT ACTION CHECKLIST",
+  warnings:hi?"सावधानी और जाँच":"WARNINGS & VERIFICATION",
+  original:hi?"मूल नोटिस का टेक्स्ट":"ORIGINAL NOTICE TEXT",
+  missing:"This information is not mentioned in the notice.",
+  noAction:hi?"कोई स्पष्ट कार्य नहीं मिला।":"No clear action was identified.",
+  noDate:hi?"कोई स्पष्ट तारीख नहीं मिली।":"No clear date was identified.",
+  uncertain:hi?"कुछ जानकारी अस्पष्ट है। मूल नोटिस से जाँच करें।":"Some information is unclear. Verify it against the original notice.",
+  dateWarning:hi?"तारीख मिली है, लेकिन उसका उद्देश्य स्पष्ट नहीं हो सकता।":"A date was found, but its purpose may be unclear.",
+  limit:hi?"कुछ परिणाम केवल कीवर्ड के आधार पर पहचाने गए हैं।":"Some results are identified using keywords only."
+ };
+
  const lines=clean.split("\n").map(x=>x.trim()).filter(Boolean);
- const M="jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?",HM="जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर";
- const dateRe=new RegExp("[0-9०-९]{1,2}[/.-][0-9०-९]{1,2}[/.-][0-9०-९]{2,4}|\\b\\d{1,2}(?:st|nd|rd|th)?[ -]+(?:"+M+")\\.?,? *-?\\d{2,4}\\b|\\b(?:"+M+")\\.? +\\d{1,2}(?:st|nd|rd|th)?,? +\\d{4}\\b|[०-९0-9]{1,2} +(?:"+HM+") +[०-९0-9]{2,4}","i");
- const patterns=[["dateLabel",dateRe],["deadline",/\blast date\b|\bdeadline\b|\bdue date\b|\bsubmit by\b|\bon or before\b|\bbefore \d|\bupto \d|\btill \d|अंतिम तिथि|अंतिम तारीख|जमा करने की अंतिम तारीख/i],["examLabel",/\bexaminations?\b|\bexams?\b|\bmid[- ]?terms?\b|\bsemesters?\b|\bpractical\b|\bviva\b|\badmit cards?\b|परीक्षा|प्रायोगिक/i],["fees",/\bfees?\b|\bpayment\b|\bdeposit\b|\bscholarships?\b|शुल्क|फीस/i],["documents",/\bdocuments?\b|\baadhaar\b|\bcertificates?\b|\bregistration\b|\benrol+ment\b|दस्तावेज़|दस्तावेज/i],["event",/\bmeeting\b|\borientation\b|\bseminar\b|\bconference\b|\bcompetition\b|\bassembly\b|\bevent\b|बैठक|कार्यक्रम/i],["action",/\bsubmit\b|\bbring\b|\battach\b|\breport\b|\battend\b|\bcontact\b|\bregister\b|\bapply\b|जमा करें|उपस्थित|लाएं/i]];
- const findings=[];patterns.forEach(([key,re])=>{const matches=lines.filter(line=>re.test(line));if(matches.length)findings.push(t(key)+":\n- "+matches.slice(0,5).join("\n- "));});
- return `${t("noticeSummary")}\n\n${lines.slice(0,3).join("\n")}\n\n${t("important")}\n\n${findings.length?findings.join("\n\n"):t("noKeywords")}\n\n${t("fullText")}\n\n${clean}`;
-}
+ const unique=a=>[...new Set(a)];
+ const findLines=re=>unique(lines.filter(line=>re.test(line)));
+ const show=a=>a.length?a.map(x=>"- "+x).join("\n"):L.missing;
+
+ const month="jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+ const hindiMonth="जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर";
+
+ const dateRe=new RegExp(
+  "[0-9०-९]{1,2}[/.-][0-9०-९]{1,2}[/.-][0-9०-९]{2,4}|"+
+  "\\b\\d{1,2}(?:st|nd|rd|th)?[ -]+(?:"+month+")\\.?,? *-?\\d{2,4}\\b|"+
+  "\\b(?:"+month+")\\.? +\\d{1,2}(?:st|nd|rd|th)?,? +\\d{4}\\b|"+
+  "[०-९0-9]{1,2} +(?:"+hindiMonth+") +[०-९0-9]{2,4}",
+  "i"
+ );
+
+ const dateLines=findLines(dateRe);
+ const deadlineLines=findLines(/\blast date\b|\bdeadline\b|\bdue date\b|\bsubmit by\b|\bon or before\b|\bbefore \d|\bupto \d|\btill \d|\blast date for\b|अंतिम तिथि|अंतिम तारीख|जमा करने की अंतिम तारीख|तक जमा/i);
+
+ const examLines=findLines(/\bexaminations?\b|\bexams?\b|\bmid[- ]?terms?\b|\bsemesters?\b|\bpractical\b|\bviva\b|\badmit cards?\b|\bdate sheet\b|\btime table\b|परीक्षा|प्रायोगिक|प्रवेश पत्र|समय सारणी|परीक्षा कार्यक्रम/i);
+
+ const feeLines=findLines(/\bfees?\b|\bpayment\b|\bdeposit\b|\bscholarships?\b|\bchallan\b|\btransaction\b|शुल्क|फीस|भुगतान|छात्रवृत्ति|जमा राशि/i);
+
+ const documentLines=findLines(/\bdocuments?\b|\baadhaar\b|\bcertificates?\b|\bregistration\b|\benrol+ment\b|\bmarksheet\b|\bphotograph\b|\bidentity proof\b|दस्तावेज़|दस्तावेज|प्रमाण पत्र|प्रमाणपत्र|आधार|अंकपत्र|पंजीकरण|फोटो/i);
+
+ const eventLines=findLines(/\bmeeting\b|\borientation\b|\bseminar\b|\bconference\b|\bcompetition\b|\bassembly\b|\bevent\b|\bworkshop\b|\bceremony\b|बैठक|कार्यक्रम|सम्मेलन|प्रतियोगिता|कार्यशाला|समारोह/i);
+
+ const syllabusLines=findLines(/\bsyllabus\b|\bcurriculum\b|\bsubject\b|\bsubjects\b|\bunit\b|\bchapter\b|\btopic\b|\bpaper\b|\bcourse\b|पाठ्यक्रम|विषय|इकाई|अध्याय|प्रकरण|पेपर/i);
+
+ const actionLines=findLines(/\bsubmit\b|\bbring\b|\battach\b|\breport\b|\battend\b|\bcontact\b|\bregister\b|\bapply\b|\bupload\b|\bdownload\b|\bcollect\b|\bvisit\b|\bappear\b|\bcarry\b|\bmust\b|\brequired to\b|जमा करें|जमा करना|उपस्थित|लाएं|लेकर आएं|संपर्क करें|पंजीकरण करें|आवेदन करें|अपलोड करें|डाउनलोड करें|जाना होगा|अनिवार्य|आवश्यक है/i);
+
+ const importantLines=unique([
+  ...deadlineLines,
+  ...dateLines,
+  ...examLines,
+  ...feeLines,
+  ...documentLines,
+  ...eventLines,
+  ...actionLines
+ ]);
+
+ const summaryLines=unique([
+  ...lines.filter((x,i)=>i<2),
+  ...importantLines
+ ]).slice(0,12);
+
+ const sections=[
+  [L.dates,unique([...dateLines,...deadlineLines])],
+  [L.exams,examLines],
+  [L.fees,feeLines],
+  [L.docs,documentLines],
+  [L.events,eventLines],
+  [L.syllabus,syllabusLines]
+ ];
+
+ const actionChecklist=actionLines.length
+  ?actionLines.map(x=>"[ ] "+x).join("\n")
+  :L.noAction;
+
+ const warnings=[];
+ if(!dateLines.length)warnings.push(L.noDate);
+ if(!actionLines.length)warnings.push(L.noAction);
+ if(clean.length<100)warnings.push(L.uncertain);
+ warnings.push(L.limit);
+
+ const output=[
+  L.summary,
+  show(summaryLines),
+  L.key,
+  show(importantLines),
+  ...sections.flatMap(([heading,items])=>["\n"+heading,show(items)]),
+  "\n"+L.actions,
+  actionChecklist,
+  "\n"+L.warnings,
+  warnings.map(x=>"- "+x).join("\n"),
+  "\n"+L.original,
+  clean
+ ];
+
+ return output.join("\n\n");
+ }
 const scriptPromises={};
 function loadScript(src){if(scriptPromises[src])return scriptPromises[src];const pr=new Promise((resolve,reject)=>{const s=document.createElement("script");let timer=null;const fail=()=>{clearTimeout(timer);s.remove();delete scriptPromises[src];reject(new Error(t("libFailed")));};s.src=src;s.async=true;s.onload=()=>{clearTimeout(timer);resolve();};s.onerror=fail;timer=setTimeout(fail,20000);document.head.appendChild(s);});scriptPromises[src]=pr;return pr;}
 async function ensureTesseract(){if(!window.Tesseract)await loadScript(TESS);if(!window.Tesseract)throw new Error(t("ocrUnavailable"));}
