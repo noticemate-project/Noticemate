@@ -399,28 +399,6 @@ function generateQuestions(p){
    const sentence=sentences[i%sentences.length];
    const sentenceWords=sentence.match(/[\p{L}\p{N}]{4,}/gu)||[];
 
-   if(!sentenceWords.length)continue;
-
-   const answer=sentenceWords[i%sentenceWords.length];
-   const stem=sentence.replace(answer,"_____");
-   const distractors=words.filter(x=>x.toLowerCase()!==answer.toLowerCase());
-
-   if(distractors.length<3)continue;
-
-   const options=[answer];
-   let seed=i;
-
-   while(options.length<4){
-    const candidate=distractors[seed%distractors.length];
-    if(!options.some(x=>x.toLowerCase()===candidate.toLowerCase())){
-     options.push(candidate);
-    }
-    seed++;
-   }
-
-   const correctPosition=i%4;
-   const rotated=options.slice(correctPosition).concat(options.slice(0,correctPosition));
-   const letter="ABCD"[correctPosition];
 
 const VERIFIED_MCQ_BANK = [
  {
